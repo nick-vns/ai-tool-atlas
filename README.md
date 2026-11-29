@@ -110,7 +110,7 @@ dates, reviewed sources without a date, duplicate synonyms, negative or fraction
 - Operation limits (Monitor: at most 288 checks per day at the 5-minute minimum interval; 50 targets per monitor)
   are checked. A blocked workload never qualifies a plan.
 
-## Source review status (Milestone 1)
+## Source review status
 
 Documentation reviewed **2026-11-29** from:
 
