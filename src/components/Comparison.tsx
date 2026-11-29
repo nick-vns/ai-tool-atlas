@@ -179,7 +179,7 @@ function ComparisonView({ catalog, searchParams }: { catalog: Catalog; searchPar
           ))}
         </ul>
         <p>
-          <Link href="/">Search tasks</Link>
+          <Link href="/workflows/">Search tasks</Link>
         </p>
       </>
     );
@@ -225,7 +225,7 @@ function ComparisonView({ catalog, searchParams }: { catalog: Catalog; searchPar
   return (
     <>
       <p className="small">
-        <Link href="/">← All tasks</Link>
+        <Link href="/workflows/">← All tasks</Link>
       </p>
       <h1>{task.title}</h1>
       <p className="lede">{task.summary}</p>

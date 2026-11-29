@@ -1,0 +1,61 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ListingGuides, Pricing, TextList } from '@/components/ListingDetails';
+import { getListing } from '@/lib/atlas/data';
+import { flag } from '@/lib/atlas/display';
+import { slug as slugSchema } from '@/lib/atlas/schema';
+
+type Props = { params: Promise<{ slug: string }> };
+
+async function getTool(params: Props['params']) {
+  const { slug } = await params;
+  if (!slugSchema.safeParse(slug).success) return null;
+  return getListing(slug);
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const tool = await getTool(params);
+  return tool ? { title: tool.name, description: tool.summary, openGraph: { title: tool.name, description: tool.summary } } : { title: 'Listing unavailable' };
+}
+
+export default async function ToolPage({ params }: Props) {
+  const tool = await getTool(params);
+  if (!tool) notFound();
+  return <article className="atlas-page">
+    <Link href="/directory/">← Directory</Link>
+    <header className="atlas-page-heading detail">
+      <p className="atlas-eyebrow">{tool.provider.name} · {tool.type}</p>
+      <h1>{tool.name}</h1>
+      <p>{tool.summary}</p>
+      <div className="atlas-link-row"><a className="atlas-button" href={tool.official_url}>Official site ↗</a>
+        {tool.docs_url && <a href={tool.docs_url}>Documentation ↗</a>}
+        <Link href={`/compare/?tools=${tool.slug}`}>Compare</Link>
+      </div>
+    </header>
+    <dl className="atlas-facts">
+      <div><dt>Deployment</dt><dd>{tool.deployment_options.join(', ')}</dd></div>
+      <div><dt>API available</dt><dd>{flag(tool.api_available)}</dd></div>
+      <div><dt>Open source</dt><dd>{flag(tool.open_source)}</dd></div>
+      <div><dt>Last verified</dt><dd>{tool.verified_at ?? 'Not verified'}</dd></div>
+    </dl>
+    <section className="atlas-content-section"><h2>Capabilities</h2><p>{tool.description}</p>
+      <div className="atlas-tags">{tool.capabilities.map(capability => <span key={capability}>{capability}</span>)}</div>
+    </section>
+    <section className="atlas-content-section"><h2>Pricing</h2><Pricing listing={tool} /></section>
+    <div className="atlas-three">
+      <section className="atlas-panel"><h2>Prerequisites</h2><TextList items={tool.prerequisites} /></section>
+      <section className="atlas-panel"><h2>Limitations</h2><TextList items={tool.restrictions} /></section>
+      <section className="atlas-panel"><h2>Integrations</h2><TextList items={tool.integrations} /></section>
+    </div>
+    <section className="atlas-content-section"><h2>Setup guides</h2><ListingGuides listing={tool} /></section>
+    <section className="atlas-content-section"><h2>Source evidence</h2>
+      <ul className="atlas-evidence">{tool.sources.map((source, index) => <li key={index}>
+        <a href={source.url}>{source.source_type} ↗</a> <span>{source.fields.join(', ')}</span>
+        {source.pricing_key && <span> · {tool.prices.find(price => price.key === source.pricing_key)?.name}</span>}
+        <div className="atlas-meta">Checked {source.checked_at ?? 'date unknown'} · {source.manually_verified
+          ? `Manually verified ${source.verified_at}` : source.verified_at ? `Verified ${source.verified_at} · Automated` : 'Not verified'}</div>
+      </li>)}</ul>
+    </section>
+  </article>;
+}

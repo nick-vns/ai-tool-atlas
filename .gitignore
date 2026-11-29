@@ -16,5 +16,6 @@ next-env.d.ts
 
 # environment and OS files
 .env*
+!.env.example
 .DS_Store
 npm-debug.log*

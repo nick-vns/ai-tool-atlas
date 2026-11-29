@@ -1,0 +1,34 @@
+import Link from 'next/link';
+import { capabilities, categories, deployments, pricingTypes, types, type Filters } from '@/lib/atlas/schema';
+
+export function SearchField({ value = '' }: { value?: string }) {
+  return <div className="atlas-search">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <circle cx="10.8" cy="10.8" r="6.3" /><path d="m16 16 4 4" />
+    </svg>
+    <label className="visually-hidden" htmlFor="atlas-query">Search tools</label>
+    <input id="atlas-query" name="q" type="search" maxLength={120} placeholder="Search by tool or task" defaultValue={value} />
+    <button className="atlas-button" type="submit">Search</button>
+  </div>;
+}
+
+export function FilterFields({ filters }: { filters: Filters }) {
+  const fields = [
+    ['category', 'Category', categories], ['type', 'Product type', types],
+    ['capability', 'Capability', capabilities], ['pricing', 'Pricing', pricingTypes],
+    ['deployment', 'Deployment', deployments], ['open', 'Open source', ['yes', 'no', 'unknown']],
+    ['api', 'API availability', ['yes', 'no', 'unknown']],
+  ] as const;
+  return <aside className="atlas-filter">
+    <div className="atlas-filter-title"><h2>Filters</h2><Link href="/directory/">Reset</Link></div>
+    <div className="atlas-filter-fields">
+      {fields.map(([key, label, options]) => <label key={key}>{label}
+        <select name={key} defaultValue={filters[key] ?? ''}>
+          <option value="">Any</option>
+          {options.map(option => <option key={option} value={option}>{option.charAt(0).toUpperCase() + option.slice(1)}</option>)}
+        </select>
+      </label>)}
+    </div>
+    <button type="submit" className="atlas-button secondary">Apply filters</button>
+  </aside>;
+}

@@ -14,7 +14,7 @@ const total = (page: Page, option: string) => page.getByTestId(`total-${option}`
 
 test.describe('home page', () => {
   test('shows the reviewed tool count and finds the price-tracking task', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/workflows/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Choose AI tools by task');
     await expect(page.getByTestId('reviewed-count')).toHaveText('1 reviewed tool');
 
@@ -27,7 +27,7 @@ test.describe('home page', () => {
   });
 
   test('shows a useful empty state with recoverable suggestions', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/workflows/');
     await page.getByLabel('What do you need to do?').fill('transcribe podcast audio');
     const empty = page.getByTestId('empty-state');
     await expect(empty).toContainText('No reviewed tasks match “transcribe podcast audio”');
@@ -42,7 +42,7 @@ test.describe('comparison workflow', () => {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 
     // 1–2. Search and open the comparison.
-    await page.goto('/');
+    await page.goto('/workflows/');
     await page.getByLabel('What do you need to do?').fill('monitor prices');
     await page.getByRole('link', { name: /Compare approaches/ }).click();
     await expect(page).toHaveURL(new RegExp(`/compare/\\?task=${TASK}`));
@@ -171,11 +171,11 @@ test.describe('comparison workflow', () => {
     await expect(page).toHaveURL(/options=monitor-json-mode$/);
   });
 
-  test('handles unknown and missing tasks', async ({ page }) => {
+  test('handles an unknown task and provides a task picker', async ({ page }) => {
     await page.goto('/compare/?task=nope');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Comparison not found');
     await expect(page.getByRole('alert').filter({ hasText: 'does not point to a task' })).toBeVisible();
-    await page.goto('/compare/');
+    await page.goto('/compare/?workflow=1');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose a comparison');
     await page.getByRole('link', { name: 'Track prices on public webpages' }).click();
     await expect(total(page, 'scrape-custom-compare')).toHaveText('1,500');
@@ -188,7 +188,7 @@ test.describe('comparison workflow', () => {
   });
 });
 
-test.describe('static export', () => {
+test.describe('published calculator', () => {
   test('serves direct navigation to the comparison and the public catalog', async ({ request }) => {
     const compare = await request.get(`/compare/?task=${TASK}&pages=10&checks=2&days=3`);
     expect(compare.status()).toBe(200);
@@ -209,7 +209,7 @@ test.describe('mobile layout', () => {
     const noOverflow = () =>
       page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 
-    await page.goto('/');
+    await page.goto('/workflows/');
     expect(await noOverflow()).toBe(true);
 
     await page.goto(`/compare/?task=${TASK}&pages=1200&checks=24&days=90&options=scrape-custom-compare,json-custom-compare,monitor-deterministic,monitor-json-mode`);

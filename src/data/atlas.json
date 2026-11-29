@@ -1,0 +1,1585 @@
+{
+  "schemaVersion": 2,
+  "tools": [
+    {
+      "slug": "firecrawl",
+      "name": "Firecrawl",
+      "summary": "Extract markdown or structured data from websites.",
+      "description": "Extract markdown or structured data from websites. Credit consumption varies by endpoint and output format.",
+      "provider": {
+        "name": "Firecrawl",
+        "website_url": "https://www.firecrawl.dev"
+      },
+      "type": "API service",
+      "official_url": "https://www.firecrawl.dev",
+      "docs_url": "https://docs.firecrawl.dev/features/scrape",
+      "api_available": true,
+      "open_source": null,
+      "deployment_options": [
+        "Cloud"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Developer infrastructure"
+      ],
+      "capabilities": [
+        "Web extraction"
+      ],
+      "integrations": [
+        "HTTP API"
+      ],
+      "prerequisites": [
+        "Create a Firecrawl account and generate an API key."
+      ],
+      "restrictions": [
+        "Credit consumption varies by endpoint and output format."
+      ],
+      "prices": [
+        {
+          "key": "free",
+          "name": "Free",
+          "pricing_type": "free",
+          "scope": "API",
+          "currency": "USD",
+          "region": "USD price shown by provider",
+          "amount": 0,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": true,
+          "credits": 1000,
+          "limits": "2 concurrent requests",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "hobby",
+          "name": "Hobby",
+          "pricing_type": "subscription",
+          "scope": "API",
+          "currency": "USD",
+          "region": "USD price shown by provider",
+          "amount": 19,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 5000,
+          "limits": null,
+          "notes": "Monthly billing. Credits refresh monthly.",
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "enterprise",
+          "name": "Enterprise",
+          "pricing_type": "enterprise quote",
+          "scope": "API",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "Custom credits and concurrency",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.firecrawl.dev/features/scrape",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.firecrawl.dev/pricing",
+          "source_type": "pricing",
+          "fields": [
+            "Price",
+            "Plan terms"
+          ],
+          "pricing_key": "free",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.firecrawl.dev/pricing",
+          "source_type": "pricing",
+          "fields": [
+            "Price",
+            "Plan terms"
+          ],
+          "pricing_key": "hobby",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.firecrawl.dev/pricing",
+          "source_type": "pricing",
+          "fields": [
+            "Price",
+            "Plan terms"
+          ],
+          "pricing_key": "enterprise",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": [
+        {
+          "slug": "extract-a-page-with-firecrawl",
+          "title": "Extract a page with Firecrawl",
+          "content": "Start with a basic scrape of a page you are authorized to access and inspect the returned markdown.",
+          "prerequisites": [
+            "Create a Firecrawl account and generate an API key."
+          ],
+          "steps": [
+            "Set FIRECRAWL_API_KEY in your shell without committing the key.",
+            "Send POST https://api.firecrawl.dev/v2/scrape with Authorization: Bearer $FIRECRAWL_API_KEY and JSON body {\"url\":\"https://example.com\",\"formats\":[\"markdown\"]}.",
+            "Check the success field and inspect data.markdown. Review your credit balance before scheduling repeated requests."
+          ],
+          "source_urls": [
+            "https://docs.firecrawl.dev/features/scrape",
+            "https://www.firecrawl.dev/pricing"
+          ],
+          "published": true
+        }
+      ]
+    },
+    {
+      "slug": "ollama",
+      "name": "Ollama",
+      "summary": "Run language models locally and call them through a local HTTP API.",
+      "description": "Run language models locally and call them through a local HTTP API. Local model sizes are constrained by available memory.",
+      "provider": {
+        "name": "Ollama",
+        "website_url": "https://ollama.com"
+      },
+      "type": "Inference runtime",
+      "official_url": "https://ollama.com",
+      "docs_url": "https://docs.ollama.com/api/introduction",
+      "api_available": true,
+      "open_source": true,
+      "deployment_options": [
+        "Local",
+        "Cloud"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Developer infrastructure"
+      ],
+      "capabilities": [
+        "Chat"
+      ],
+      "integrations": [
+        "Local HTTP API"
+      ],
+      "prerequisites": [
+        "Install Ollama and download a supported model."
+      ],
+      "restrictions": [
+        "Local model sizes are constrained by available memory."
+      ],
+      "prices": [
+        {
+          "key": "local",
+          "name": "Local runtime",
+          "pricing_type": "open-source/self-hosted",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Local compute and any model costs are separate.",
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "cloud",
+          "name": "Cloud pay as you go",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "token",
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Rates depend on the cloud model. See provider pricing.",
+          "verified_at": "2026-11-29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.ollama.com/api/introduction",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+          "source_type": "license",
+          "fields": [
+            "Open source"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://ollama.com/pricing",
+          "source_type": "pricing",
+          "fields": [
+            "Pricing model",
+            "Cost scope"
+          ],
+          "pricing_key": "local",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://ollama.com/pricing",
+          "source_type": "pricing",
+          "fields": [
+            "Pricing model",
+            "Cost scope"
+          ],
+          "pricing_key": "cloud",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://docs.ollama.com/api/generate",
+          "source_type": "documentation",
+          "fields": [
+            "Generate request fields",
+            "Generate response"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": [
+        {
+          "slug": "run-a-local-model-with-ollama",
+          "title": "Call a local model with Ollama",
+          "content": "Send a prompt through the API running on your own machine.",
+          "prerequisites": [
+            "Install Ollama and download a supported model.",
+            "curl"
+          ],
+          "steps": [
+            "Start Ollama on your machine and run ollama pull gemma3.",
+            "Run curl http://localhost:11434/api/generate -d '{\"model\":\"gemma3\",\"prompt\":\"List three uses for a local model.\",\"stream\":false}'.",
+            "Read the response field. If the connection is refused, confirm that Ollama is running and listening on port 11434."
+          ],
+          "source_urls": [
+            "https://docs.ollama.com/api/introduction",
+            "https://docs.ollama.com/api/generate"
+          ],
+          "published": true
+        }
+      ]
+    },
+    {
+      "slug": "llama-cpp",
+      "name": "llama.cpp",
+      "summary": "Run GGUF language models using local CPU or GPU inference.",
+      "description": "Run GGUF language models using local CPU or GPU inference. Check model format and hardware backend support.",
+      "provider": {
+        "name": "ggml-org",
+        "website_url": "https://github.com/ggml-org/llama.cpp"
+      },
+      "type": "Inference runtime",
+      "official_url": "https://github.com/ggml-org/llama.cpp",
+      "docs_url": "https://github.com/ggml-org/llama.cpp",
+      "api_available": true,
+      "open_source": true,
+      "deployment_options": [
+        "Local"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Developer infrastructure"
+      ],
+      "capabilities": [
+        "Inference"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Install a compatible build and obtain a GGUF model."
+      ],
+      "restrictions": [
+        "Check model format and hardware backend support."
+      ],
+      "prices": [
+        {
+          "key": "self-hosted",
+          "name": "Self-hosted runtime",
+          "pricing_type": "open-source/self-hosted",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Model terms and compute costs depend on your setup.",
+          "verified_at": "2026-11-29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability",
+            "Open source"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp",
+          "source_type": "documentation",
+          "fields": [
+            "Deployment and cost scope"
+          ],
+          "pricing_key": "self-hosted",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "vllm",
+      "name": "vLLM",
+      "summary": "Serve language models through an OpenAI-compatible HTTP API.",
+      "description": "Serve language models through an OpenAI-compatible HTTP API. Hardware requirements vary by model and serving configuration.",
+      "provider": {
+        "name": "vLLM",
+        "website_url": "https://vllm.ai"
+      },
+      "type": "Inference runtime",
+      "official_url": "https://docs.vllm.ai/en/latest/",
+      "docs_url": "https://docs.vllm.ai/en/latest/",
+      "api_available": true,
+      "open_source": true,
+      "deployment_options": [
+        "Self-hosted"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Developer infrastructure"
+      ],
+      "capabilities": [
+        "Inference"
+      ],
+      "integrations": [
+        "OpenAI-compatible clients",
+        "Hugging Face models"
+      ],
+      "prerequisites": [
+        "Install vLLM in an environment with a supported inference backend."
+      ],
+      "restrictions": [
+        "Hardware requirements vary by model and serving configuration."
+      ],
+      "prices": [
+        {
+          "key": "self-hosted",
+          "name": "Self-hosted runtime",
+          "pricing_type": "open-source/self-hosted",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Model terms and compute costs depend on your setup.",
+          "verified_at": "2026-11-29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.vllm.ai/en/latest/",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+          "source_type": "license",
+          "fields": [
+            "Open source"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://docs.vllm.ai/en/latest/",
+          "source_type": "documentation",
+          "fields": [
+            "Deployment and cost scope"
+          ],
+          "pricing_key": "self-hosted",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "open-webui",
+      "name": "Open WebUI",
+      "summary": "Use a self-hosted browser interface for talking to language models.",
+      "description": "Use a self-hosted browser interface for talking to language models. Review branding terms and any fees from your model provider.",
+      "provider": {
+        "name": "Open WebUI",
+        "website_url": "https://docs.openwebui.com/"
+      },
+      "type": "Application",
+      "official_url": "https://docs.openwebui.com/",
+      "docs_url": "https://docs.openwebui.com/",
+      "api_available": true,
+      "open_source": null,
+      "deployment_options": [
+        "Self-hosted"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "AI apps"
+      ],
+      "capabilities": [
+        "Chat"
+      ],
+      "integrations": [
+        "Ollama",
+        "OpenAI-compatible servers"
+      ],
+      "prerequisites": [
+        "Provision a host and configure a model backend."
+      ],
+      "restrictions": [
+        "Review branding terms and any fees from your model provider."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.openwebui.com/",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "langgraph",
+      "name": "LangGraph",
+      "summary": "Build stateful agent workflows with persistence and human review.",
+      "description": "Build stateful agent workflows with persistence and human review. Define workflow state, persistence, and deployment configuration.",
+      "provider": {
+        "name": "LangChain",
+        "website_url": "https://www.langchain.com"
+      },
+      "type": "Agent framework",
+      "official_url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "docs_url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "api_available": true,
+      "open_source": true,
+      "deployment_options": [
+        "Self-hosted"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "AI agents"
+      ],
+      "capabilities": [
+        "Orchestration"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Install LangGraph and choose a model backend."
+      ],
+      "restrictions": [
+        "Define workflow state, persistence, and deployment configuration."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://github.com/langchain-ai/langgraph/blob/main/LICENSE",
+          "source_type": "license",
+          "fields": [
+            "Open source"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "openai-agents-sdk",
+      "name": "OpenAI Agents SDK",
+      "summary": "Build Python agents with tools, handoffs, and tracing.",
+      "description": "Build Python agents with tools, handoffs, and tracing. Model calls may incur API charges.",
+      "provider": {
+        "name": "OpenAI",
+        "website_url": "https://openai.com"
+      },
+      "type": "Agent framework",
+      "official_url": "https://openai.github.io/openai-agents-python/",
+      "docs_url": "https://openai.github.io/openai-agents-python/",
+      "api_available": true,
+      "open_source": true,
+      "deployment_options": [
+        "Self-hosted"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "AI agents"
+      ],
+      "capabilities": [
+        "Orchestration"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Install the SDK and configure model credentials."
+      ],
+      "restrictions": [
+        "Model calls may incur API charges."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://openai.github.io/openai-agents-python/",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://github.com/openai/openai-agents-python/blob/main/LICENSE",
+          "source_type": "license",
+          "fields": [
+            "Open source"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "crewai",
+      "name": "CrewAI",
+      "summary": "Organize agents into crews and coordinate execution using flows.",
+      "description": "Organize agents into crews and coordinate execution using flows. Framework and managed deployment costs are separate.",
+      "provider": {
+        "name": "CrewAI",
+        "website_url": "https://www.crewai.com"
+      },
+      "type": "Agent framework",
+      "official_url": "https://docs.crewai.com/en/introduction",
+      "docs_url": "https://docs.crewai.com/en/introduction",
+      "api_available": true,
+      "open_source": null,
+      "deployment_options": [
+        "Self-hosted"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "AI agents"
+      ],
+      "capabilities": [
+        "Orchestration"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Install the framework and configure a model provider."
+      ],
+      "restrictions": [
+        "Framework and managed deployment costs are separate."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.crewai.com/en/introduction",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "aider",
+      "name": "Aider",
+      "summary": "Edit files in a Git repository from a terminal with an AI coding assistant.",
+      "description": "Edit files in a Git repository from a terminal with an AI coding assistant. Model costs and editing quality depend on the model selected.",
+      "provider": {
+        "name": "Aider",
+        "website_url": "https://aider.chat/docs/"
+      },
+      "type": "Coding assistant",
+      "official_url": "https://aider.chat/docs/",
+      "docs_url": "https://aider.chat/docs/",
+      "api_available": null,
+      "open_source": true,
+      "deployment_options": [
+        "Local"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "AI coding tools"
+      ],
+      "capabilities": [
+        "Code editing"
+      ],
+      "integrations": [
+        "Git"
+      ],
+      "prerequisites": [
+        "Install Aider and configure a supported model."
+      ],
+      "restrictions": [
+        "Model costs and editing quality depend on the model selected."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aider.chat/docs/",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://github.com/Aider-AI/aider/blob/main/LICENSE.txt",
+          "source_type": "license",
+          "fields": [
+            "Open source"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "continue",
+      "name": "Continue",
+      "summary": "Use chat, editing, and autocomplete from an editor extension.",
+      "description": "Use chat, editing, and autocomplete from an editor extension. Feature availability depends on the editor and model configuration.",
+      "provider": {
+        "name": "Continue",
+        "website_url": "https://docs.continue.dev/"
+      },
+      "type": "Coding assistant",
+      "official_url": "https://docs.continue.dev/",
+      "docs_url": "https://docs.continue.dev/",
+      "api_available": null,
+      "open_source": null,
+      "deployment_options": [
+        "Local"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "AI coding tools"
+      ],
+      "capabilities": [
+        "Code editing"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Install an editor extension and configure model roles."
+      ],
+      "restrictions": [
+        "Feature availability depends on the editor and model configuration."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.continue.dev/",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "whisper",
+      "name": "Whisper",
+      "summary": "Transcribe audio or translate supported speech into English.",
+      "description": "Transcribe audio or translate supported speech into English. Model size affects memory needs and transcription speed.",
+      "provider": {
+        "name": "OpenAI",
+        "website_url": "https://openai.com"
+      },
+      "type": "Model",
+      "official_url": "https://github.com/openai/whisper",
+      "docs_url": "https://github.com/openai/whisper",
+      "api_available": true,
+      "open_source": true,
+      "deployment_options": [
+        "Local"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Media tools"
+      ],
+      "capabilities": [
+        "Transcription"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Install Python, Whisper, and FFmpeg."
+      ],
+      "restrictions": [
+        "Model size affects memory needs and transcription speed."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Model",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/openai/whisper",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability",
+            "Open source"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "comfyui",
+      "name": "ComfyUI",
+      "summary": "Compose image generation workflows in a visual node editor.",
+      "description": "Compose image generation workflows in a visual node editor. Check checkpoint licenses and GPU memory requirements.",
+      "provider": {
+        "name": "ComfyUI",
+        "website_url": "https://docs.comfy.org/"
+      },
+      "type": "Application",
+      "official_url": "https://docs.comfy.org/",
+      "docs_url": "https://docs.comfy.org/",
+      "api_available": true,
+      "open_source": null,
+      "deployment_options": [
+        "Local"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Media tools"
+      ],
+      "capabilities": [
+        "Image generation"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Install ComfyUI and acquire compatible model checkpoints."
+      ],
+      "restrictions": [
+        "Check checkpoint licenses and GPU memory requirements."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.comfy.org/",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "jupyter-ai",
+      "name": "Jupyter AI",
+      "summary": "Use generative AI tools in JupyterLab and from notebook cells.",
+      "description": "Use generative AI tools in JupyterLab and from notebook cells. Check model provider credentials and package compatibility.",
+      "provider": {
+        "name": "Project Jupyter",
+        "website_url": "https://jupyter.org"
+      },
+      "type": "Application",
+      "official_url": "https://jupyter-ai.readthedocs.io/en/latest/",
+      "docs_url": "https://jupyter-ai.readthedocs.io/en/latest/",
+      "api_available": null,
+      "open_source": null,
+      "deployment_options": [
+        "Local"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Research tools"
+      ],
+      "capabilities": [
+        "Chat"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Install the compatible Jupyter AI extension or magic package."
+      ],
+      "restrictions": [
+        "Check model provider credentials and package compatibility."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://jupyter-ai.readthedocs.io/en/latest/",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "cohere-rerank",
+      "name": "Cohere Rerank",
+      "summary": "Reorder search results by relevance to a query.",
+      "description": "Reorder search results by relevance to a query. Reranking requires candidate documents from an upstream retrieval system.",
+      "provider": {
+        "name": "Cohere",
+        "website_url": "https://cohere.com"
+      },
+      "type": "Model",
+      "official_url": "https://docs.cohere.com/docs/rerank-overview",
+      "docs_url": "https://docs.cohere.com/docs/rerank",
+      "api_available": true,
+      "open_source": false,
+      "deployment_options": [
+        "Cloud"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Research tools"
+      ],
+      "capabilities": [
+        "Reranking"
+      ],
+      "integrations": [
+        "Cohere v2 HTTP API"
+      ],
+      "prerequisites": [
+        "Obtain a Cohere API key and prepare candidate documents."
+      ],
+      "restrictions": [
+        "Reranking requires candidate documents from an upstream retrieval system."
+      ],
+      "prices": [
+        {
+          "key": "trial",
+          "name": "Trial API key",
+          "pricing_type": "free",
+          "scope": "API",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": true,
+          "credits": null,
+          "limits": "Rate limited. Trial use excludes production and commercial workloads.",
+          "notes": "Create an account to get a trial key.",
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "production",
+          "name": "Production API key",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "search",
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "Production access requires a production key.",
+          "notes": "Cohere bills reranking by search volume. Check the provider for the applicable model rate.",
+          "verified_at": "2026-11-29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.cohere.com/docs/rerank-overview",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://docs.cohere.com/docs/rerank",
+          "source_type": "documentation",
+          "fields": [
+            "Model architecture",
+            "Open source"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://cohere.com/pricing",
+          "source_type": "pricing",
+          "fields": [
+            "Trial fee",
+            "Trial terms"
+          ],
+          "pricing_key": "trial",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://docs.cohere.com/docs/how-does-cohere-pricing-work",
+          "source_type": "pricing",
+          "fields": [
+            "Billing unit"
+          ],
+          "pricing_key": "production",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://docs.cohere.com/reference/rerank",
+          "source_type": "documentation",
+          "fields": [
+            "API reference",
+            "Request and response fields"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": [
+        {
+          "slug": "rerank-search-results-with-cohere",
+          "title": "Rerank search results with Cohere",
+          "content": "Send candidate passages from your search system to Cohere’s rerank endpoint and use the returned indices to order the original results.",
+          "prerequisites": [
+            "A Cohere API key",
+            "At least two candidate passages from keyword or vector search"
+          ],
+          "steps": [
+            "Set COHERE_API_KEY in your shell and keep it out of your code and logs.",
+            "Send POST https://api.cohere.com/v2/rerank with a Bearer token and Content-Type: application/json. Use a supported model, for example rerank-v5.0-fast, and send query, documents, and top_n.",
+            "Read results in order and use each index to look up the original passage. A smaller index means an earlier input, while result order reflects the ranking.",
+            "Check billed search units in the response metadata and review the account rate limits before integrating with production retrieval."
+          ],
+          "source_urls": [
+            "https://docs.cohere.com/docs/rerank",
+            "https://docs.cohere.com/reference/rerank",
+            "https://docs.cohere.com/docs/how-does-cohere-pricing-work"
+          ],
+          "published": true
+        }
+      ]
+    },
+    {
+      "slug": "gemma-3-4b-it",
+      "name": "Gemma 3 4B IT",
+      "summary": "Use an instruction-tuned model that accepts text and images and produces text.",
+      "description": "Use an instruction-tuned model that accepts text and images and produces text. The Gemma license governs use of the weights.",
+      "provider": {
+        "name": "Google",
+        "website_url": "https://ai.google"
+      },
+      "type": "Model",
+      "official_url": "https://huggingface.co/google/gemma-3-4b-it",
+      "docs_url": "https://huggingface.co/google/gemma-3-4b-it",
+      "api_available": null,
+      "open_source": false,
+      "deployment_options": [
+        "Local"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "AI models"
+      ],
+      "capabilities": [
+        "Chat"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Review and accept Google’s Gemma usage terms to download weights."
+      ],
+      "restrictions": [
+        "The Gemma license governs use of the weights."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Model",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/google/gemma-3-4b-it",
+          "source_type": "model card",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "Open source"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "mlx-lm",
+      "name": "MLX LM",
+      "summary": "Run and fine-tune language models with MLX on Apple silicon.",
+      "description": "Run and fine-tune language models with MLX on Apple silicon. Check model architecture support and unified memory requirements.",
+      "provider": {
+        "name": "ML Explore",
+        "website_url": "https://github.com/ml-explore/mlx-lm"
+      },
+      "type": "Inference runtime",
+      "official_url": "https://github.com/ml-explore/mlx-lm",
+      "docs_url": "https://github.com/ml-explore/mlx-lm",
+      "api_available": true,
+      "open_source": true,
+      "deployment_options": [
+        "Local"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Developer infrastructure"
+      ],
+      "capabilities": [
+        "Inference"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Use a compatible Apple silicon system and install mlx-lm."
+      ],
+      "restrictions": [
+        "Check model architecture support and unified memory requirements."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Software",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/ml-explore/mlx-lm",
+          "source_type": "documentation",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment",
+            "API availability",
+            "Open source"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "slug": "qwen-2-5-7b-instruct",
+      "name": "Qwen2.5 7B Instruct",
+      "summary": "Generate text and structured responses with an instruction-tuned language model.",
+      "description": "Generate text and structured responses with an instruction-tuned language model. Review model card requirements before choosing a runtime.",
+      "provider": {
+        "name": "Qwen",
+        "website_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct"
+      },
+      "type": "Model",
+      "official_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+      "docs_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+      "api_available": null,
+      "open_source": null,
+      "deployment_options": [
+        "Local"
+      ],
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "AI models"
+      ],
+      "capabilities": [
+        "Chat"
+      ],
+      "integrations": [],
+      "prerequisites": [
+        "Install a suitable inference runtime and obtain model weights."
+      ],
+      "restrictions": [
+        "Review model card requirements before choosing a runtime."
+      ],
+      "prices": [
+        {
+          "key": "unverified",
+          "name": "Cost information",
+          "pricing_type": "unknown",
+          "scope": "Model",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Review provider and infrastructure costs for your deployment.",
+          "verified_at": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+          "source_type": "model card",
+          "fields": [
+            "Summary",
+            "Capabilities",
+            "Prerequisites",
+            "Restrictions",
+            "Deployment"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": []
+    }
+  ]
+}

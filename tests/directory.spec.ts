@@ -1,0 +1,51 @@
+import { expect, test } from '@playwright/test';
+
+test('search from the landing page and combine filters', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Find the right AI tool for the work.' })).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Search tools' }).fill('Ollama');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.getByLabel('Product type').selectOption('Inference runtime');
+  await page.getByLabel('Deployment').selectOption('Local');
+  await page.getByLabel('API availability').selectOption('yes');
+  await page.getByRole('button', { name: 'Apply filters' }).click();
+  await expect(page.getByRole('heading', { name: '1 tool matching “Ollama”' })).toBeVisible();
+  await page.getByLabel('Open source').selectOption('no');
+  await page.getByRole('button', { name: 'Apply filters' }).click();
+  await expect(page.getByText('No tools match these filters')).toBeVisible();
+});
+
+test('shows evidence and exact prices, then opens the published guide', async ({ page }) => {
+  await page.goto('/guides/');
+  await expect(page.getByRole('heading', { name: 'Setup guides' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Rerank search results with Cohere' })).toBeVisible();
+  await page.goto('/tools/firecrawl/');
+  await expect(page).toHaveTitle('Firecrawl | AI Atlas');
+  await expect(page.getByText('USD 19 / month')).toBeVisible();
+  await expect(page.getByText('1,000 credits per month')).toBeVisible();
+  await expect(page.getByText('Checked 2026-11-29 · Manually verified 2026-11-29').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Provider pricing' }).first()).toHaveAttribute('href', 'https://www.firecrawl.dev/pricing');
+  await page.getByRole('link', { name: 'Extract a page with Firecrawl' }).click();
+  await expect(page.getByRole('heading', { name: 'Official sources' })).toBeVisible();
+  await expect(page.getByText('Check the success field', { exact: false })).toBeVisible();
+  await page.goto('/tools/aider/');
+  await expect(page.getByText('Price not verified')).toBeVisible();
+  await expect(page.getByText('Free tier')).toHaveCount(0);
+});
+
+test('compares up to three tools across directory pages within the viewport', async ({ page }) => {
+  await page.goto('/directory/');
+  await page.getByRole('checkbox', { name: 'Compare Aider', exact: true }).check();
+  await page.getByRole('link', { name: 'Next', exact: true }).click();
+  await expect(page.getByText('Page 2 of 3')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Compare Ollama', exact: true }).check();
+  await page.getByRole('checkbox', { name: 'Compare vLLM', exact: true }).check();
+  await expect(page.getByText('3 of 3 selected')).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: 'Compare Qwen2.5 7B Instruct', exact: true })).toBeDisabled();
+  await page.getByRole('link', { name: 'Compare', exact: true }).last().click();
+  await expect(page.getByRole('heading', { name: 'Compare tools' })).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'Aider' })).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'Ollama' })).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'vLLM' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

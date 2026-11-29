@@ -7,6 +7,7 @@ export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
   fullyParallel: true,
+  workers: 3,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
@@ -18,9 +19,9 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
-  // Always test a fresh production export served the way a static host would.
+  // Test the Next.js production server. Run npm run build first.
   webServer: {
-    command: 'npm run build && npm run preview',
+    command: 'npm run preview',
     url: `${BASE_URL}/`,
     reuseExistingServer: false,
     timeout: 240_000,

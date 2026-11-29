@@ -1,0 +1,19 @@
+# Architecture
+
+## Request paths
+
+The Next.js App Router renders the directory and details on the server. When Supabase is configured, public requests use its public API key without a user session. Search uses weighted PostgreSQL full-text search over the name, description, taxonomy, provider and integrations. A GIN index covers published tools. Filters intersect through taxonomy and pricing joins, with an eight-item page sorted by rank, name, then slug. The credential-free preview uses bundled JSON and token matching. It shares filters and pagination with the live catalog, and its search ranking may differ from PostgreSQL.
+
+The comparison URL contains up to three stable tool slugs. The directory preserves the selection during client-side pagination. Detail and guide routes use stable slugs and metadata. The original Firecrawl workload calculator remains a distinct static-data feature.
+
+## Database and access
+
+The migration creates the requested normalized providers, tools, categories, capabilities, join tables, prices, sources, and guides. It also adds the following fields and functions.
+
+- Pricing scope, region, credits and a stable per-tool key let the import preserve provider units and attach source evidence predictably. A compound foreign key keeps pricing evidence attached to the correct tool.
+- Evidence records identify the fields they support and distinguish checked dates, verification dates, and manual verification. Guide rows store plain-text steps and official references. Tool slugs remain stable across upserts and archive.
+- `atlas_listings` uses caller permissions and row policies to assemble a structured listing. RLS hides unpublished tools, child records, and unpublished guides. Anonymous and authenticated roles have read grants and no direct table writes.
+- The editor uses Supabase Auth cookie sessions, server-side identity checks, and a private UUID allowlist. The single write RPC checks authorization again in PostgreSQL and invokes a private transactional writer. Supabase Auth handles password sign-in, with a per-instance sign-in limit and a database limit of 20 successful mutation requests per admin per minute. Credential and quota rows live outside Data API schemas.
+- Zod validates known enums, safe links, evidence references, field lengths, and file limits. The DB enforces relationships and pricing constraints. The metadata CLI makes a bounded HTTPS request to a fixed provider and refuses redirects. The runtime never fetches URLs editors submit as evidence.
+
+The admin editor uses the same structured JSON schema as the import pipeline. Updates to the same slug are applied in transaction order, with the last successful edit taking precedence. The catalog is curated by editors, and the metadata CLI only produces drafts. No public signup, checkout, background scraping, or automated price verification runs in the app.
