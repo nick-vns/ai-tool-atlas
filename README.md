@@ -92,4 +92,82 @@ For a full test with real Auth, start a fresh disposable local stack with `npx s
 3. Import this repository into Vercel with the **Next.js** preset, Node.js **26.x**, and the repository root as the project root. Add the hosted URL and publishable key under **Settings → Environment Variables** for each environment that should use that database. Use the default Next.js output. Deploy and confirm the build finishes. [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
 4. On the deployment, sign into `/admin/`, import the seed JSON, then verify `/directory/`, `/tools/firecrawl/`, and a comparison. Sign out and confirm the admin controls disappear while the catalog stays public.
 
+<<<<<<< HEAD
 See the [architecture notes](docs/architecture.md) for the data model and deployment boundaries.
+=======
+Validation rejects duplicate IDs (across all record types), dangling references, non-HTTPS links, impossible
+dates, reviewed sources without a date, duplicate synonyms, negative or fractional credits, and unknown fields.
+
+### Evidence rules
+
+1. Every rate component, limit, plan, and billing note cites a source by ID, with a short `evidence` quote.
+2. Update `review.reviewedOn` only when you actually re-read the page. Use `live-workflow-test` only for a real run.
+3. Credits and subscription dollars are kept separate. The site never converts credits to dollars with a
+   flat rate. A dollar figure appears only as a published plan subscription price.
+4. If a source becomes unavailable, mark it `illustrative` with `reviewedOn: null`. Coverage drops to zero for that
+   tool, and the home page says the figures are illustrative.
+5. If the vendor changes prices, update the catalog and keep historical expectations in a dated fixture under
+   `tests/fixtures/`.
+
+## How the estimate works
+
+- **Billable checks** = pages × checks per day × days.
+- **Credits per check** = sum of the operation's rate components. Total credits = billable checks × credits per check.
+- **Plan fit** compares the most credits that can fall into one monthly billing period with each plan's monthly
+  allowance: credits per day × min(days, 31). Firecrawl credits reset monthly even on annual billing, so this
+  check is valid for both billing intervals. It assumes usage is spread evenly over the days. For scenarios longer
+  than 31 days, the total is shown as usage only, and plan prices are per period, not a scenario total.
+- Operation limits (Monitor: at most 288 checks per day at the 5-minute minimum interval; 50 targets per monitor)
+  are checked. A blocked workload never qualifies a plan.
+
+## Source review status
+
+Documentation reviewed **2026-11-29** from:
+
+- https://www.firecrawl.dev/pricing
+- https://docs.firecrawl.dev/billing
+- https://docs.firecrawl.dev/features/scrape
+- https://docs.firecrawl.dev/features/llm-extract
+- https://docs.firecrawl.dev/features/change-tracking
+- https://docs.firecrawl.dev/features/monitoring
+
+No live workflow test has been run, and no Firecrawl API was called.
+
+### Reference rates in the brief vs. current documentation
+
+The Milestone 1 brief expected 1,500 / 7,500 / 10,500 credits for 50 pages × 1 check/day × 30 days, which
+implies 1 / 5 / 7 credits per check. Firecrawl's documentation, as reviewed, gives:
+
+| Approach                                  | Documented credits per check            | 50 × 1 × 30 |
+| ----------------------------------------- | --------------------------------------- | ----------- |
+| Basic scrape + custom comparison          | 1 (scrape)                              | 1,500       |
+| JSON extraction + custom comparison       | 1 + 4 (JSON format)                     | 7,500       |
+| Monitor (git-diff) + deterministic parser | 1 per URL per check, git-diff +0        | 1,500       |
+| Monitor (JSON mode), optional             | 1 + 4                                   | 7,500       |
+
+The brief's values are kept as a dated illustrative fixture (`tests/fixtures/brief-reference-catalog.ts`), and a
+unit test still reproduces 1,500 / 7,500 / 10,500 from them.
+
+### Known limitations
+
+- Monitor AI judging (+1 credit per changed page the judge validates) depends on how often pages change, so it is
+  excluded and listed as an add-on.
+- Pay-as-you-go top-ups and the "overage allowance" are described but not converted to dollars. The docs do not
+  fully specify how they interact.
+- Scale-plan rollover is described inconsistently (pricing page vs. billing docs) and is ignored in plan fit.
+- Taxes are excluded. Firecrawl calculates local tax at checkout.
+- The comparison page needs JavaScript (the workload comes from the URL on a static host).
+
+## Deploying (static hosting)
+
+`npm run build` writes a complete static site to `out/`. Any static host works:
+
+- **Build command:** `npm ci && npm run build`
+- **Output directory:** `out`
+- **Node version:** from `.nvmrc` (26.13.0)
+- **Environment variables:** none
+- `trailingSlash: true` emits `compare/index.html`, so `/compare/` works without rewrites. Serve `404.html` for
+  unknown paths, and serve `catalog.json` as `application/json`.
+
+Next.js collects anonymous build telemetry by default. Set `NEXT_TELEMETRY_DISABLED=1` to opt out.
+>>>>>>> origin/main
