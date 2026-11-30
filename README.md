@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. With the Supabase settings unset, the app serves a read-only bundled snapshot of **91 published listings and 0 drafts**. With Supabase configured, public reads go to PostgreSQL and database outages show an error. Next.js requires a server for the directory, comparison, and editor.
+Open http://localhost:3000. With the Supabase settings unset, the app serves a read-only bundled snapshot of **91 published listings**. The canonical catalog also holds **294 editor-review drafts** for **385 total records**. Public routes filter out drafts. With Supabase configured, public reads go to PostgreSQL and database outages show an error. Next.js requires a server for the directory, comparison, and editor.
 
 ### Enable PostgreSQL and the editor
 
@@ -67,9 +67,13 @@ Upload in this order:
 1. `out/atlas-import/atlas-001.json` (50 listings)
 2. `out/atlas-import/atlas-002.json` (41 listings)
 
-`out/atlas-import/manifest.txt` lists the files from the current run. Each file holds 1–50 listings and at most 450,000 bytes. The generator includes only published records, validates each batch, and preserves catalog order. Batches are generated build artifacts. To add the next batch, edit the canonical file, run validation and generation, and use the new manifest. To generate files for specific published slugs, run `npm run catalog:batches -- slug-one slug-two`. These files and their manifest go under `out/atlas-import/targeted/`.
+`out/atlas-import/manifest.txt` lists the files from the current run. Each file holds 1–50 listings and at most 450,000 bytes. The generator includes only published records, validates each batch, and preserves catalog order. Use `npm run catalog:batches -- --since <git-ref>` for published-only changes since a reviewed baseline. An empty targeted manifest means there is nothing to import. Batches are generated build artifacts. To add the next batch, edit the canonical file, run validation and generation, and use the new manifest. To generate files for specific published slugs, run `npm run catalog:batches -- slug-one slug-two`. These files and their manifest go under `out/atlas-import/targeted/`.
 
 The importer commits each file as one transaction. Preview lists counts and conflicts. Imports protect listings predating import tracking, listings edited or archived outside a batch, and listings with newer matching evidence dates. Existing provider websites are retained because provider metadata is shared across listings. Rerunning an unchanged import preserves counts and slugs. For a conflict, compare the hosted record with the full intended listing and merge it in the editor, or generate a batch without that slug. Keep any reviewed hosted changes in the canonical JSON when they should ship in the bundled snapshot.
+
+### Review the expansion catalog
+
+Use the [batch approval and local import instructions](docs/catalog-publication.md) to review and publish explicitly selected drafts. Start with the [review backlog](docs/catalog-review-backlog.md) and [research and publication workflow](docs/catalog-expansion.md). Open the provider evidence before setting verification dates, and confirm pricing units and plans before entering numeric prices or free-tier flags. The expanded research records are drafts. The current targeted manifest against the milestone baseline is empty.
 
 ### Add Video editing to an already seeded project
 

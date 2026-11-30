@@ -8,8 +8,10 @@ import { catalogSchema, listingSchema } from '@/lib/atlas/schema';
 const db = new PGlite();
 const admin = '00000000-0000-4000-8000-000000000001';
 const visitor = '00000000-0000-4000-8000-000000000002';
+const draftEditor = '00000000-0000-4000-8000-000000000003';
 const tools = catalogSchema.parse(seed).tools;
 const published = tools.filter(tool => tool.status === 'published');
+const drafts = tools.filter(tool => tool.status === 'draft');
 async function importBatch(payload: unknown, dryRun = false) {
   const { rows } = await db.query<{ result: { created: number; updated: number; unchanged: number; conflicts: string[] } }>(
     'select public.save_atlas(payload => $1::jsonb, import_mode => true, dry_run => $2) as result',
@@ -39,7 +41,7 @@ beforeAll(async () => {
     create role authenticated;
     create schema auth;
     create table auth.users(id uuid primary key);
-    insert into auth.users values ('${admin}'), ('${visitor}');
+    insert into auth.users values ('${admin}'), ('${visitor}'), ('${draftEditor}');
     create function auth.uid() returns uuid language sql stable
     as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     grant usage on schema auth to anon, authenticated;
@@ -47,12 +49,30 @@ beforeAll(async () => {
   for (const file of readdirSync('supabase/migrations').filter(file => file.endsWith('.sql')).sort()) {
     await db.exec(readFileSync(`supabase/migrations/${file}`, 'utf8'));
   }
-  await db.exec(`insert into atlas_private.admins values ('${admin}')`);
+  await db.exec(`insert into atlas_private.admins values ('${admin}'), ('${draftEditor}')`);
   await asRole('authenticated', admin);
   for (const batch of splitCatalog(published)) await importBatch(batch);
+  await asRole('authenticated', draftEditor);
+  for (const batch of splitCatalog(drafts)) await importBatch(batch);
 }, 30000);
 
 afterAll(async () => { await db.close(); });
+
+it('pages the full editor catalog and exposes only published records to visitors', async () => {
+  await asRole('authenticated', draftEditor);
+  const count = await db.query<{ total: number }>('select count(*)::int as total from public.atlas_listings');
+  expect(count.rows[0]?.total).toBe(tools.length);
+  const editorPage = await db.query('select slug from public.atlas_listings where status = $1 order by slug limit 25 offset 250', ['draft']);
+  expect(editorPage.rows).toHaveLength(25);
+  for (const [role, user] of [['anon', ''], ['authenticated', visitor]] as const) {
+    await asRole(role, user);
+    expect((await db.query('select slug from public.atlas_listings where slug = $1', ['lovable'])).rows).toEqual([]);
+    const last = await search({ page: Math.ceil(published.length / 8) });
+    expect(last.total).toBe(published.length);
+    expect(last.tools).toHaveLength((published.length - 1) % 8 + 1);
+    expect((await search({ q: 'lovable' })).tools).toEqual([]);
+  }
+});
 
 it('queries PostgreSQL full-text search, combined filters and stable pages', async () => {
   await asRole('anon');

@@ -5,8 +5,26 @@ import { createDraft } from '@/lib/atlas/draft';
 import { formatPrice } from '@/lib/atlas/display';
 import { categories, catalogSchema, filtersSchema, listingSchema } from '@/lib/atlas/schema';
 import { fetchModelDraft } from '@/lib/atlas/model-import';
+import { publishedChanges, splitCatalog } from '../scripts/catalog-batches.mts';
+import { getListing, guideIndex, searchCatalog } from '@/lib/atlas/data';
 
 describe('catalog validation', () => {
+  it('deduplicates catalog identities and excludes review drafts from targeted imports', () => {
+    const tools = catalogSchema.parse(seed).tools;
+    const published = tools.filter(tool => tool.status === 'published');
+    const drafts = tools.filter(tool => tool.status === 'draft');
+    expect(tools.length).toBeGreaterThanOrEqual(250);
+    const identity = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    expect(new Set(tools.map(tool => identity(tool.name))).size).toBe(tools.length);
+    expect(new Set(tools.map(tool => tool.official_url.replace(/\/$/, '').toLowerCase())).size).toBe(tools.length);
+    for (const draft of drafts.filter(tool => !tool.sources.some(source => source.manually_verified))) {
+      expect(draft.prices.every(price => price.amount === null && price.usage_rate === null && !price.free_tier)).toBe(true);
+    }
+    expect(publishedChanges(tools, published)).toEqual([]);
+    const changed = { ...published[0]!, summary: 'Edited summary' };
+    expect(splitCatalog(publishedChanges([changed, ...drafts], published))).toEqual([[changed]]);
+    expect(catalogSchema.safeParse({ schemaVersion: 2, tools: [published[0], published[0]] }).success).toBe(false);
+  });
   it('validates the expanded catalog and covers every required category', () => {
     const tools = catalogSchema.parse(seed).tools;
     expect(tools.filter(tool => tool.status === 'published').length).toBeGreaterThanOrEqual(75);
@@ -38,6 +56,28 @@ describe('catalog validation', () => {
   it('bounds malformed queries and pagination', () => {
     expect(filtersSchema.parse({ page: '-2', q: 'x'.repeat(121), open: 'any', api: 'yes' }))
       .toMatchObject({ page: 1, q: '', open: undefined, api: 'yes' });
+  });
+
+  it('filters private drafts before bundled lookup, search, and pagination', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', '');
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', '');
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', '');
+    try {
+      const tools = catalogSchema.parse(seed).tools;
+      const published = tools.filter(tool => tool.status === 'published');
+      const draft = tools.find(tool => tool.status === 'draft')!;
+      const first = await searchCatalog(filtersSchema.parse({}));
+      const last = await searchCatalog(filtersSchema.parse({ page: Math.ceil(published.length / 8) }));
+      expect(first.total).toBe(published.length);
+      expect(first.tools).toHaveLength(8);
+      expect(last.tools.every(tool => tool.status === 'published')).toBe(true);
+      const named = await searchCatalog(filtersSchema.parse({ q: draft.name }));
+      expect(named.tools.some(tool => tool.slug === draft.slug)).toBe(false);
+      expect(await getListing(draft.slug)).toBeNull();
+      expect((await guideIndex()).some(guide => guide.toolSlug === draft.slug)).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
 
@@ -80,7 +120,7 @@ it('accepts five maximum-length comparison slugs while bounding the URL and remo
 
 it('keeps video editing facts grounded in reviewed evidence and accepts legacy records', () => {
   const tools = catalogSchema.parse(seed).tools;
-  const video = tools.filter(tool => tool.categories.includes('Video editing'));
+  const video = tools.filter(tool => tool.status === 'published' && tool.categories.includes('Video editing'));
   expect(video).toHaveLength(5);
   expect(video.every(tool => tool.categories.includes('Media tools') && tool.video_editing)).toBe(true);
   const editor = video[0]!;

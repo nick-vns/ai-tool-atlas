@@ -2,9 +2,9 @@
 
 ## Request paths
 
-The Next.js App Router renders the directory and details on the server. When Supabase is configured, public requests use its public API key without a user session. Search uses weighted PostgreSQL full-text search over the name, description, taxonomy, provider, integrations, best-use text and access. Search tries all terms first and ranks partial matches when no listing matches the full query. A GIN index covers published tools. Filters intersect through taxonomy and pricing joins, with an eight-item page sorted by rank, name, then slug. The credential-free preview uses bundled JSON and token matching. It shares filters and pagination with the live catalog, and its search ranking may differ from PostgreSQL.
+The Next.js App Router renders the directory and details on the server. When Supabase is configured, public requests use its public API key without a user session. Search uses weighted PostgreSQL full-text search over the name, description, taxonomy, provider, integrations, best-use text and access. Search tries all terms first and ranks partial matches when no listing matches the full query. A GIN index covers published tools. Filters intersect through taxonomy and pricing joins, with an eight-item page sorted by rank, name, then slug. The credential-free preview uses bundled JSON and token matching. It shares filters and pagination with the live catalog, and its search ranking may differ from PostgreSQL. The catalog module validates the canonical snapshot on load, selects published records, and sends only the current page of list results across the client boundary.
 
-The comparison URL contains up to five stable tool slugs. The directory preserves the selection for the browser tab across filtering, pagination, and reloads. Detail and guide routes use stable slugs and metadata. The original Firecrawl workload calculator remains a distinct static-data feature.
+The comparison URL contains up to five stable tool slugs. The directory preserves the selection for the browser tab across filtering, pagination, and reloads. Detail and guide routes use stable slugs and metadata.
 
 ## Database and access
 

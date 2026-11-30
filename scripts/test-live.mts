@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
+import { approveListings, materialDigest, prepareApproval } from './catalog-approve.mts';
+import { createDraft } from '../src/lib/atlas/draft.ts';
 import { readCatalog, splitCatalog } from './catalog-batches.mts';
 
 function cli(args: string[]) {
@@ -44,13 +46,29 @@ try {
     });
   }
 
-  const seed = (await readCatalog()).tools.filter(tool => tool.status === 'published');
+  const catalog = await readCatalog();
+  const seed = catalog.tools.filter(tool => tool.status === 'published');
   for (const batch of splitCatalog(seed)) {
     const inserted = await admin.rpc('save_atlas', { payload: batch, import_mode: true });
     assert.ifError(inserted.error);
     const repeated = await admin.rpc('save_atlas', { payload: batch, import_mode: true });
     assert.ifError(repeated.error);
     assert.deepEqual(repeated.data, { created: 0, updated: 0, unchanged: batch.length, conflicts: [], dry_run: false });
+  }
+  const candidate = catalog.tools.find(tool => tool.status === 'draft');
+  if (candidate) {
+    const draft = { ...candidate, slug: `e2e-${runId}-expansion-draft` };
+    const saved = await admin.rpc('save_atlas', { payload: [draft], import_mode: true });
+    assert.ifError(saved.error);
+    const repeated = await admin.rpc('save_atlas', { payload: [draft], import_mode: true });
+    assert.ifError(repeated.error);
+    assert.equal(repeated.data.unchanged, 1);
+    const publicSearch = await visitor.rpc('search_atlas', { filters: { q: candidate.name } });
+    assert.ifError(publicSearch.error);
+    assert.equal(publicSearch.data.tools.some((tool: { slug: string }) => tool.slug === draft.slug), false);
+    const publicDetail = await visitor.from('atlas_listings').select('slug').eq('slug', draft.slug).maybeSingle();
+    assert.ifError(publicDetail.error);
+    assert.equal(publicDetail.data, null);
   }
   const anonymousWrite = await visitor.rpc('save_atlas', { payload: seed.slice(0, 1), import_mode: true });
   assert.ok(anonymousWrite.error, 'Anonymous write succeeded unexpectedly');
@@ -60,6 +78,17 @@ try {
   assert.ifError(directory.error);
   assert.equal(directory.data.total, seed.length);
   console.log(`Verified live Supabase with ${directory.data.total} published listings, repeat imports, and anonymous write denial.`);
+  const timings: number[] = [];
+  for (const filters of [{}, { q: 'video editing' }, { category: 'Research tools', page: 2 }]) {
+    for (let sample = 0; sample < 5; sample++) {
+      const start = performance.now();
+      const result = await visitor.rpc('search_atlas', { filters });
+      assert.ifError(result.error);
+      timings.push(performance.now() - start);
+    }
+  }
+  timings.sort((a, b) => a - b);
+  console.log(`Local search RPC median ${timings[7]!.toFixed(1)} ms across 15 requests. First page JSON: ${Buffer.byteLength(JSON.stringify(directory.data))} bytes.`);
 
   const account = await operator.auth.admin.createUser({
     email: `atlas-viewer-${runId}@example.com`, password, email_confirm: true,
@@ -101,6 +130,40 @@ try {
   console.log('Verified both anonymous and signed-in non-editor restrictions and database validation.');
 
   execFileSync('npm', ['run', 'test:e2e', '--', '--grep-invert', 'empty configured catalog'], { stdio: 'inherit', env });
+
+  // Exercise the approval-to-import path with synthetic evidence in a disposable database.
+  const day = new Date().toISOString().slice(0, 10);
+  const synthetic = createDraft('https://example.com/atlas-approval-fixture');
+  synthetic.slug = `e2e-${runId}-approval`;
+  synthetic.name = `Approval test ${runId}`;
+  synthetic.sources[0]!.checked_at = day;
+  const testCatalog = { schemaVersion: 2 as const, tools: [synthetic] };
+  const review = { sourceCheckDate: day, entries: [
+    { slug: synthetic.slug, status: 'ready' as const, digest: materialDigest(synthetic), note: 'Synthetic integration test' },
+  ] };
+  const signed = { ...prepareApproval(testCatalog, review, [synthetic.slug]), humanReview: true, reviewedOn: day };
+  const { catalog: approved } = approveListings(testCatalog, review, signed);
+  const upload = { payload: splitCatalog(approved.tools)[0]!, import_mode: true };
+  const preview = await admin.rpc('save_atlas', { ...upload, dry_run: true });
+  assert.ifError(preview.error);
+  assert.equal(preview.data.created, 1);
+  const stillPrivate = await visitor.from('atlas_listings').select('slug').eq('slug', synthetic.slug).maybeSingle();
+  assert.ifError(stillPrivate.error);
+  assert.equal(stillPrivate.data, null);
+  const imported = await admin.rpc('save_atlas', upload);
+  assert.ifError(imported.error);
+  assert.equal(imported.data.created, 1);
+  const repeat = await admin.rpc('save_atlas', upload);
+  assert.ifError(repeat.error);
+  assert.equal(repeat.data.unchanged, 1);
+  const found = await visitor.rpc('search_atlas', { filters: { q: synthetic.name, category: 'AI apps' } });
+  assert.ifError(found.error);
+  assert.equal(found.data.tools[0]?.slug, synthetic.slug);
+  const detail = await visitor.from('atlas_listings').select('slug').eq('slug', synthetic.slug).single();
+  assert.ifError(detail.error);
+  assert.equal(detail.data.slug, synthetic.slug);
+  console.log('Verified approval, preview, published import, repeat import, anonymous detail and category search.');
+
 } finally {
   cli(['db', 'query', `delete from public.tools where slug like 'e2e-${runId}-%'`]);
   if (nonEditorId) await operator.auth.admin.deleteUser(nonEditorId);

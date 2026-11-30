@@ -1,0 +1,1769 @@
+{
+  "sourceCheckDate": "2026-11-30",
+  "entries": [
+    {
+      "slug": "make",
+      "status": "ready",
+      "digest": "c63aeac041748b56afa608fcd7bc5a73ac81e48a0b8a5070f2c0935e9580f43a",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "lindy",
+      "status": "ready",
+      "digest": "70bd9afba2199ea7973330109a92486daef95901562a6d36d0b5bc2d715cbfc2",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "gumloop",
+      "status": "ready",
+      "digest": "dae166b032d16bdcb91e555b452562a394155dea87991549cd3d43b457b9cff8",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "relevance-ai",
+      "status": "ready",
+      "digest": "875bb3bcf409d8d4f586ef0147661306fd893950d1d526d5974ee71d1e442375",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "manus",
+      "status": "ready",
+      "digest": "2eebc6dcbce7c3046133871868f393b353807d8355445fc800546caaaed69839",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "browser-use",
+      "status": "ready",
+      "digest": "bdcb39a901b8dcb4b56df9b788ac74d6e7dc53311312b931624641287b657d3b",
+      "note": "Confirm the current package, documented runtime and model/provider prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "stagehand",
+      "status": "ready",
+      "digest": "02565f3c65e210ae905a521b6bed17ca95661fed164dc5da4c7e0694fdf380c5",
+      "note": "Confirm the current package, documented runtime and model/provider prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "ag2",
+      "status": "ready",
+      "digest": "a8f57b9997871913674b0eb82f464b8c734b100785df55ab70b49d636849c1f8",
+      "note": "Confirm the current package, documented runtime and model/provider prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "google-adk",
+      "status": "ready",
+      "digest": "ab656709c5c50cec04154368ea1f410745b1146ca6bf4bf56f244d9b1fb232ef",
+      "note": "Confirm the current package, documented runtime and model/provider prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "amazon-bedrock-agents",
+      "status": "research",
+      "digest": "c75f411be16f56a8ab27cde78e9c043162d7a4a596a3b2a173a759cecc31aa64",
+      "note": "AWS labels classic Bedrock Agents as maintenance mode and directs new work to AgentCore. Confirm existing and new account eligibility. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "mastra",
+      "status": "ready",
+      "digest": "71ea1af2c6e5f547c6bf0c14b262c8b5919dc5a7e1093288eb5a473a85d846cd",
+      "note": "Confirm the current package, documented runtime and model/provider prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "rasa",
+      "status": "research",
+      "digest": "eb9a5cbb078501a5eacc3cff576cdf90dcc13b6285da028cef70c67b2547e768",
+      "note": "Provider documentation now uses Mantle branding. Verify the scope of the rename, supported APIs and Rasa distribution before rewriting. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "botpress",
+      "status": "ready",
+      "digest": "3c6548338e3af4f2018f367a918469bce87b4e4e9298f8aed10783767ab3bd44",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "voiceflow",
+      "status": "ready",
+      "digest": "62b0e5843095c4198114a83254aa477709c705ca8bc38e78454df5e5b0493f27",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "vapi",
+      "status": "ready",
+      "digest": "6f80c4d4ec42bc9b8c16377e01333bdbe1bf56c669d7a312247e253c4f36c16a",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "retell-ai",
+      "status": "ready",
+      "digest": "2cec813be54dee947b48dcc7eb72a592d25cd21d86713195a1604d07662c0140",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "livekit-agents",
+      "status": "ready",
+      "digest": "9d86ff8ca14e2ed17de9166380c7f28b34a016380b66fd0921d9428e90c9cb98",
+      "note": "Confirm the current package, documented runtime and model/provider prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "pipecat",
+      "status": "ready",
+      "digest": "409bb95d14b63780552f58745539880251372c0569b763df8e909068a53a61a0",
+      "note": "Confirm the current package, documented runtime and model/provider prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "intercom-fin",
+      "status": "ready",
+      "digest": "e7560e2a0c77a4fa2d8d07ee6babf3b29dec920401bfe94968a1ac7775c86967",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "zendesk-ai-agents",
+      "status": "ready",
+      "digest": "d3851e826989907249e25c7e0cd6c4b802e9cb7ebb027d32e0cd248820be631e",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "microsoft-copilot-studio",
+      "status": "ready",
+      "digest": "472880253062de6d4709b464601928564d8493e828bbac4cc28f70dcf24d70dd",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "salesforce-agentforce",
+      "status": "ready",
+      "digest": "3688251b2dbe6161bdd4c252fa45ec20050f6896a3427c911ee5eda3e1c64b9b",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "workato",
+      "status": "ready",
+      "digest": "71fe9af34dff6c9a61c900e5ff94d0cc52be1cf442477ce591f367c61bb5f1fb",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "tray-ai",
+      "status": "ready",
+      "digest": "126cb8d3eeb04a2a7f92b653a6676cad0de3599b79e0ca829d5ac9b72256c111",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "pipedream",
+      "status": "ready",
+      "digest": "dc1457511ef7b71df870f17e6dbf1aedeb4e35250b94ac261af7e48435f51e8f",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "kestra",
+      "status": "ready",
+      "digest": "1581d537d7a0b8ea41228d424928f6effcdc78383933dc712d195d4ebe30bf11",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "prefect",
+      "status": "ready",
+      "digest": "9c6b51d7dd05645cb0b2950533170a2c6a3eebe07b3abd10de86a8d6b7d59dad",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "airbyte",
+      "status": "ready",
+      "digest": "24c2630c4feb00d764d8e60e25ec235586f1cc0832d5a17f6934d55028755d4c",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "parabola",
+      "status": "ready",
+      "digest": "3f414b18adbd70db4bc3940195d5f69482c2e3c3975c5bb743dec53a4a38a6d8",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "relay-app",
+      "status": "discontinued",
+      "digest": "f100c317722155a507352048dae824b03a271caab81474b9e42a437908cc9c1f",
+      "note": "Official shutdown notice reports September 2026 closure. Keep as private historical context. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "dust",
+      "status": "ready",
+      "digest": "d3a5272a75dc8ccdb6ed9feec235f7c975ab423e108d122f79189962b3ff576f",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "microsoft-365-copilot",
+      "status": "ready",
+      "digest": "2fdbd9c374c843d8fe531e78d49c6d12e4860a25ca8d67a41b961eaaeec55755",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "grok",
+      "status": "ready",
+      "digest": "30de0f530fcc4931e4c409e6d82260e363c926efe48ab6fad2d92b7add27ea64",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "le-chat",
+      "status": "ready",
+      "digest": "f2321d0bdf1484e3283e1a7b05c5c55c97570ba3be192d3796102119c1c3cfba",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "poe",
+      "status": "ready",
+      "digest": "7b6c2b13d27ffc4d7012f05807252e74e9ec1357e63a8128a0434e50cbab1f58",
+      "note": "The official FAQ covers bot access, and creator documentation confirms a points-metered API. Compare account-level limits and leave prices unconfirmed."
+    },
+    {
+      "slug": "character-ai",
+      "status": "research",
+      "digest": "029225b2fe6eeda7ba7b8dcedd97ec83770ad9acda60c80c8d660437432dff10",
+      "note": "The provider blog reports Chapter 11 proceedings. Confirm current public access and restrictions in dedicated product documentation. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "deepseek-chat",
+      "status": "research",
+      "digest": "fb19d4bf0bcee1bfb3a6ab21985b8c7c93b43997def76362d97848509c91d5b2",
+      "note": "The official homepage gives a product entry point. Cross-check current app modalities and plan/region requirements using a product source. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "tabnine",
+      "status": "ready",
+      "digest": "31c38b052fb27c2df2292a9d0c84cdce5a5ae967ef61250f4f0723557c029ee6",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "amazon-q-developer",
+      "status": "ready",
+      "digest": "e12f6e32aeb95b738774a0a3d4f06aa29b794ad315cb1c5bded8ff5463af1983",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "replit-agent",
+      "status": "ready",
+      "digest": "721569fe8033b484a15d567080ff188b41730ff2f76c05ef9b7196f0a4e54ae9",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "bolt-new",
+      "status": "ready",
+      "digest": "005e4f9f4feaaf85536d9f6ecc3294a21dde72bf95f8c68543f64310a2fe0d0d",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "lovable",
+      "status": "ready",
+      "digest": "482aaa974680d301d5fd2c7f0bf40505386e9979cd282fe25adce35fcee7ca33",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "v0",
+      "status": "ready",
+      "digest": "306ef866f5ab87901c5e24d1b13886c2f0da36cf757b75a73b6a11d86f89934e",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "devin",
+      "status": "ready",
+      "digest": "9fcf01b33dfcf301a622232d384542a30a12e7cc8f3f0e370a4a84d6941aa731",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "qodo",
+      "status": "ready",
+      "digest": "319503de25ec11981a3d199241658cde53a0e99ad9a9c82e16b52dd73b8da383",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "coderabbit",
+      "status": "ready",
+      "digest": "1babb9750cfae51ffbab3ae5d35102d8cc47455d32fc1601e2f0132000100277",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "graphite",
+      "status": "ready",
+      "digest": "265db25c03114e153e23c07ce90e150b305002a3e9fa8d3eadbf054a11080757",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "junie",
+      "status": "ready",
+      "digest": "4f062a9f78feffba7a432ad4a4f928bd99f510ca06b1e1232008dd6c53b48027",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "jetbrains-ai-assistant",
+      "status": "ready",
+      "digest": "989ed785763d1cf3d7e72f6acf36b1747596fe3a585c763faf0d2b0ee162af9b",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "augment-code",
+      "status": "ready",
+      "digest": "c888eb3335537b8b66ca53a09039cd6f1ae4ebfe75ed2dec655907116ff00cfe",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "sentry-seer",
+      "status": "ready",
+      "digest": "296e8b1c44c458e7e5210e4654c0a1aeded8b9f8c9d865a15640fa4b9fdce974",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "mintlify",
+      "status": "ready",
+      "digest": "7bcea56ff7be646093bb3e9099ffded1687a50b4f11f19fbf2c4861f75bad5fa",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "greptile",
+      "status": "ready",
+      "digest": "bc11a25e56d1789af1f50cd9a4a0377d42f5fab6e38257060e99888432e76a1d",
+      "note": "Confirm the supported editor or hosting surface, repository access and plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "scite",
+      "status": "ready",
+      "digest": "de3dc708d5643724e2af2cd51e3c95f5805d6adab274f3434f2c4761ed888476",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "scispace",
+      "status": "ready",
+      "digest": "f0518183dc96f4f2fa5826cf4cf074ee523c4f503403244366f40c832d308d6e",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "researchrabbit",
+      "status": "ready",
+      "digest": "15784329f5ab3d56ad0bfb27526040139b1333c2cfac314b9da1ee2ee28e7fe1",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "litmaps",
+      "status": "ready",
+      "digest": "1db7e0887ec481cdd17edb41d480ac200b5ec0a1e8fb54cd8c1996a9ee9f7f6f",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "scholarcy",
+      "status": "ready",
+      "digest": "13888ea92d777d2e4263f6fc40ecb25541d731fc37de3a118d3cea568a10e95d",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "undermind",
+      "status": "ready",
+      "digest": "5bf3b32cdb7837e1077e415f72b7c3a75350b26e6ec5faa911ae31ece58ffd44",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "asta",
+      "status": "research",
+      "digest": "7500c2cec628aa34782ba79022830dccd8cf6f9cc8886c1fed95e200b7ad5502",
+      "note": "The source describes a broader Ai2 initiative. Confirm the exact public product and capabilities proposed by this record. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "explainpaper",
+      "status": "ready",
+      "digest": "30750dc6e89799a2d10429e9a4118ad25c354f0e23866dcd2a234db2d9c52aff",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "chatpdf",
+      "status": "ready",
+      "digest": "57b08f7c696dab6a8718ec1a8f9cba509dea19fb8ec04e6f26cb55334ee67661",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "humata",
+      "status": "ready",
+      "digest": "2ccbd303311682b3ebe650cf8700dcc13c9baefe6cce58eaccdba6c9ac471929",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "you-com",
+      "status": "ready",
+      "digest": "f08e8ab6fe0cb6e188255ab5549bd222e965ef4477fe4fa00dfa6b2af2c55d2f",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "alphasense",
+      "status": "ready",
+      "digest": "1da8cd12d6b8588c7418252ca941e245597ac6e536c67a7fdb577e2e999eb807",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "exa",
+      "status": "ready",
+      "digest": "797893efe83847594dd65a48c0b297fe99b747e4a2e88645581baa5c2c15acd9",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "tavily",
+      "status": "ready",
+      "digest": "e94c373556458bbf1bec8150eff2af3c4500323f7a397e48ea6cb4172c94d718",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "parallel",
+      "status": "ready",
+      "digest": "2423f76b5368d1c9cb4578cc689b72d9f4746d36fbd5655be4464d77f40e5595",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "brave-search-api",
+      "status": "ready",
+      "digest": "90a55a5243da2469fbaceba0eeb4a1f3e85d49a877b79ce68df9d4a705879a79",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "ideogram",
+      "status": "ready",
+      "digest": "736e0d1e1ee886f3fa906211315c7ff65c758a602553c46aec7137efb53ed946",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "recraft",
+      "status": "ready",
+      "digest": "7c92715cf9672fb2541765b8095fdebcad7284aef7f205d442da3a4d86e380b7",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "leonardo-ai",
+      "status": "ready",
+      "digest": "e2a35f7a50e5ff71869d8624c75acdb5b2f62eb113eb15516943ef82a4083604",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "krea",
+      "status": "ready",
+      "digest": "3032edddc4748be0c30e6056fabc094c48a06d4c2aeb62691dd256f1dc38c91f",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "freepik-ai",
+      "status": "ready",
+      "digest": "b17ca74fb8b9637dbde5f6513d3381c4b9690d8549cbb109f316bba27d27833e",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "photoroom",
+      "status": "ready",
+      "digest": "4fd2b51e9e3224cb779a3827cad6ebd6354978c5ad2f4524627772cd78956456",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "remove-bg",
+      "status": "ready",
+      "digest": "54adc8b1b2c98bf91ebd7dd17222580c1ee4f776691e4d757cf84934433b5e35",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "clipdrop",
+      "status": "ready",
+      "digest": "72798421454a9ed41f44d745f6e274d7e790829c507d5d64f12c405c4641de4a",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "topaz-photo",
+      "status": "ready",
+      "digest": "682b1f714c20aede7e92e0d36c42c33cde33b11bf4efd71948d22e10b3ae1f20",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "topaz-video",
+      "status": "ready",
+      "digest": "6544653c69a429b7d723dc95165bef36ef7ef4d58a66f388da51d163b2731a67",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "meshy",
+      "status": "ready",
+      "digest": "bbb086e7ecc32fae5f6c7d0e9b2c5a3d9cc098decda6d87e0f643dd4a37964d6",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "tripo",
+      "status": "ready",
+      "digest": "3cf6a9d4ffbd4ff1fe187c6b02c5e12220fcb28bf61dd6bf562f91f97e440e94",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "invoke",
+      "status": "ready",
+      "digest": "70e2b26e1272c242b8d44bdb1d131f4c8a2abc24183879de69d1308c170fc0fc",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "krita-ai-diffusion",
+      "status": "ready",
+      "digest": "4e078d65827b36c412a645f3e4076ffb6d7947ddc69479063186eccad61e8959",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "realesrgan",
+      "status": "ready",
+      "digest": "c409998ced52edd6bf286b2799c0368a6e54edb6679e4723d4ced55c00b669d0",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "upscayl",
+      "status": "ready",
+      "digest": "d7d66c906ac47c693264e50117686d89bdb97f2071f52f886440f680f61a8e84",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "luma-dream-machine",
+      "status": "research",
+      "digest": "d95959912bcaafd11f6e517623ccbe2bc543878bcc2489abc666fbdda42c1c75",
+      "note": "The official route redirects into the app. Locate descriptive documentation for access and the proposed workflow. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "pika",
+      "status": "ready",
+      "digest": "a5c938c18df5d91ea99dbe99d62c11f74b47d0cb22ed79814400cc7987934dca",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "vidu",
+      "status": "ready",
+      "digest": "a15d491c1c489c316be235f8fe31cc0921889e841192343883d22a314347cdb3",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "hailuo-ai",
+      "status": "research",
+      "digest": "d0a0dabf06c3ebcfd93c23e644114cef51e7c020f3d97cbc336b2bf8415eff10",
+      "note": "MiniMax documents the Hailuo model and a partner integration. The standalone app timed out, so independently confirm standalone access and export terms before approving this listing."
+    },
+    {
+      "slug": "synthesia",
+      "status": "ready",
+      "digest": "3b46bfc0dbec21a9e4e25fdff1ac029cc05138796f6b627fe783bdb2fe67fc21",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "heygen",
+      "status": "ready",
+      "digest": "d00e90e4e6f80fe936ccf82fc3650c71651fb51d57d6818af67575878d5ec584",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "d-id",
+      "status": "ready",
+      "digest": "9b5bad4acc04d4c1ae39d5ba284850fe288193a7d95c3fa0257cbc51030ecf10",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "invideo-ai",
+      "status": "ready",
+      "digest": "17bb97a1d0c433c86a9310fe2d90cd21194f8fac11f9b54d63efd79dc8739626",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "capcut",
+      "status": "ready",
+      "digest": "ef4128991e091d8fb94e2223b281a26abbba121de1c1c49c7c5d5a5762b1a566",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "adobe-podcast",
+      "status": "ready",
+      "digest": "fbe3f6c6de1b882dd571a4fa9e0445e2f23f2da60609d726b3791b20ebaad117",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "suno",
+      "status": "ready",
+      "digest": "7aecff4e7c0340347fcff4c2e9ff0d9ffa95dc6419a1b61985098ae454f18e83",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "udio",
+      "status": "research",
+      "digest": "b9a01b70e04dd7cb4bd0cf6b425badb79ac58b15e75696784d2f8ac79e523f06",
+      "note": "Confirm current export/download rules and commercial restrictions from the provider before publication. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "stable-audio",
+      "status": "ready",
+      "digest": "8534013c40f8923a29a2293272b7e906585c21ab7a302483f6e9b96599b948bf",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "aiva",
+      "status": "ready",
+      "digest": "dae2b8ad3bfdeb824fc6dee2de853d90fe15162503433c1fc9e6af01d294bc87",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "soundraw",
+      "status": "ready",
+      "digest": "9f7ce86477e86c9bdc5439ca8602e5557e29bedced02e1ecbfa5d42df8d0a0fc",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "murf",
+      "status": "ready",
+      "digest": "4f0d26cdf464ceaa72be74ccb33c0cb8ef4b66137321098d20721e1029e4d67f",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "deepgram",
+      "status": "ready",
+      "digest": "3126e4fdd23562b37d22e076eaa2726ffbd3253837a24ea6fc4919ad9f195b43",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "assemblyai",
+      "status": "ready",
+      "digest": "8227e22aa3641111ad1ae1663f69fa81836ada495b82f822c9acd2cca94ddfe3",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "speechmatics",
+      "status": "ready",
+      "digest": "cc345be74b84b86c232dbffd5a6a89930448a97545b1d3bc6fb603841a1fa3b0",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "cartesia",
+      "status": "ready",
+      "digest": "db7c82028c954e5107808d275b96f442107888c2bccff1160fb229f711df8815",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "auphonic",
+      "status": "ready",
+      "digest": "ce2f45211996503097a7eeaaa3fb1ba2a19d7d7a92cdae5d7425813230b2c415",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "krisp",
+      "status": "ready",
+      "digest": "22ebe56f89071d419513ca51336eedacba40a10e5ca21122dae59efcade4f9ca",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "notion-ai",
+      "status": "ready",
+      "digest": "41eea988255fb40d10172b1a0a326bb7bc0ce79345a6f05900196906ce3f9946",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "grammarly",
+      "status": "ready",
+      "digest": "b1c2318aa542fd6725b0e8da1aaf401148ea787b6899fb00732112351015fbeb",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "jasper",
+      "status": "ready",
+      "digest": "677d34db2131266e4a144690fd7b12545663897eccb6652dde84748650477420",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "copy-ai",
+      "status": "ready",
+      "digest": "ac763179d2b7578204467ecd3c686b5f41f122389a0bbad956b054d678c9c1b4",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "gamma",
+      "status": "ready",
+      "digest": "a855c288e00b7193184d9619384afeef693844ade3fd5c2cac3f8af99f1d4162",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "beautiful-ai",
+      "status": "ready",
+      "digest": "7705644207ca169322d03a08296946439d93cc83f066322fef85e35bc8fb065e",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "otter",
+      "status": "ready",
+      "digest": "9bf1ba484da87fb57376c9440f27178b43364d72d44eea65a20e5754b69f7b09",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "fireflies",
+      "status": "ready",
+      "digest": "3f61b5bdeb79e44026b3c87c7fb455f29fa4efe0cd1e1c95fd97c448a1f58fbd",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "fathom",
+      "status": "ready",
+      "digest": "26bd80281ec92c78c2023db7906896a01c0b36d4e5a69b5dd9417dccf566b581",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "read-ai",
+      "status": "ready",
+      "digest": "f7d258dfead37e0750943f8b10bc027fa70dd4591868438f4ebbe260384437f5",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "tl-dv",
+      "status": "ready",
+      "digest": "8cd8caee26b8f7eda67390cccfc8d3d485277c614b2928bf2eebb5e16ddff6cf",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "granola",
+      "status": "ready",
+      "digest": "775d183066774cc1c8576b65ec78f357cafac0cb24432d9c2bee94b60adfb02b",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "superhuman",
+      "status": "ready",
+      "digest": "a8d0a7b25d2ef9aba642eb10f1727f7502b2e107662a4316a38fd67da2708785",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "rytr",
+      "status": "research",
+      "digest": "b111d325178fb7f84ccf08d2208f793f0b537560aac5a8b82e15b2494a470599",
+      "note": "The official site now describes relationship management and follow-up automation. Confirm the identity and availability of the original writing assistant. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "quillbot",
+      "status": "ready",
+      "digest": "429212d32e71f398a92e85f302fbd3a9af8fbe414556e4879a618eb0dcbae303",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "deepl",
+      "status": "ready",
+      "digest": "6ffb2a92e7d7c95f0ee3ac4953852d7c102c224839623177e43b5f39cd48d33d",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "deepl-write",
+      "status": "ready",
+      "digest": "a4125d90e3412c38f799f23689e2e6f8e011d7bce704e38e4a8471c29bf3f7e8",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "language-tool",
+      "status": "ready",
+      "digest": "85016f59c43f6a56e1de7c694384e2bd6c5f6556f433047939c97e1133404673",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "duolingo-max",
+      "status": "ready",
+      "digest": "54223a9e6601954372825b603e95d9d5b003e49eb95cde96698d19dd6d07a486",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "khanmigo",
+      "status": "ready",
+      "digest": "d7206a57d72fb2e1974ceabb0231f5ca3c78613228409a6cd291209b1138af51",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "magic-school",
+      "status": "ready",
+      "digest": "0c8e730e7da572ab5622ec8c2489bb3f603cb9acb73a18cf2967552adb5cf993",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "quizlet",
+      "status": "ready",
+      "digest": "72589e2181ebcd92baa79d9da9402a3b7efdceb249dbe46c11c17cbf5e5c864b",
+      "note": "The provider’s Practice Tests article verifies the specific AI workflow and eligibility. Confirm the intended locale and keep pricing and API availability unconfirmed."
+    },
+    {
+      "slug": "curipod",
+      "status": "ready",
+      "digest": "d0ba41435ee5c970196b1681ac067347c748cc3dd0d04ef1f4acade777b3870a",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "goblin-tools",
+      "status": "ready",
+      "digest": "9d36bf5fd789e63a95432059234f347ab779e6cc9be67c8581fa1591441347aa",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "rows",
+      "status": "ready",
+      "digest": "209ada401a9a2d26d142e29587136e7ce842ac4d721831c528d3b14fa379893d",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "numerous-ai",
+      "status": "ready",
+      "digest": "9d92394ece7ea24f03fd507cf870428ad1e78567c4e05ba7b7e37c3eac476324",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "julius-ai",
+      "status": "ready",
+      "digest": "1df2160fc59d9cf3c758800c5cf7be27dc9d7133d684bfeb011cafccb166af1a",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "hex",
+      "status": "ready",
+      "digest": "14acc94336e43eb3a30037616ed74a97d9324f34337fff6ba5307ac8b4d52811",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "power-bi-copilot",
+      "status": "ready",
+      "digest": "de6ed2a252e9e75456941e9e07db6b7f2bb486f968bb8fb7ac11311a7494b42c",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "thoughtspot-spotter",
+      "status": "ready",
+      "digest": "872ca85d1709d0c8f7ad3e925c476ccbaad22ea49924375f1beb02e070e0d286",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "harvey",
+      "status": "ready",
+      "digest": "9cf0aae3c10f33d2412d07f7909e37638b8dad037a3b2bb7809714a5fecef625",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "co-counsel",
+      "status": "ready",
+      "digest": "8676e84f5e713e72989a84b7503e32878911affb428a21299f9f8f5652bcfa56",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "spellbook",
+      "status": "ready",
+      "digest": "aba7fe8424c9dae988d759874d35559ce85cdb73b1ed98b774e069a3ff8caa8c",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "hedra",
+      "status": "research",
+      "digest": "958b344588a490c7384533d21022323d9dd05a3cdd21e3ff3eb95c76a7b2eb1f",
+      "note": "The provider now foregrounds its inference offering. Confirm current availability of the standalone character studio and the correct product link. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "clay",
+      "status": "ready",
+      "digest": "ca829a2b327af774134478bab464b8680482fdfa4791a64a47f52332dfbb0ae3",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "apollo",
+      "status": "ready",
+      "digest": "d4a23371b6b6c37da1bbf70002b2ec18d45edaa69e4d89537d9d6ee4e0410402",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "gong",
+      "status": "ready",
+      "digest": "c5332f15ceb6420e245bd1c08b3aeef6ed3df11286252887d65ee5584839face",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "surfer",
+      "status": "ready",
+      "digest": "645384006f8f9fc7008e8c14859873fcf5cf662c57ac4ad5c6a7233455025be8",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "marketmuse",
+      "status": "research",
+      "digest": "02f716b7f3b575c0484f82f6b4d24cef2a3ca61fd3455b3dae2bf5982a04d956",
+      "note": "The official page points to Siteimprove.ai. Confirm whether MarketMuse remains separately accessible after the acquisition. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "writer",
+      "status": "ready",
+      "digest": "79bb660dde5593d99e3b5d87bba89ad5dd0cf276f135e0f3adead5a78a872e1d",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "amazon-q-business",
+      "status": "ready",
+      "digest": "7222b9e1c78a5bfc3dd6c2445ffa2539b9101dc32bf79c88d6e54e444c27e0c5",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "hugging-face-endpoints",
+      "status": "ready",
+      "digest": "738e552712087f27f8d4e08e2ff81d0415e3623c4494da9ff7669002b37551a0",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "hugging-face-inference-providers",
+      "status": "ready",
+      "digest": "d64079cd231c1c6baec7e8deda0919e801187bf64ad08a8203a6f867301ba082",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "fireworks-ai",
+      "status": "ready",
+      "digest": "1f7982b21b6d2dc14b1349885b1b4192efb2e47780d0f2443022e49aafe96043",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "cerebras-inference",
+      "status": "ready",
+      "digest": "b7405dabbb8c8ee5d0f88148f089972675f675aa23d6c2a7990f345803b46766",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "modal",
+      "status": "ready",
+      "digest": "993ae28b9b240f8292cbcc6257caa84197ae03a514577b9637c5409195ea35f6",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "baseten",
+      "status": "ready",
+      "digest": "1a55fc2bacc3a4f29cf04032d65c6b439e0952a46213b86397e9822bb3084aef",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "runpod",
+      "status": "ready",
+      "digest": "6718b370daf0dc64db4c5caf09f10518749be5842b05c88bd500ba93bc99d452",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "fal",
+      "status": "ready",
+      "digest": "660fe45e470a9d9957d8af52c5eb445a349b1905b35efc6050fd5bc7411d3dba",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "beam",
+      "status": "ready",
+      "digest": "4c85a2419ee3244bb09036b54885645d7118d033336a7479140a3cdfb0279bca",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "bentoml",
+      "status": "ready",
+      "digest": "898be04b31ea34bfbce04c861029b145e00b38e596ee6fcf8dfea9af37696fee",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "sglang",
+      "status": "ready",
+      "digest": "f78d47d4482733f25729f605ed58dff81f0f406ad1dfe469bc048d501c8ee92c",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "lm-studio",
+      "status": "ready",
+      "digest": "656d8f300d5f345b39333e63f0842419bc5ed24991f194d47f3456fd32fde4aa",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "localai",
+      "status": "ready",
+      "digest": "0d272ae3a16784808a2067844762d647e5cf7ddf3a140caa4a1ac43200dda12d",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "jan",
+      "status": "ready",
+      "digest": "16f2e199c481c23ae9c6cf130324a298d2523ab8b35e425b068c8302f894e280",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "koboldcpp",
+      "status": "ready",
+      "digest": "0735ba6c30a3aad2640716e94cccc1d3cde88583b6a9008d06843a05a0f941c2",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "openvino-genai",
+      "status": "ready",
+      "digest": "42366b27ac1a40df464d12c97ec3093a8e7cdb9a8e226317230f3bbccec17d5e",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "executorch",
+      "status": "ready",
+      "digest": "554ac91ffabdde2347d17cad5a539b3cf4fa34d81d9e6daa7d37cae26fee6031",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "tensorrt-llm",
+      "status": "ready",
+      "digest": "4d8858cad127ab81ac5592ca25876c8b0b88e1c2535fe07fb1bbc9739828c3f4",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "triton-inference-server",
+      "status": "ready",
+      "digest": "607d28d79b30699b1984367f50cb87db33dd9ac01b4f4967aff3144c197503f9",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "kserve",
+      "status": "ready",
+      "digest": "c010ff331574d5f3c7664cb46e21b60add6bfa058631d481a6fd674d39c989b1",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "ray-serve",
+      "status": "ready",
+      "digest": "7103c105e9a9c0334b58e3163de3702b77bbcc22f3cc4a17bc621ba67897abf7",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "pinecone",
+      "status": "ready",
+      "digest": "1385f66dbb18254831cb7c4fae45736499ac1a283a7db215596adc1caf7a5192",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "weaviate",
+      "status": "ready",
+      "digest": "03aea215817734e3929e17a52ce1c10ef7f852a6f0ac29b4a78993519ff60768",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "qdrant",
+      "status": "ready",
+      "digest": "6935ba4aafed84f9bcddd1b9618ddc58014b35dace176730b62bb2a5c207834d",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "milvus",
+      "status": "ready",
+      "digest": "c07489495f1895c8c697c05fce662ea02a6c260be2f69a4178a1ce3da2732712",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "chroma",
+      "status": "ready",
+      "digest": "2221501216e1873737ebb0df99aad80cc818e03ee61a52f7231fb80ba04e2cc1",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "lancedb",
+      "status": "ready",
+      "digest": "900aa18583d76323ddf7e7a64cd7549beb6b410401f029f2681b3ad5e8852166",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "pgvector",
+      "status": "ready",
+      "digest": "b7433f13ab40452163753adbc265f79c7ac6b4ae8a0cbc053a75b146c26b1b37",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "langfuse",
+      "status": "ready",
+      "digest": "bd4fb313b6c123aa80334d3755d9818a285a4aa63922294cfa7454bc70517c70",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "langsmith",
+      "status": "ready",
+      "digest": "50ca56ed6a28675d19932773400d270a77432255b4890e9a3e60e21474f5359b",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "helicone",
+      "status": "ready",
+      "digest": "56368d580467b9dde1ebb41da22a8af58f59a63b3990e81fc16d00f241c25646",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "arize-phoenix",
+      "status": "ready",
+      "digest": "27ce302eaac12d1fa0329528d4b5897ae810236470fe66dfbce3f792fd553ed3",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "deepeval",
+      "status": "ready",
+      "digest": "5791d28edfac6ffb4d8b8b0555b4e58c24571de6b79f6ea00cfa6278a7a7ffc2",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "ragas",
+      "status": "ready",
+      "digest": "8dd923e1975addc4cbc803b998b6ea25be5eda9f6745f5921f5488bf4bc0d566",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "promptfoo",
+      "status": "ready",
+      "digest": "a7860e649eb269cd1392bb3f5b8a3990b8267e5c7317a50f66291ca8ec06a638",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "braintrust",
+      "status": "ready",
+      "digest": "5f2481076ac5f7dbfe0ec799f75464d21f7807dc7cd84fe8201f5f3dcd0d9f9e",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "weights-and-biases-weave",
+      "status": "ready",
+      "digest": "c0dfe5c6a420237c04ce43c5b41c6e82b39c3528a22caab9265a4590b271955f",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "opik",
+      "status": "ready",
+      "digest": "0f99f8d7bd0e2a1f65e377703438366db4d2985b3a058a6d874683e897d4913a",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "dvc",
+      "status": "ready",
+      "digest": "a047414346f6231ad1854db987110fe538ef85c2824cd0b63772f8f6b98fbc67",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "axolotl",
+      "status": "ready",
+      "digest": "417669df1a7fa3b911e2df2b16ff1ec4e23559c6aae38bff66758e1c24eddc70",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "unsloth",
+      "status": "ready",
+      "digest": "cce456920ea3c03cba761922f01f4bbe6068e3421ff94c6d06f190968780695c",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "llamafactory",
+      "status": "ready",
+      "digest": "b95bd02279c1687474487d7b161ec3cfee92d482c2c191a49e917de8616bee8b",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "trl",
+      "status": "ready",
+      "digest": "e474255517ce3063de1132aac8ee61497d251daca4385ec91f6eb3e0caa8c146",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "openai-api",
+      "status": "ready",
+      "digest": "98827d94c1b07021919cd035245ff06476f1d413e76a36cb5d519a3321f238b7",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "anthropic-api",
+      "status": "ready",
+      "digest": "d70fcd2f6b911c2d92f3b7e82b9c774eff09b5e2bf05a02b9f777a08e19094b7",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "gemini-api",
+      "status": "ready",
+      "digest": "ae0760593a2de1243d0c36cfb1c62203335b75fd81f982bc82ac17cc404b6453",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "amazon-bedrock",
+      "status": "ready",
+      "digest": "4686fbde046294c7b1ddad5767cee8b346802e80a57bff83886658e614e83643",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "vertex-ai",
+      "status": "research",
+      "digest": "5db495c2ac46256721530bb5c02c42f35afab62dcb55213432a714accd9fca08",
+      "note": "The official link redirects to Gemini Enterprise Agent Platform. Verify the scope migration and current API entry points. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "mistral-api",
+      "status": "ready",
+      "digest": "46c5e1ab573b6803c16f0c639747c4c80b9bc2d7e1282295620c5648f78a3f3e",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "xai-api",
+      "status": "ready",
+      "digest": "defc0e14a80731a00a504bf5a2e2d95f125500788e0dd18f6cd9c5558f444ae1",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "deepseek-api",
+      "status": "ready",
+      "digest": "346c86366f3697b8fe35a09f23650ce71443aa522e18ad5cfdf416f4c4ef5072",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "ai21-jamba",
+      "status": "research",
+      "digest": "372d4b817e6d385b900d43fad32638a01dd184c0665c468932af3d5b1c839662",
+      "note": "The developer portal confirms provider identity. Locate the exact Jamba model documentation and current hosting/deprecation status. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "cohere-embed",
+      "status": "ready",
+      "digest": "6c4e08e5f3f3726b97a845414c61592620df8b132eafbdb62d23d236299252ca",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "voyage-ai",
+      "status": "ready",
+      "digest": "2870c02c665c0a16e4d14c805f9b0b2bc4755a6555ba0c2a4311f22e05694173",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "jina-embeddings-v3",
+      "status": "ready",
+      "digest": "ce2ee5e10e575f4ed4707b861d96d793490c756bb4b2a007ec056e3bda18957b",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "bge-m3",
+      "status": "ready",
+      "digest": "51e8ba67c5a31912dc03097f015656018c57a1064d3c7b0e2dee3aa00de24409",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "e5-large-v2",
+      "status": "ready",
+      "digest": "65517c02726a90d4bc0ef7333496c2664ec42ff22a3a6d1bc07f7e291a174a6a",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "jina-reranker-v2",
+      "status": "ready",
+      "digest": "405e1b14e77dd35a8f0eec4356779ac02c35820154667bcab0e9456ee1119021",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "status": "ready",
+      "digest": "74521ce2cc3076b91c4b08a781e06046a67f2e81ac16ac82020355d639b53dd3",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "llama-4-scout",
+      "status": "ready",
+      "digest": "aaef255187a973fe2fbfdbc8f65c92382928b07bdfdf8c21f73169013244d6e9",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "qwen2-5-vl",
+      "status": "ready",
+      "digest": "667aed0a4fa9ee57de66494223222b8c6b921e03498519571d7de3d5471eee2f",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "qwen3-coder",
+      "status": "ready",
+      "digest": "7343cf4fec258dc7ebb8dd9adac044e5676303790ad38778396c9177fb93dfd6",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "deepseek-r1",
+      "status": "ready",
+      "digest": "bfcba3206dcefdfc04ecb1fa6650604e4e35423c08095d42f6ed85af8f874b1c",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "mistral-nemo",
+      "status": "ready",
+      "digest": "0747db37e3157c7baad2bdf0542a456ac7848443adba259055ea0137fe4f514e",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "ministral-3",
+      "status": "ready",
+      "digest": "6a142803a25a3bec86210131b4d2b090177e55f20a9014db1f70c55dcdb0f7d2",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "gemma-3n",
+      "status": "ready",
+      "digest": "ce4432689f0a28ece04c7d13f4001a3fc17b9e010fac2ef1b812790c0b6c74dc",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "gemma-embedding",
+      "status": "ready",
+      "digest": "6ff6517bfcff71142f48571725c4517dad68c1a9c4ee6ea768f94ef0f7f05ea1",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "paligemma-2",
+      "status": "ready",
+      "digest": "87b0ea70895ec3ba5b3d2ebd343db5007b40311ed5855adfddaa15f8e2f0d1a7",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "florence-2",
+      "status": "ready",
+      "digest": "3f374d5186017d7350b16a537b8e5a1c1b4d4da4e1bf7a37f72c3a1f108e923d",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "moondream2",
+      "status": "ready",
+      "digest": "c9b0e98528869bf68273fddcef2356868b3c8821d6e0694ead276512f5073961",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "internvl3",
+      "status": "ready",
+      "digest": "d3ce2c0481f828a36b02895ac86083d972f7339ce963c3fc24b2db03aeb75a0e",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "sam-2",
+      "status": "ready",
+      "digest": "dcc8aa37e16a4ee98e9ba0ff69493893641a95d1f9159028f607a681b5da194a",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "grounding-dino",
+      "status": "ready",
+      "digest": "551ca06976e0a82356af1469043a2f893243d8d790a410061dc43bd129c9b755",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "depth-anything-v2",
+      "status": "ready",
+      "digest": "3ce2542bfa06abe002e1aefc0d7023f4db0def5c77f3032639925fa012407d88",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "stable-diffusion-3-5",
+      "status": "ready",
+      "digest": "aad9e43c02506a4ed16826b4d2040613a70a0c9a63c37c2b0ac5f5f8ddd31651",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "flux-kontext",
+      "status": "ready",
+      "digest": "508cb849152b06fde14e30b1e668bd11fee4eb9fbdff58207f9438a327092ae9",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "qwen-image",
+      "status": "ready",
+      "digest": "f5923e38d0c1cb66adfc127bcb4eb71baf9d41096693b6ab9f2f497126a91f99",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "hunyuan-video",
+      "status": "ready",
+      "digest": "eb7a6044b2527b8df0b6d4a6a050e3fbc9d650b94a425f0ad5d76a9952e7526b",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "mochi-1",
+      "status": "ready",
+      "digest": "1f63e8244760d9b1dae3f8aa325822a8f7caf4565cd801e5f187e3c08b7f8b83",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "stable-audio-open",
+      "status": "ready",
+      "digest": "b989cd08f7a58fc81b65a061050faef1f8add43465488490dbec760ecf267f4e",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "sensevoice",
+      "status": "ready",
+      "digest": "0d184f66c2f0a5555b2d1b833c8b96d00f9cafc457e88af3c657462a03d8d538",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "parakeet-tdt",
+      "status": "ready",
+      "digest": "3b6d15676c928cf6b9f95642d4ff90b627753941cb89f24232caf598a2e553ba",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "mimi",
+      "status": "ready",
+      "digest": "3eade8a2ad86fc87f74c545d0a90b789bfaed3b855c864f1e6f4e5ac66f86bd7",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "alphafold-3",
+      "status": "ready",
+      "digest": "6b97ae080b9044452340c26387907e232f916698b3b1c207c3c420abec34b477",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "esmfold",
+      "status": "ready",
+      "digest": "cc527e1f952e5083e12e8fd3bafc2d436692461935a2d99a078d4f85180b8cd0",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "granite-docling",
+      "status": "ready",
+      "digest": "6936dbef68a08a3c5cd293eb6e37528c07cbfcc3e10ab8a57751373de281ecb1",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "docling",
+      "status": "ready",
+      "digest": "136120cb47b813df6c56259392979c4fc18a77f72916f0fc20f3a1c9a683f978",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "marker",
+      "status": "ready",
+      "digest": "2acb93cefae8f6636e4d64b966de6d4f6eb5af42ecce66d1739898e5be7ccfb4",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "unstructured",
+      "status": "ready",
+      "digest": "bbc06343751209d9bfb22b1f8a87d33f92a98581938652650f6c67c703bc5c37",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "mineru",
+      "status": "ready",
+      "digest": "560c3d8e2970a21af5029b85b5cbe52cbc9e2384a9c5e14d525ce6858009e777",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "glean",
+      "status": "ready",
+      "digest": "bdac71567aad949281444a141ea4fc0fdb182c353f590cd5577ca67d630b69ee",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "slack-ai",
+      "status": "ready",
+      "digest": "f23d3c1d6094b251747c1acf305d35fa4cf0b2a2a1cf8c677e0bcfaf6f7ccbe8",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "zoom-ai-companion",
+      "status": "ready",
+      "digest": "20c09903919a4b28a9f5849d40c7158bb6ef8373c29656b741bc07da7368238c",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "adobe-acrobat-ai-assistant",
+      "status": "ready",
+      "digest": "05105e5f07b60ea1897a448b7ccc6b73e692e26424da7126333087e617914730",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "dropbox-dash",
+      "status": "ready",
+      "digest": "ad0d4acb5e5a4ae2d812cac28f3e1c81be1c2a9bc7fba85a8b745ef37af07a81",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "mem",
+      "status": "research",
+      "digest": "798160ad1e00a9e3052fcdd4896404c33f3eb2211446e52a3efa40ad6cf6f92d",
+      "note": "The provider has announced a January 15, 2027 shutdown. Confirm the remaining access window and whether inclusion provides value. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "reflect",
+      "status": "ready",
+      "digest": "d217cd25803f2f5d144c964f9935455fd3d0152a4a15b1af1c35164bda0ebc3d",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "saner-ai",
+      "status": "ready",
+      "digest": "ed259a3deefe0a9ccb1b63e1171c82f860570b6a7e957e4aebf1bc0485aae9a9",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "napkin-ai",
+      "status": "ready",
+      "digest": "e2c5fc9267a0b42402089f15835bf9c42c92309073b6a9855826149a979b6fe8",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "figma-make",
+      "status": "ready",
+      "digest": "8f12f630826c3b0e037f31bfe2e449076811a9313e202e8b26b3f315df2d97e1",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "framer-ai",
+      "status": "ready",
+      "digest": "0104d2dcccde5ed539cddd119517e99dfaa20b2ccb403be0cd3887c2a72057e7",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "webflow-ai",
+      "status": "ready",
+      "digest": "fd5d22cf81a455a75ac6871b5be731d646cf398de35c48c7c442c6f78a0f0919",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "uizard",
+      "status": "ready",
+      "digest": "979d4f7ad15e2dd0ea9c2ad7d9c6be07561ded004ee8a9a0f02a52e84add9974",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "magic-patterns",
+      "status": "ready",
+      "digest": "b34b51e74b733c8fc577ecefffc4e0dd826f9f4007be2c32c89a61bd3e81a620",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "relume",
+      "status": "ready",
+      "digest": "5e0de581edf229c8c82d662afad9dd7eae8670c527715a94880c12012bc4b295",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "spline-ai",
+      "status": "ready",
+      "digest": "c8a2b51b3f2efe1618850fdadbd958d5ef9eef967ceb1d17b8cd5c42e8e52b9e",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "kaedim",
+      "status": "ready",
+      "digest": "3967ed1572eca5a0d115c3c54549cbad5fb7a50e4a4e2e28ebcf022346faa6d6",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "autodesk-forma",
+      "status": "ready",
+      "digest": "e8b664f8267af941a929a903c8caac066911454f0f16d1b0ee6245d3d6d9a3eb",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "testfit",
+      "status": "ready",
+      "digest": "3997dc0bec1beec9ac129db97ed31d4ebe4bd4dbbe41c39d1b2c489de7d23aef",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "architechtures",
+      "status": "ready",
+      "digest": "f977595add9b544e68603af08b30a4de229e7a203d62c2c3fbcc11bf2971d2a3",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "koyfin",
+      "status": "research",
+      "digest": "2c7408ac0eaa56992115078ff94faa37349e84786231df9659ebcf3ec1604559",
+      "note": "Locate official documentation for the specific AI feature, subscription eligibility and regional/market restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "fiscal-ai",
+      "status": "ready",
+      "digest": "5b93d0a545e5e6280c7ca2e02f0932741b189e3e3fe174cd2b75769d9ba2b7a2",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "perigon",
+      "status": "ready",
+      "digest": "d8cbdd0f3a4a8140fa003eaad52c9dadb447b9c538fd27db59076a6986d60299",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "heidi",
+      "status": "ready",
+      "digest": "478575e40c5491c332885c8c5af1ef2c1d2e93e0ee2a2a52e5d02f420713dd9f",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "abridge",
+      "status": "ready",
+      "digest": "3d7ddad9f1509e6d8c01ab883d3dada914386b7fa0ff07e6d399875695ed6e56",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "nabla",
+      "status": "ready",
+      "digest": "c978d00b97550e116c5256e12ba7d993e65c392c477b9da9f272957d8cbb3f53",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "microsoft-dragon-copilot",
+      "status": "ready",
+      "digest": "b5b80e4d7fe40df80db45466741e4986ca840cf0fc974994de68d0d4c2a906af",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "ambience-healthcare",
+      "status": "ready",
+      "digest": "a3c4ac700ce04769ff79349977bf641c84d52c9fcf4123b4c3d3865000a3e552",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "hugging-face-lerobot",
+      "status": "ready",
+      "digest": "603d3fb079ab17f3e4e449e3b0cbb53b34e1cc549124189d7823e8de2f982f16",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "nvidia-isaac-sim",
+      "status": "ready",
+      "digest": "2e3ef3c00008cdad07b5a8ee171fb720d5ece435cf89bf06ee723dcfa69b0235",
+      "note": "Confirm supported model formats, platforms and runtime prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "nvidia-isaac-lab",
+      "status": "ready",
+      "digest": "5a9fc314f7b3108958ce8f55231dd5f2a19cd522aace043b8ca7b8c20ae244ef",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "openvla",
+      "status": "ready",
+      "digest": "5044803c18b7450a802f152f271a47aabb97af17f91c17cf6086105febee589b",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "nvidia-gr00t",
+      "status": "ready",
+      "digest": "036be47da3ab391d4caf865fb2e9382bc5cd1acc5bb2e543a89a0290ea1a6201",
+      "note": "Confirm the publisher’s exact release, supported inputs, license and runtime requirements. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "sixsense",
+      "status": "ready",
+      "digest": "67cf4484e7c6e91a0d993dd408e38dc777bbc997b75c59988698a03ddecb4635",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "salesloft",
+      "status": "ready",
+      "digest": "eb449676313fdba2943b61bd74a3bf05b925821145a6152b8d592fbb0b3b5003",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "regie-ai",
+      "status": "ready",
+      "digest": "bb5df107e3716a51150d70074cf3ea7b7b3c6c52c32abf1d8e2fb8e7cd658c32",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "lemlist",
+      "status": "ready",
+      "digest": "7179e1d0eeda29215fd0edd1e56cd4e087333eee6d9cf4b03ffadde0ff529596",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "lavender",
+      "status": "ready",
+      "digest": "ccdb325c666795d547c7142833e3473abfccb21a11365bc520b66d05e6be863f",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "gorgias-ai-agent",
+      "status": "ready",
+      "digest": "eb91400c71609d1411c0c1538fb369a5ae410ab235fa7bf3c8c362bd47c8fd1a",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "ada",
+      "status": "ready",
+      "digest": "f3dcfa9081c9322be5d3698f33f6127d2808a4b70fb0c22118aa686751776fab",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "yellow-ai",
+      "status": "ready",
+      "digest": "bf0209d0148e913da47730597ef927c267e7b14da65ddb0c2c8610b5d403b974",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "tawk-ai-assist",
+      "status": "research",
+      "digest": "376485c9e7448424c19971351f590a10523bccddd3d0d64f83c0450b2301197c",
+      "note": "The official URL redirects to tawk.to Automation. Confirm the separate AI Assist identity and access rules. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "kore-ai",
+      "status": "ready",
+      "digest": "96ba82f61e2510cb020c5f2bbc7844620ef4f30539ae0b3b47a6331af4c06a1b",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "tidio-lyro",
+      "status": "ready",
+      "digest": "85e700a1a8b12aeb96f03ddb0d1317ad96cf4f2d7748b2ea798c43b05735bd88",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "microsoft-security-copilot",
+      "status": "ready",
+      "digest": "54ea770057826e3b25497b0b8c43c469c8bc6287c77043fb77abcc8609215d84",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "google-secops-gemini",
+      "status": "ready",
+      "digest": "affef2aabc80542e4a6a94772dd1898b6473ee26845af85824654cd7034f02fb",
+      "note": "Confirm that the described workflow is available on the stated surface and check account or plan restrictions. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "ibm-watsonx",
+      "status": "ready",
+      "digest": "b997ef18640c3633fbd7a2d5b0a1c2cb975f806f0dfd82dd9990c475460c869d",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "databricks-mosaic-ai",
+      "status": "ready",
+      "digest": "87d73f26d01d917cebe8092b2ad9d92b7c3dc69d4d59ed7133bc2a79f02ff3df",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "snowflake-cortex-ai",
+      "status": "ready",
+      "digest": "37d76fa7875757ae94230a478228e701676517ca737d5477a77181a7497873d4",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "azure-ai-foundry",
+      "status": "research",
+      "digest": "db3d616be4d823ab93c893a5dc4e486ecc139001c04c04b30d069d8c8e902301",
+      "note": "Microsoft Learn names Microsoft Foundry. Confirm which previous Azure AI Foundry deployment and access claims still apply. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "oci-generative-ai",
+      "status": "ready",
+      "digest": "a49fe0942b6da563e75b17823d9f6c533429347b29d4a3f430d5236863532a95",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "cloudflare-workers-ai",
+      "status": "ready",
+      "digest": "e23e85992951ce4e0071b6be6044e6b698c09630a1bff45d1958a88827506e2f",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "cloudflare-ai-gateway",
+      "status": "ready",
+      "digest": "e55eb749811b0eb879ff146ef012c2e19487a7762f59f13a2e29aaaf9ed82f25",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "vercel-ai-sdk",
+      "status": "ready",
+      "digest": "032182c83d789b49f76e1251dcb4231ba03f6d7ef841bd9a352c881d804866a9",
+      "note": "Confirm the current package, documented runtime and model/provider prerequisites. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    },
+    {
+      "slug": "vercel-ai-gateway",
+      "status": "ready",
+      "digest": "8f62fff2164f1fd2624d4d8c1a5272f80817ac6d03d7bff1591fa57c99207f6b",
+      "note": "Confirm endpoint availability, authentication and which modalities and quotas apply to this offering. Licensing or source availability remains unconfirmed. Official pricing reference was opened. Verify current terms before entering any figure."
+    },
+    {
+      "slug": "agent-framework",
+      "status": "research",
+      "digest": "461767c6b9e9db7cdbc19e5ff29e86e433b2e4fbd35deeeb7446a73cbf797631",
+      "note": "Official notice reported temporary repository disablement in November. Confirm supported installation channels and current distribution. API availability remains unconfirmed. Licensing or source availability remains unconfirmed. Keep pricing unconfirmed until terms are independently checked."
+    }
+  ]
+}
