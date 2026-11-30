@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Form from 'next/form';
 import { FilterFields, SearchField } from '@/components/AtlasSearch';
 import { DirectoryResults } from '@/components/DirectoryResults';
 import { searchCatalog } from '@/lib/atlas/data';
@@ -24,13 +25,13 @@ export default async function DirectoryPage({ searchParams }: { searchParams: Pr
       <h1>Tool directory</h1>
       <p>Find tools by capability, compare how they’re priced, and see what you’ll need to deploy them.</p>
     </header>
-    <form action="/directory/" className="atlas-directory">
+    <Form action="/directory/" className="atlas-directory">
       <div className="atlas-directory-search"><SearchField value={filters.q} /></div>
       <FilterFields filters={filters} />
       <div className="atlas-directory-results">
         <h2 className="atlas-result-count">{total} {total === 1 ? 'tool' : 'tools'}{filters.q ? ` matching “${filters.q}”` : ''}</h2>
-        {tools.length ? <DirectoryResults tools={tools.map(({ slug, name, provider, summary, type, prices, capabilities }) =>
-          ({ slug, name, provider, summary, type, prices, capabilities }))} /> : <div className="atlas-panel">
+        {tools.length ? <DirectoryResults tools={tools.map(({ slug, name, provider, summary, best_for, type, prices, capabilities }) =>
+          ({ slug, name, provider, summary, best_for, type, prices, capabilities }))} /> : <div className="atlas-panel">
           <h3>{total ? 'No results on this page' : 'No tools match these filters'}</h3>
           <p>{total ? 'Return to the first page to see matches.' : 'Try a shorter query or remove a filter.'}</p>
           <Link href={total ? pageLink(1) : '/directory/'}>{total ? 'First page' : 'Clear search and filters'}</Link>
@@ -41,6 +42,6 @@ export default async function DirectoryPage({ searchParams }: { searchParams: Pr
           {page < pageCount && <Link href={pageLink(page + 1)}>Next</Link>}
         </nav>}
       </div>
-    </form>
+    </Form>
   </section>;
 }

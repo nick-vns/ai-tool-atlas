@@ -49,3 +49,6 @@ unit test still reproduces 1,500 / 7,500 / 10,500 from them.
 - Taxes are excluded. Firecrawl calculates local tax at checkout.
 - The comparison page needs JavaScript to update estimates interactively.
 
+## Maintain calculator evidence
+
+Use source IDs and short excerpts for rate components, operational limits, plans, and billing terms. Update `review.reviewedOn` after reopening the source. Use `live-workflow-test` only for an actual run. When a source becomes unavailable, set the affected evidence to `illustrative` with a null review date. Keep prior expectations in dated test fixtures when vendor terms change. The calculator keeps credits and published subscription amounts in their original units.

@@ -24,6 +24,8 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
       <table><thead><tr><th scope="col">Feature</th>{tools.map(tool => <th scope="col" key={tool.slug}><Link href={`/tools/${tool.slug}/`}>{tool.name}</Link></th>)}</tr></thead>
         <tbody>
           <tr><th scope="row">Product type</th>{tools.map(tool => <td key={tool.slug}>{tool.type}</td>)}</tr>
+          <tr><th scope="row">Best for</th>{tools.map(tool => <td key={tool.slug}>{tool.best_for ?? tool.summary}</td>)}</tr>
+          <tr><th scope="row">Access</th>{tools.map(tool => <td key={tool.slug}>{tool.access_methods.join(', ') || 'Not verified'}</td>)}</tr>
           <tr><th scope="row">Capabilities</th>{tools.map(tool => <td key={tool.slug}>{tool.capabilities.join(', ')}</td>)}</tr>
           <tr><th scope="row">Pricing</th>{tools.map(tool => <td key={tool.slug}><Pricing listing={tool} compact /></td>)}</tr>
           <tr><th scope="row">Deployment</th>{tools.map(tool => <td key={tool.slug}>{tool.deployment_options.join(', ')}</td>)}</tr>

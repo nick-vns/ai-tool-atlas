@@ -2,19 +2,24 @@ import { describe, expect, it, vi } from 'vitest';
 import seed from '@/data/atlas.json';
 import { createDraft } from '@/lib/atlas/draft';
 import { formatPrice } from '@/lib/atlas/display';
-import { atlasSchema, filtersSchema, listingSchema } from '@/lib/atlas/schema';
+import { catalogSchema, filtersSchema, listingSchema } from '@/lib/atlas/schema';
 import { fetchModelDraft } from '@/lib/atlas/model-import';
 
 describe('catalog validation', () => {
-  it('accepts the 17 seeded listings and covers every required category', () => {
-    const tools = atlasSchema.parse(seed).tools;
-    expect(tools).toHaveLength(17);
+  it('validates the expanded catalog and covers every required category', () => {
+    const tools = catalogSchema.parse(seed).tools;
+    expect(tools.filter(tool => tool.status === 'published').length).toBeGreaterThanOrEqual(75);
+    for (const tool of tools.filter(tool => tool.status === 'published')) {
+      expect(tool.best_for, tool.slug).toBeTruthy();
+      expect(tool.access_methods, tool.slug).not.toHaveLength(0);
+      expect(tool.verified_at, tool.slug).toBeTruthy();
+    }
     expect(new Set(tools.flatMap(tool => tool.categories)).size).toBe(7);
   });
 
   it('keeps missing prices distinct from zero and preserves usage units', () => {
     const unknown = createDraft().prices[0]!;
-    expect(formatPrice(unknown)).toBe('Price not verified');
+    expect(formatPrice(unknown)).toBe('Pricing unconfirmed');
     expect(formatPrice({ ...unknown, pricing_type: 'usage-based', currency: 'USD', usage_unit: '1M input tokens', usage_rate: 0.025 }))
       .toBe('USD 0.025 / 1M input tokens');
     expect(formatPrice({ ...unknown, pricing_type: 'open-source/self-hosted' })).toBe('Hosting and compute costs vary');
@@ -25,7 +30,7 @@ describe('catalog validation', () => {
     expect(listingSchema.safeParse({ ...draft, prices: [{ ...draft.prices[0], amount: 0 }] }).success).toBe(false);
     expect(listingSchema.safeParse({ ...draft, official_url: 'javascript:alert(1)' }).success).toBe(false);
     expect(listingSchema.safeParse({ ...draft, verified_at: '2020-01-01' }).success).toBe(false);
-    const firecrawl = atlasSchema.parse(seed).tools.find(tool => tool.slug === 'firecrawl')!;
+    const firecrawl = catalogSchema.parse(seed).tools.find(tool => tool.slug === 'firecrawl')!;
     expect(listingSchema.safeParse({ ...firecrawl, sources: firecrawl.sources.filter(source => source.pricing_key !== 'free') }).success).toBe(false);
   });
 

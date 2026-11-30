@@ -35,11 +35,13 @@ export default async function ToolPage({ params }: Props) {
     </header>
     <dl className="atlas-facts">
       <div><dt>Deployment</dt><dd>{tool.deployment_options.join(', ')}</dd></div>
+      {tool.access_methods.length > 0 && <div><dt>Access</dt><dd>{tool.access_methods.join(', ')}</dd></div>}
       <div><dt>API available</dt><dd>{flag(tool.api_available)}</dd></div>
       <div><dt>Open source</dt><dd>{flag(tool.open_source)}</dd></div>
       <div><dt>Last verified</dt><dd>{tool.verified_at ?? 'Not verified'}</dd></div>
     </dl>
     <section className="atlas-content-section"><h2>Capabilities</h2><p>{tool.description}</p>
+      {tool.best_for && <p><strong>Best for</strong> {tool.best_for}</p>}
       <div className="atlas-tags">{tool.capabilities.map(capability => <span key={capability}>{capability}</span>)}</div>
     </section>
     <section className="atlas-content-section"><h2>Pricing</h2><Pricing listing={tool} /></section>

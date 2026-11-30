@@ -29,7 +29,7 @@ test('shows evidence and exact prices, then opens the published guide', async ({
   await expect(page.getByRole('heading', { name: 'Official sources' })).toBeVisible();
   await expect(page.getByText('Check the success field', { exact: false })).toBeVisible();
   await page.goto('/tools/aider/');
-  await expect(page.getByText('Price not verified')).toBeVisible();
+  await expect(page.getByText('Pricing unconfirmed')).toBeVisible();
   await expect(page.getByText('Free tier')).toHaveCount(0);
 });
 
@@ -37,10 +37,15 @@ test('compares up to three tools across directory pages within the viewport', as
   await page.goto('/directory/');
   await page.getByRole('checkbox', { name: 'Compare Aider', exact: true }).check();
   await page.getByRole('link', { name: 'Next', exact: true }).click();
-  await expect(page.getByText('Page 2 of 3')).toBeVisible();
-  await page.getByRole('checkbox', { name: 'Compare Ollama', exact: true }).check();
-  await page.getByRole('checkbox', { name: 'Compare vLLM', exact: true }).check();
+  await expect(page.getByText(/Page 2 of \d+/)).toBeVisible();
+  for (const name of ['Ollama', 'vLLM']) {
+    await page.getByRole('searchbox', { name: 'Search tools' }).fill(name);
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await page.getByRole('checkbox', { name: `Compare ${name}`, exact: true }).check();
+  }
   await expect(page.getByText('3 of 3 selected')).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Search tools' }).fill('Qwen2.5');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page.getByRole('checkbox', { name: 'Compare Qwen2.5 7B Instruct', exact: true })).toBeDisabled();
   await page.getByRole('link', { name: 'Compare', exact: true }).last().click();
   await expect(page.getByRole('heading', { name: 'Compare tools' })).toBeVisible();
@@ -48,4 +53,28 @@ test('compares up to three tools across directory pages within the viewport', as
   await expect(page.getByRole('columnheader', { name: 'Ollama' })).toBeVisible();
   await expect(page.getByRole('columnheader', { name: 'vLLM' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+
+test('finds literature tools, local coding agents and downloadable models by task', async ({ page }) => {
+  const journeys = [
+    ['find papers for a literature review', 'Research tools', 'Web', 'Elicit'],
+    ['choose a coding agent for a local repository', 'AI coding tools', 'CLI', 'Codex'],
+    ['find a model I can run locally', 'AI models', 'Self-hosted', 'Phi-4-mini-instruct'],
+  ] as const;
+  for (const [query, category, access, name] of journeys) {
+    await page.goto('/directory/');
+    await page.getByRole('searchbox', { name: 'Search tools' }).fill(query);
+    await page.getByLabel('Category').selectOption(category);
+    await page.getByLabel('Access type').selectOption(access);
+    await page.getByRole('button', { name: 'Apply filters' }).click();
+    await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
+  }
+});
+
+test('shows billing units for subscriptions and metered APIs in one comparison', async ({ page }) => {
+  await page.goto('/compare/?tools=n8n,groqcloud,replicate');
+  await expect(page.getByText('EUR 240 / year (annual commitment)')).toBeVisible();
+  await expect(page.getByText('USD 0.075 / 1M input tokens')).toBeVisible();
+  await expect(page.getByText('USD 3 / 1,000 output images')).toBeVisible();
 });

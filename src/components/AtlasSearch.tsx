@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { capabilities, categories, deployments, pricingTypes, types, type Filters } from '@/lib/atlas/schema';
+import { accessMethods, capabilities, categories, deployments, pricingTypes, types, type Filters } from '@/lib/atlas/schema';
 
 export function SearchField({ value = '' }: { value?: string }) {
   return <div className="atlas-search">
@@ -16,7 +16,7 @@ export function FilterFields({ filters }: { filters: Filters }) {
   const fields = [
     ['category', 'Category', categories], ['type', 'Product type', types],
     ['capability', 'Capability', capabilities], ['pricing', 'Pricing', pricingTypes],
-    ['deployment', 'Deployment', deployments], ['open', 'Open source', ['yes', 'no', 'unknown']],
+    ['access', 'Access type', accessMethods], ['deployment', 'Deployment', deployments], ['open', 'Open source', ['yes', 'no', 'unknown']],
     ['api', 'API availability', ['yes', 'no', 'unknown']],
   ] as const;
   return <aside className="atlas-filter">

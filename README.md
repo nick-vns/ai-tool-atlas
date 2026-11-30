@@ -1,23 +1,23 @@
 # AI Atlas
 
-AI Atlas helps visitors discover AI tools, agents, models, and services by task and capability. Listings explain deployment, prerequisites, limitations, and pricing, and link to dated evidence. Visitors can compare three tools and follow setup guides. An authorized editor can create, publish, update, import, and archive catalog entries.
+AI Atlas is a public research directory for comparing AI products by task, cost, capabilities, and setup. Visitors can filter by access type or category, compare up to three listings, and follow links to official documentation and pricing. Authorized editors manage listings through Supabase Auth.
 
 ## Start locally
 
-Run these commands from the repository root. Use Node.js 26 and npm. If you have nvm, run `nvm install && nvm use` to use the version in `.nvmrc`.
+Use Node.js **26.13.0** from `.nvmrc` and the locked npm dependencies.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. With both Supabase settings unset, the site serves the read-only bundled catalog of 17 listings. Open `/directory/`, search for **Ollama**, or open `/tools/firecrawl/` to confirm it is running. Next.js prints the actual URL if it needs another port.
+Open http://localhost:3000. With the Supabase settings unset, the app serves a read-only bundled snapshot of **86 published listings and 0 drafts**. With Supabase configured, public reads go to PostgreSQL and database outages show an error. Next.js requires a server for the directory, comparison, and editor.
 
-### Enable PostgreSQL and the admin editor
+### Enable PostgreSQL and the editor
 
-1. Start Docker Desktop. From the repository root, run `npx supabase start`. The first run downloads images and applies the catalog migration, then prints the local API and Studio URLs. If Docker is unreachable, run `docker info` after opening Docker Desktop. If the registry returns HTTP 429, wait and retry the command. Run `npx supabase status` to verify the stack.
-2. Run `cp .env.example .env.local` on first setup. In `.env.local`, set `NEXT_PUBLIC_SUPABASE_URL` to the **Project URL / API URL** printed by the CLI and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to its **Publishable key**. Older projects can set `NEXT_PUBLIC_SUPABASE_ANON_KEY` instead. Either key is public by design. The app requires no service-role key.
-3. Open the local Studio URL from the CLI. In **Authentication → Users**, add a user manually, set a password, and confirm the email if Studio offers that option. Record the user UUID. Use Studio’s SQL Editor to explicitly authorize that account. Replace the sample UUID with the actual user UUID before running this statement.
+1. Start Docker and run `npx supabase start` from this checkout. The CLI applies the migrations in [supabase/migrations](supabase/migrations). Use `npx supabase migration list` to inspect the local history and `npx supabase migration up` to apply pending migrations.
+2. Copy `.env.example` to `.env.local`. Fill in the local Project URL and publishable key printed by Supabase. Restart Next.js to load the settings.
+3. In Supabase Studio under **Authentication → Users**, create an account, confirm the email, and record the Auth user UUID. In Studio's SQL editor, substitute that UUID in the following statement.
 
    ```sql
    insert into atlas_private.admins (user_id)
@@ -25,52 +25,65 @@ Open http://localhost:3000. With both Supabase settings unset, the site serves t
    on conflict do nothing;
    ```
 
-   Verify with `select user_id from atlas_private.admins;`. A foreign key error means the user UUID has no matching Auth account. Remove the allowlist row in SQL to revoke catalog access.
+4. Sign into `/admin/`. Generate the import files with `npm run catalog:batches`. Upload the files in the order below using **Import JSON → Preview import → Import catalog**. A fresh database should show **86 tools** at `/directory/`.
 
-4. Restart `npm run dev` so Next.js reads the environment. Open `/admin/` and sign in with the manually created account. **Catalog administration** should show editing controls. If credentials work but access is denied, confirm the allowlist contains the UUID from the same Supabase project.
-5. In **Import JSON**, choose [src/data/atlas.json](src/data/atlas.json) and click **Import catalog**. The catalog schema is version 2, and this file contains the editorial seed data. Expect **Catalog saved** and **17 tools** under `/directory/`. An empty directory before import is normal. Validation errors identify the fields to correct.
+| Environment variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project URL. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public Data API and Auth key. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Legacy alternative to the publishable key. |
+| `ATLAS_TEST_ADMIN_EMAIL`, `ATLAS_TEST_ADMIN_PASSWORD`, `ATLAS_TEST_RUN_ID` | Disposable credentials and run ID set by the local live test runner. |
 
-Supabase migrations live in [supabase/migrations](supabase/migrations). On an existing local stack, run `npx supabase migration up` to apply pending migrations. To verify migration history, run `npx supabase migration list`. The local database starts empty on purpose so you can verify the same Auth and validation path used in production.
-
-### Environment variables
-
-| Name | Where | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | `.env.local`, Vercel | Supabase project URL. |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `.env.local`, Vercel | Preferred public Data API and Auth key. |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `.env.local`, Vercel | Legacy alternative to the publishable key. |
-| `ATLAS_TEST_ADMIN_EMAIL`, `ATLAS_TEST_ADMIN_PASSWORD`, `ATLAS_TEST_RUN_ID` | Local test child process | Temporary browser-test values generated by the live test runner. |
-
-The live test runner reads the local service-role key from the CLI in memory to provision and remove a disposable test user. Production deployment uses only the public Supabase values.
+The app uses only the public project settings and the editor's authenticated session. The live runner reads the local service-role key in memory to provision and remove a disposable test user.
 
 ## Edit and import catalog data
 
-- **Create listing** starts with an editable JSON draft. Set the name, permanent slug, provider, product type, categories, capabilities, official URLs, and status. Use `null` for any unsupported boolean, price, region, or date. Edit an existing record through **All listings**.
-- Add pricing in its original currency, billing interval, and usage unit. Use separate rows for fees with different units or scopes. Enter an explicit free tier only when provider evidence supports it. Include restrictions, credits, rollout or regional conditions, and a pricing source linked by `pricing_key`.
-- For each evidence record, use the official source URL and list the specific fields it supports. Record when it was checked. Mark a claim manually verified only after reading its source, and use the same verification date on the reviewed listing or price. An unknown price has a null amount and rate.
-- Add guide prerequisites, ordered steps, and official source URLs. Attach those links as manually verified evidence on the listing before publishing the guide. Guide content renders as escaped text.
-- **Stale listings** shows published listings with missing verification dates or reviews older than 90 days. **Archive listing** hides a listing and its guides from visitors while preserving the editor’s record.
-- **Import JSON** accepts 1–50 listings per file with a 450 KB input limit. Matching tool slugs are upserts that replace the listing’s price, evidence, and guide collections. Slugs omitted from the file are untouched. Drafts and archives can be imported. Validation completes before the write, and PostgreSQL commits the batch in one transaction. The seed file is a full example. For a small import, keep the version and copy only the entries being updated.
+[src/data/atlas.json](src/data/atlas.json) is the canonical version 2 catalog. Use `summary` for the directory introduction, `description` for inputs and outputs, `best_for` for the task and audience, and `restrictions` for limitations. `access_methods` describes how visitors use the product, and `deployment_options` describes where it runs. Use `prerequisites`, `docs_url`, and `guides` for setup.
 
-### Optional Hugging Face metadata import
+- Keep each slug permanent. Reuse the full listing when updating a price, source, or guide. Imported child collections replace the previous collections for that slug.
+- Use separate `prices` rows for different scopes or units. Keep the provider's currency, billing interval, usage unit and limits. Flag annual commitments and distinguish trial allowances from continuing free tiers. An unknown amount is null and displays **Pricing unconfirmed**.
+- Connect pricing evidence in `sources` through `pricing_key`. List the fields supported by each official source. Record the review date only after opening and checking the relevant material. Publish guides only after adding verified official references. Keep listings with unsupported material claims in draft.
+- Run `npm run catalog:review` to print the bundled prices that are unknown, undated, or older than 90 days, along with their links. For hosted edits, use the pricing-specific audit query below in the project SQL editor. **Stale listings** in the app tracks listing-level reviews.
 
-From the repository root, run
+```sql
+select t.slug, p.key, p.verified_at
+from public.pricing_plans p
+join public.tools t on t.id = p.tool_id
+where t.status = 'published'
+  and (p.pricing_type = 'unknown' or p.verified_at is null
+    or p.verified_at < current_date - 90)
+order by p.verified_at nulls first, t.slug, p.key;
+```
+
+Generate and validate import batches.
+
+```bash
+node scripts/catalog-validate.mts src/data/atlas.json
+npm run catalog:batches
+```
+
+Upload in this order:
+
+1. `out/atlas-import/atlas-001.json` (50 listings)
+2. `out/atlas-import/atlas-002.json` (36 listings)
+
+`out/atlas-import/manifest.txt` lists the files from the current run. Each file holds 1–50 listings and at most 450,000 bytes. The generator includes only published records, validates each batch, and preserves catalog order. Batches are generated build artifacts. To add the next batch, edit the canonical file, run validation and generation, and use the new manifest. To generate files for specific published slugs, run `npm run catalog:batches -- slug-one slug-two`.
+
+The importer commits each file as one transaction. Preview lists counts and conflicts. Imports protect listings predating import tracking, listings edited or archived outside a batch, and listings with newer matching evidence dates. Existing provider websites are retained because provider metadata is shared across listings. Rerunning an unchanged import preserves counts and slugs. For a conflict, compare the hosted record with the full intended listing and merge it in the editor, or generate a batch without that slug. Keep any reviewed hosted changes in the canonical JSON when they should ship in the bundled snapshot.
+
+### Optional model draft
 
 ```bash
 npm run --silent catalog:model -- Qwen/Qwen2.5-7B-Instruct > qwen-draft.json
 ```
 
-This fetches one public metadata response from the documented Hub API and creates a version 2 draft with the model ID, pipeline tag, API link, and check date. Inspect the file and upload it under **Import JSON** when ready. Review the model card, deployment, license, and pricing before publishing. An HTTP 429 stops the command and requires waiting for the provider quota window. A private, unavailable, unsupported, or oversized response exits with an error. The manual editor works for models the importer cannot retrieve. The importer downloads no weights and copies no model-card prose. [Hub API](https://huggingface.co/docs/hub/api) · [Rate limits](https://huggingface.co/docs/hub/rate-limits) · [Terms of service](https://huggingface.co/terms-of-service)
+The Hugging Face metadata importer produces one version 2 draft. Review its checkpoint, license, deployment instructions and pricing before publishing. It stops on provider rate limits and downloads no model weights. [Hugging Face Hub API](https://huggingface.co/docs/hub/api)
 
-### Coverage
+### Firecrawl workload calculator
 
-The bundled seed covers 17 products from Firecrawl, Ollama, ggml-org, vLLM, Open WebUI, LangChain, OpenAI, CrewAI, Aider, Continue, ComfyUI, Project Jupyter, Cohere, Google, ML Explore, and Qwen. See each listing’s evidence links for its pricing and documentation coverage. Many entries describe locally runnable software or runtimes. Where contract, model, or infrastructure costs vary, the listing shows the documented terms or marks the price unknown. Guides are documentation-based walkthroughs.
-
-The earlier Firecrawl workload calculator is available at `/workflows/`. Its estimates and evidence come from the separately versioned snapshot at `/catalog.json`. [Calculator methodology](docs/workload-calculator.md)
+The earlier calculator is at `/workflows/`. Its estimates use the separately versioned snapshot at `/catalog.json`. The methodology covers credit components, monitoring limits, and qualifying plans by the maximum volume that can land in one monthly reset period. [Calculator methodology](docs/workload-calculator.md)
 
 ## Run tests
-
-From the repository root, run
 
 ```bash
 npm run lint
@@ -81,93 +94,37 @@ npm run build
 npm run test:e2e
 ```
 
-Vitest checks validation and applies the SQL migration to an embedded PostgreSQL instance to test search, role permissions, and transaction rollback. Playwright serves a production build and runs desktop and mobile Chromium flows. If a browser is missing, rerun the Playwright install command. If port 4173 is in use, stop the process using it before testing.
+Vitest includes migration and role checks in embedded PostgreSQL. Playwright exercises the production server on desktop and mobile Chromium.
 
-For a full test with real Auth, start a fresh disposable local stack with `npx supabase start`, then run `npm run test:live`. It imports the seed into local Supabase, tests denial of anonymous writes, and runs the browser suite with a temporary administrator. This command writes the sample listings into the local database. Run it against an empty or already seeded test stack to match the 17-listing assertions.
+For the real PostgreSQL and Auth test, use a **disposable local stack** with the current migrations applied and no unrelated records. Run `npm run test:live` after `npx supabase start`. The runner gets its endpoint from the local CLI, checks it is loopback, imports the published catalog twice, verifies anonymous write denial, and runs the browser tests including draft creation and publication. It cleans up its temporary account and browser fixtures.
 
-## Deploy to Vercel
+## Roll out to the existing hosted Atlas project
 
-1. Create a hosted Supabase project and ensure the Data API exposes `public`. Disable new user signup in the project’s Auth settings. Create and authorize a catalog admin as described above.
-2. From the repository root, run `npx supabase login`, `npx supabase link --project-ref YOUR_PROJECT_REF`, and `npx supabase db push --remote`. The project reference is in the Supabase dashboard. Confirm it points to the intended database before pushing. Expect the catalog migration to apply once. Use `npx supabase migration list --remote` or inspect **Database → Tables** to verify. A database password prompt requires the database password for that project. [Supabase CLI](https://supabase.com/docs/reference/cli/introduction)
-3. Import this repository into Vercel with the **Next.js** preset, Node.js **26.x**, and the repository root as the project root. Add the hosted URL and publishable key under **Settings → Environment Variables** for each environment that should use that database. Use the default Next.js output. Deploy and confirm the build finishes. [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
-4. On the deployment, sign into `/admin/`, import the seed JSON, then verify `/directory/`, `/tools/firecrawl/`, and a comparison. Sign out and confirm the admin controls disappear while the catalog stays public.
+Use the project reference `ivnhovoqplizvaqcfflt` and review migration history and the dry run before applying changes:
 
-<<<<<<< HEAD
+```bash
+npm ci
+npx supabase login
+npx supabase link --project-ref ivnhovoqplizvaqcfflt
+npx supabase migration list --remote
+npx supabase db push --remote --dry-run --skip-vault
+npx supabase db push --remote --skip-vault
+npm run catalog:batches
+```
+
+Deploy the repository with the Next.js preset and Node.js 26.x. Set `NEXT_PUBLIC_SUPABASE_URL=https://ivnhovoqplizvaqcfflt.supabase.co` and the project's `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the deployment environment. Ensure the Data API exposes `public` and that the editor account is on the project allowlist.
+
+Sign into the deployed `/admin/`, preview the manifest files in order, and import conflict-free batches. On a database already seeded with the original listings, preview can flag those slugs for review. Merge them individually where appropriate, and regenerate the remaining batch by passing its conflict-free slugs to `catalog:batches`. Check the new manifest before uploading.
+
+In a fresh anonymous session, open `/directory/`, then `/tools/elicit/` and `/compare/?tools=n8n,groqcloud,replicate`. Confirm the catalog loads and the comparison shows annual subscription, token, and output-image units. From a shell with the deployment URL and public Supabase settings exported, check public reads directly:
+
+```bash
+curl --fail-with-body --silent --show-error \
+  "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/rpc/search_atlas" \
+  -H "apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{"filters":{"q":"Elicit","category":"Research tools","access":"Web"}}' |
+  jq -e '.tools | any(.slug == "elicit" and .status == "published")'
+```
+
 See the [architecture notes](docs/architecture.md) for the data model and deployment boundaries.
-=======
-Validation rejects duplicate IDs (across all record types), dangling references, non-HTTPS links, impossible
-dates, reviewed sources without a date, duplicate synonyms, negative or fractional credits, and unknown fields.
-
-### Evidence rules
-
-1. Every rate component, limit, plan, and billing note cites a source by ID, with a short `evidence` quote.
-2. Update `review.reviewedOn` only when you actually re-read the page. Use `live-workflow-test` only for a real run.
-3. Credits and subscription dollars are kept separate. The site never converts credits to dollars with a
-   flat rate. A dollar figure appears only as a published plan subscription price.
-4. If a source becomes unavailable, mark it `illustrative` with `reviewedOn: null`. Coverage drops to zero for that
-   tool, and the home page says the figures are illustrative.
-5. If the vendor changes prices, update the catalog and keep historical expectations in a dated fixture under
-   `tests/fixtures/`.
-
-## How the estimate works
-
-- **Billable checks** = pages × checks per day × days.
-- **Credits per check** = sum of the operation's rate components. Total credits = billable checks × credits per check.
-- **Plan fit** compares the most credits that can fall into one monthly billing period with each plan's monthly
-  allowance: credits per day × min(days, 31). Firecrawl credits reset monthly even on annual billing, so this
-  check is valid for both billing intervals. It assumes usage is spread evenly over the days. For scenarios longer
-  than 31 days, the total is shown as usage only, and plan prices are per period, not a scenario total.
-- Operation limits (Monitor: at most 288 checks per day at the 5-minute minimum interval; 50 targets per monitor)
-  are checked. A blocked workload never qualifies a plan.
-
-## Source review status
-
-Documentation reviewed **2026-11-29** from:
-
-- https://www.firecrawl.dev/pricing
-- https://docs.firecrawl.dev/billing
-- https://docs.firecrawl.dev/features/scrape
-- https://docs.firecrawl.dev/features/llm-extract
-- https://docs.firecrawl.dev/features/change-tracking
-- https://docs.firecrawl.dev/features/monitoring
-
-No live workflow test has been run, and no Firecrawl API was called.
-
-### Reference rates in the brief vs. current documentation
-
-The Milestone 1 brief expected 1,500 / 7,500 / 10,500 credits for 50 pages × 1 check/day × 30 days, which
-implies 1 / 5 / 7 credits per check. Firecrawl's documentation, as reviewed, gives:
-
-| Approach                                  | Documented credits per check            | 50 × 1 × 30 |
-| ----------------------------------------- | --------------------------------------- | ----------- |
-| Basic scrape + custom comparison          | 1 (scrape)                              | 1,500       |
-| JSON extraction + custom comparison       | 1 + 4 (JSON format)                     | 7,500       |
-| Monitor (git-diff) + deterministic parser | 1 per URL per check, git-diff +0        | 1,500       |
-| Monitor (JSON mode), optional             | 1 + 4                                   | 7,500       |
-
-The brief's values are kept as a dated illustrative fixture (`tests/fixtures/brief-reference-catalog.ts`), and a
-unit test still reproduces 1,500 / 7,500 / 10,500 from them.
-
-### Known limitations
-
-- Monitor AI judging (+1 credit per changed page the judge validates) depends on how often pages change, so it is
-  excluded and listed as an add-on.
-- Pay-as-you-go top-ups and the "overage allowance" are described but not converted to dollars. The docs do not
-  fully specify how they interact.
-- Scale-plan rollover is described inconsistently (pricing page vs. billing docs) and is ignored in plan fit.
-- Taxes are excluded. Firecrawl calculates local tax at checkout.
-- The comparison page needs JavaScript (the workload comes from the URL on a static host).
-
-## Deploying (static hosting)
-
-`npm run build` writes a complete static site to `out/`. Any static host works:
-
-- **Build command:** `npm ci && npm run build`
-- **Output directory:** `out`
-- **Node version:** from `.nvmrc` (26.13.0)
-- **Environment variables:** none
-- `trailingSlash: true` emits `compare/index.html`, so `/compare/` works without rewrites. Serve `404.html` for
-  unknown paths, and serve `catalog.json` as `application/json`.
-
-Next.js collects anonymous build telemetry by default. Set `NEXT_TELEMETRY_DISABLED=1` to opt out.
->>>>>>> origin/main

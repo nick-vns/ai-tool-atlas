@@ -16,7 +16,9 @@
     "test:e2e": "playwright test",
     "start": "next start",
     "catalog:model": "node scripts/import-model.mts",
-    "test:live": "node scripts/test-live.mts"
+    "test:live": "node scripts/test-live.mts",
+    "catalog:batches": "node scripts/catalog-batches.mts",
+    "catalog:review": "node scripts/catalog-review.mts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

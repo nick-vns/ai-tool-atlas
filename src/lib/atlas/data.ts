@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { cache } from 'react';
 import seed from '@/data/atlas.json';
-import { atlasSchema, listingSchema, pageSize, type Filters } from './schema';
+import { catalogSchema, listingSchema, pageSize, type Filters } from './schema';
 
 export function config() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -19,7 +19,7 @@ export function publicClient() {
   });
 }
 
-const bundled = atlasSchema.parse(seed).tools.filter(tool => tool.status === 'published');
+const bundled = catalogSchema.parse(seed).tools.filter(tool => tool.status === 'published');
 const boolValue = (value: boolean | null) => value === null ? 'unknown' : value ? 'yes' : 'no';
 
 export async function searchCatalog(filters: Filters) {
@@ -30,19 +30,29 @@ export async function searchCatalog(filters: Filters) {
     return { total: Number(data.total), tools: listingSchema.array().parse(data.tools) };
   }
 
-  const tokens = filters.q.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-  const matches = bundled.filter(tool => {
-    const haystack = [tool.name, tool.provider.name, tool.summary, tool.description, tool.type,
-      ...tool.capabilities, ...tool.categories, ...tool.integrations].join(' ').toLowerCase();
-    return tokens.every(token => haystack.includes(token)) &&
-      (!filters.category || tool.categories.includes(filters.category)) &&
+  const stopWords = new Set(['a', 'an', 'and', 'can', 'for', 'i', 'in', 'me', 'my', 'the', 'to', 'with']);
+  const tokenize = (value: string) => value.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const tokens = [...new Set(tokenize(filters.q).filter(token => !stopWords.has(token)))];
+  const ranked = bundled.filter(tool => {
+    return (!filters.category || tool.categories.includes(filters.category)) &&
       (!filters.type || tool.type === filters.type) &&
       (!filters.capability || tool.capabilities.includes(filters.capability)) &&
       (!filters.pricing || tool.prices.some(price => price.pricing_type === filters.pricing)) &&
       (!filters.deployment || tool.deployment_options.includes(filters.deployment)) &&
+      (!filters.access || tool.access_methods.includes(filters.access)) &&
       (!filters.api || boolValue(tool.api_available) === filters.api) &&
       (!filters.open || boolValue(tool.open_source) === filters.open);
-  }).sort((a, b) => a.name.localeCompare(b.name));
+  }).map(tool => {
+    const words = new Set(tokenize([tool.name, tool.provider.name, tool.summary, tool.description, tool.best_for, tool.type,
+      ...tool.capabilities, ...tool.categories, ...tool.integrations, ...tool.access_methods].join(' ')));
+    const rank = tokens.filter(token => words.has(token) || words.has(`${token}s`) ||
+      (token.endsWith('s') && words.has(token.slice(0, -1)))).length;
+    return { tool, rank };
+  });
+  const strict = ranked.filter(({ rank }) => rank === tokens.length);
+  const matches = (strict.length ? strict : ranked.filter(({ rank }) => rank > 0))
+    .sort((a, b) => b.rank - a.rank || a.tool.name.localeCompare(b.tool.name) || a.tool.slug.localeCompare(b.tool.slug))
+    .map(({ tool }) => tool);
   const offset = (filters.page - 1) * pageSize;
   return { total: matches.length, tools: matches.slice(offset, offset + pageSize) };
 }

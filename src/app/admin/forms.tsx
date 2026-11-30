@@ -30,7 +30,9 @@ export function CatalogEditor({ initial, mode, target }: { initial: string; mode
       <textarea name="catalog" maxLength={450000} required rows={mode === 'import' ? 7 : 20}
         spellCheck={false} value={value} onChange={event => setValue(event.currentTarget.value)} />
     </label>
-    {state && <div role="alert" className="whitespace-pre-wrap">{state.error}</div>}
+    {state && ('error' in state ? <div role="alert" className="whitespace-pre-wrap">{state.error}</div>
+      : <p role="status">{state.preview}</p>)}
+    {mode === 'import' && <button name="intent" value="preview" className="atlas-button secondary" disabled={pending}>Preview import</button>}
     <button className="atlas-button" disabled={pending}>{pending ? 'Saving…' : mode === 'import' ? 'Import catalog' : 'Save listing'}</button>
   </form>;
 }

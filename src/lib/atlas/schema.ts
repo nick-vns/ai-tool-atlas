@@ -4,7 +4,10 @@ export const categories = ['AI agents', 'AI models', 'AI apps', 'AI coding tools
 export const types = ['Agent framework', 'Model', 'Application', 'Coding assistant', 'API service', 'Inference runtime'] as const;
 export const pricingTypes = ['free', 'subscription', 'usage-based', 'open-source/self-hosted', 'enterprise quote', 'unknown'] as const;
 export const deployments = ['Cloud', 'Local', 'Self-hosted'] as const;
-export const capabilities = ['Chat', 'Code editing', 'Image generation', 'Inference', 'Orchestration', 'Reranking', 'Transcription', 'Web extraction'] as const;
+export const capabilities = ['Chat', 'Code editing', 'Image generation', 'Inference', 'Orchestration', 'Reranking', 'Transcription', 'Web extraction',
+  'Image editing', 'Video generation', 'Speech synthesis', 'Literature search', 'Web search', 'Workflow automation'] as const;
+// How a visitor reaches the product. Deployment says where it runs; access says which surface they use.
+export const accessMethods = ['Web', 'Mobile', 'Desktop', 'IDE', 'CLI', 'API', 'Self-hosted'] as const;
 export const slug = z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const short = z.string().trim().min(1).max(180);
 const prose = z.string().trim().min(1).max(4000);
@@ -47,6 +50,9 @@ const guideSchema = z.strictObject({
 
 export const listingSchema = z.strictObject({
   slug, name: short, summary: z.string().trim().min(1).max(350), description: prose,
+  // Optional so earlier version 2 files still import. New published entries set both (see tests/catalog-data.test.ts).
+  best_for: z.string().trim().min(1).max(350).nullable().default(null),
+  access_methods: z.array(z.enum(accessMethods)).max(accessMethods.length).default([]),
   provider: z.strictObject({ name: short, website_url: url }),
   type: z.enum(types), official_url: url, docs_url: url.nullable(),
   api_available: z.boolean().nullable(), open_source: z.boolean().nullable(),
@@ -60,7 +66,7 @@ export const listingSchema = z.strictObject({
 }).superRefine((tool, ctx) => {
   const issue = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
   for (const [key, values] of Object.entries({
-    categories: tool.categories, capabilities: tool.capabilities, deployment_options: tool.deployment_options,
+    categories: tool.categories, capabilities: tool.capabilities, deployment_options: tool.deployment_options, access_methods: tool.access_methods,
     prices: tool.prices.map(price => price.key), guides: tool.guides.map(guide => guide.slug),
   })) {
     if (new Set(values).size !== values.length) issue(key, 'Duplicate values');
@@ -78,9 +84,16 @@ export const listingSchema = z.strictObject({
   }
 });
 
+const uniqueSlugs = (catalog: { tools: { slug: string }[] }) => new Set(catalog.tools.map(tool => tool.slug)).size === catalog.tools.length;
+export const importLimits = { maxListings: 50, maxBytes: 450000 } as const;
+// One import file or admin upload.
 export const atlasSchema = z.strictObject({
-  schemaVersion: z.literal(2), tools: z.array(listingSchema).min(1).max(50),
-}).refine(catalog => new Set(catalog.tools.map(tool => tool.slug)).size === catalog.tools.length, 'Duplicate tool slugs');
+  schemaVersion: z.literal(2), tools: z.array(listingSchema).min(1).max(importLimits.maxListings),
+}).refine(uniqueSlugs, 'Duplicate tool slugs');
+// The full bundled catalog, split into import batches by scripts/catalog-batches.mts.
+export const catalogSchema = z.strictObject({
+  schemaVersion: z.literal(2), tools: z.array(listingSchema).min(1).max(1000),
+}).refine(uniqueSlugs, 'Duplicate tool slugs');
 
 export type Listing = z.infer<typeof listingSchema>;
 export type Price = z.infer<typeof priceSchema>;
@@ -94,6 +107,7 @@ export const filtersSchema = z.object({
   pricing: z.enum(pricingTypes).optional().catch(undefined),
   api: filterValue, open: filterValue,
   deployment: z.enum(deployments).optional().catch(undefined),
+  access: z.enum(accessMethods).optional().catch(undefined),
   page: z.coerce.number().int().min(1).max(1000).catch(1).default(1),
 });
 export type Filters = z.infer<typeof filtersSchema>;

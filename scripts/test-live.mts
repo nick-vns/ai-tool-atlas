@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 import { createClient } from '@supabase/supabase-js';
-import { atlasSchema } from '../src/lib/atlas/schema.ts';
+import { readCatalog, splitCatalog } from './catalog-batches.mts';
 
 function cli(args: string[]) {
   return execFileSync('npx', ['supabase', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -29,24 +28,29 @@ try {
   cli(['db', 'query', `insert into atlas_private.admins(user_id) values ('${adminId}')`]);
   const login = await admin.auth.signInWithPassword({ email, password });
   assert.ifError(login.error);
-  const seed = atlasSchema.parse(JSON.parse(await readFile('src/data/atlas.json', 'utf8')));
-  const inserted = await admin.rpc('save_atlas', { payload: seed.tools });
-  assert.ifError(inserted.error);
-  const anonymousWrite = await visitor.rpc('save_atlas', { payload: seed.tools });
+  const seed = (await readCatalog()).tools.filter(tool => tool.status === 'published');
+  for (const batch of splitCatalog(seed)) {
+    const inserted = await admin.rpc('save_atlas', { payload: batch, import_mode: true });
+    assert.ifError(inserted.error);
+    const repeated = await admin.rpc('save_atlas', { payload: batch, import_mode: true });
+    assert.ifError(repeated.error);
+    assert.deepEqual(repeated.data, { created: 0, updated: 0, unchanged: batch.length, conflicts: [], dry_run: false });
+  }
+  const anonymousWrite = await visitor.rpc('save_atlas', { payload: seed.slice(0, 1), import_mode: true });
   assert.ok(anonymousWrite.error, 'Anonymous write succeeded unexpectedly');
   const anonymousUpdate = await visitor.from('tools').update({ name: 'Invalid' }).eq('slug', 'firecrawl');
   assert.ok(anonymousUpdate.error, 'Anonymous table update succeeded unexpectedly');
   const directory = await visitor.rpc('search_atlas', { filters: {} });
   assert.ifError(directory.error);
-  assert.equal(directory.data.total, seed.tools.length);
-  console.log(`Verified live Supabase with ${directory.data.total} seeded tools and anonymous writes denied.`);
+  assert.equal(directory.data.total, seed.length);
+  console.log(`Verified live Supabase with ${directory.data.total} published listings, repeat imports, and anonymous write denial.`);
 
   const env = {
     ...process.env, NEXT_PUBLIC_SUPABASE_URL: url,
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: publicKey,
     ATLAS_TEST_ADMIN_EMAIL: email, ATLAS_TEST_ADMIN_PASSWORD: password, ATLAS_TEST_RUN_ID: runId,
   };
-  execFileSync('npm', ['run', 'build'], { stdio: 'inherit', env });
+  execFileSync('npm', ['run', 'build', ...process.argv.slice(2)], { stdio: 'inherit', env });
   execFileSync('npm', ['run', 'test:e2e', '--', '--grep-invert', 'admin signs in'], { stdio: 'inherit', env });
   execFileSync('npm', ['run', 'test:e2e', '--', 'tests/admin.spec.ts'], { stdio: 'inherit', env });
 } finally {

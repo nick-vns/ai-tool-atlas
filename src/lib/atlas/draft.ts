@@ -4,6 +4,7 @@ export function createDraft(officialUrl = 'https://example.com/'): Listing {
   return {
     slug: 'new-tool', name: 'New tool', provider: { name: 'Provider name', website_url: officialUrl },
     summary: 'Replace with the reviewed product summary.', description: 'Replace with reviewed details.',
+    best_for: null, access_methods: [],
     type: 'Application', official_url: officialUrl, docs_url: null, api_available: null, open_source: null,
     deployment_options: ['Local'], status: 'draft', verified_at: null, categories: ['AI apps'],
     capabilities: ['Chat'], integrations: [], prerequisites: [], restrictions: [],

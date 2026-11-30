@@ -60,7 +60,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     </div>}
     {params.import === '1' && <div className="atlas-panel">
       <h2>Import catalog</h2>
-      <p>Upload or paste a schema version 2 catalog with 1–50 tools. Matching slugs replace the existing listing, pricing, sources and guides in one transaction.</p>
+      <p>Upload or paste a schema version 2 catalog with 1–50 tools. The batch is atomic. Listings changed outside a previous batch import must be reviewed individually in the editor. Include every price, source and guide when updating a listing.</p>
       <CatalogEditor key="import" mode="import" initial="" />
     </div>}
     <div className="atlas-panel">

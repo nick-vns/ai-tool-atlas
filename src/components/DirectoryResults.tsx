@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { useCompareSelection } from './CompareSelection';
-import { priceLabels } from '@/lib/atlas/display';
+import { formatPrice } from '@/lib/atlas/display';
 import type { Listing } from '@/lib/atlas/schema';
 
-type DirectoryTool = Pick<Listing, 'slug' | 'name' | 'summary' | 'provider' | 'type' | 'prices' | 'capabilities'>;
+type DirectoryTool = Pick<Listing, 'slug' | 'name' | 'summary' | 'best_for' | 'provider' | 'type' | 'prices' | 'capabilities'>;
 
 export function DirectoryResults({ tools }: { tools: DirectoryTool[] }) {
   const [selected, setSelected] = useCompareSelection();
@@ -23,10 +23,11 @@ export function DirectoryResults({ tools }: { tools: DirectoryTool[] }) {
         <tbody>{tools.map(tool => <tr key={tool.slug}>
           <td><Link className="atlas-tool-name" href={`/tools/${tool.slug}/`}>{tool.name}</Link>
             <div className="atlas-provider">{tool.provider.name}</div><p>{tool.summary}</p>
+            {tool.best_for && <p><strong>Best for</strong> {tool.best_for}</p>}
             <div className="atlas-tags">{tool.capabilities.map(capability => <span key={capability}>{capability}</span>)}</div>
           </td>
           <td><span className="atlas-mobile-label">Product type</span>{tool.type}</td>
-          <td><span className="atlas-mobile-label">Pricing</span>{[...new Set(tool.prices.map(price => priceLabels[price.pricing_type]))].join(' · ')}</td>
+          <td><span className="atlas-mobile-label">Pricing</span>{[...new Set(tool.prices.slice(0, 3).map(formatPrice))].map(figure => <div key={figure}>{figure}</div>)}</td>
           <td><label className="atlas-check"><input type="checkbox" aria-label={`Compare ${tool.name}`}
             checked={!!selected[tool.slug]} disabled={slugs.length >= 3 && !selected[tool.slug]}
             onChange={event => {

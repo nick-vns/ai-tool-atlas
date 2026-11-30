@@ -2,12 +2,21 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import seed from '@/data/atlas.json';
-import { atlasSchema, listingSchema } from '@/lib/atlas/schema';
+import { splitCatalog } from '../scripts/catalog-batches.mts';
+import { catalogSchema, listingSchema } from '@/lib/atlas/schema';
 
 const db = new PGlite();
 const admin = '00000000-0000-4000-8000-000000000001';
 const visitor = '00000000-0000-4000-8000-000000000002';
-const tools = atlasSchema.parse(seed).tools;
+const tools = catalogSchema.parse(seed).tools;
+const published = tools.filter(tool => tool.status === 'published');
+async function importBatch(payload: unknown, dryRun = false) {
+  const { rows } = await db.query<{ result: { created: number; updated: number; unchanged: number; conflicts: string[] } }>(
+    'select public.save_atlas(payload => $1::jsonb, import_mode => true, dry_run => $2) as result',
+    [JSON.stringify(payload), dryRun],
+  );
+  return rows[0]!.result;
+}
 
 async function asRole(role: 'anon' | 'authenticated', user = '') {
   await db.exec(`reset role; set request.jwt.claim.sub = '${user}'; set role ${role};`);
@@ -40,7 +49,7 @@ beforeAll(async () => {
   }
   await db.exec(`insert into atlas_private.admins values ('${admin}')`);
   await asRole('authenticated', admin);
-  await save(tools);
+  for (const batch of splitCatalog(published)) await importBatch(batch);
 }, 30000);
 
 afterAll(async () => { await db.close(); });
@@ -52,7 +61,7 @@ it('queries PostgreSQL full-text search, combined filters and stable pages', asy
   expect(listingSchema.parse(result.tools[0]).slug).toBe('ollama');
   const first = await search({});
   const second = await search({ page: 2 });
-  expect(first.total).toBe(17);
+  expect(first.total).toBe(published.length);
   expect(first.tools).toHaveLength(8);
   expect(second.tools).toHaveLength(8);
   expect(first.tools).not.toContainEqual(second.tools[0]);
@@ -70,7 +79,7 @@ it('rejects public and signed-in non-admin writes while hiding drafts', async ()
   await asRole('anon');
   const { rows } = await db.query("select listing from public.atlas_listings where slug = 'permissions-fixture'");
   expect(rows).toHaveLength(0);
-  expect((await search({})).total).toBe(17);
+  expect((await search({})).total).toBe(published.length);
 });
 
 it('updates and archives as admin and rolls back a partially invalid batch', async () => {
@@ -83,5 +92,20 @@ it('updates and archives as admin and rolls back a partially invalid batch', asy
   expect(rows[0]?.name).toBe('Updated fixture');
   await save(null, 'transaction-fixture');
   await asRole('anon');
-  expect((await search({ q: 'Updated fixture' })).total).toBe(0);
+  expect((await db.query("select slug from public.atlas_listings where slug = 'transaction-fixture'")).rows).toEqual([]);
+});
+
+
+it('previews imports and rejects an edited listing without modifying the rest of its batch', async () => {
+  const fixture = { ...tools[0]!, slug: 'import-conflict-fixture', status: 'draft' };
+  const second = { ...fixture, slug: 'import-conflict-second' };
+  await asRole('authenticated', admin);
+  expect(await importBatch([fixture], true)).toMatchObject({ created: 1, conflicts: [] });
+  expect(await importBatch([fixture])).toMatchObject({ created: 1, conflicts: [] });
+  expect(await importBatch([fixture])).toMatchObject({ unchanged: 1, conflicts: [] });
+  await save([{ ...fixture, name: 'Editor revision' }]);
+  expect(await importBatch([fixture, second], true)).toMatchObject({ created: 1, conflicts: [fixture.slug] });
+  await expect(importBatch([fixture, second])).rejects.toThrow(/requires review/);
+  const rows = await db.query('select slug, name from public.tools where slug in ($1, $2)', [fixture.slug, second.slug]);
+  expect(rows.rows).toEqual([{ slug: fixture.slug, name: 'Editor revision' }]);
 });
