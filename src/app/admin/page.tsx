@@ -66,10 +66,14 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <div className="atlas-panel">
       <h2>{showStale ? 'Stale published listings' : 'Listings'}</h2>
       <p className="atlas-meta">Listing reviews become stale after 90 days.</p>
+      {!showStale && list.count === 0 && <div>
+        <p>The database catalog is empty. From the repository root, run <code>npm run catalog:batches</code> to generate the full catalog.</p>
+        <p>In <Link href="/admin/?import=1">Import JSON</Link>, preview and import each file in the order listed in <code>out/atlas-import/manifest.txt</code>.</p>
+      </div>}
       {list.data.length ? <ul>{list.data.map(tool => <li key={tool.slug}>
         <Link href={`/admin/?edit=${tool.slug}`}>{tool.name}</Link> · {tool.status} · {tool.verified_at ?? 'Not verified'}
         {tool.status === 'published' && isStale(tool.verified_at, cutoff) && ' · Review due'}
-      </li>)}</ul> : <p>No listings in this view.</p>}
+      </li>)}</ul> : (showStale || list.count !== 0) && <p>No listings in this view.</p>}
       <nav className="atlas-pagination" aria-label="Admin listing pages">
         {page > 1 && <Link href={pageLink(page - 1)}>Previous</Link>}
         {start + 25 < (list.count ?? 0) && <Link href={pageLink(page + 1)}>Next</Link>}

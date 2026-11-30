@@ -14,7 +14,8 @@ const short = z.string().trim().min(1).max(180);
 const prose = z.string().trim().min(1).max(4000);
 const url = z.url({ protocol: /^https$/ }).max(2048).refine(value => {
   const parsed = new URL(value);
-  return !parsed.username && !parsed.password;
+  return /^https:\/\/(?:[A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(?::[0-9]{1,5})?(?:[/?#]|$)/.test(value) &&
+    !/[\s\p{Cc}]/u.test(value) && !value.includes('\\') && !parsed.username && !parsed.password;
 }, 'Use HTTPS links without credentials');
 const date = z.iso.date().refine(value => value <= new Date().toISOString().slice(0, 10), 'Date must not be in the future');
 const claims = z.array(short).max(16);

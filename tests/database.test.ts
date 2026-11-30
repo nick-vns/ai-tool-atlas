@@ -122,3 +122,33 @@ it('finds every editing product and retains its comparison evidence after import
   const { tools: unfiltered } = await search({ q: 'video editing' });
   expect(listingSchema.array().parse(unfiltered).map(tool => tool.slug)).toEqual(expect.arrayContaining(editors.map(tool => tool.slug)));
 });
+
+it('rejects malformed editing facts and invalid preview commands at the RPC boundary', async () => {
+  await asRole('authenticated', admin);
+  const draft = { ...tools[0]!, slug: 'validated-write-fixture', status: 'draft' };
+  await expect(save([draft, { ...draft, slug: 'missing-facts', video_editing: {} }])).rejects.toThrow(/Invalid video editing facts/);
+  expect((await db.query('select slug from public.tools where slug = $1', [draft.slug])).rows).toEqual([]);
+  await expect(save([{ ...draft, sources: [...draft.sources, { ...draft.sources[0], pricing_key: 'missing' }] }]))
+    .rejects.toThrow(/unknown price/);
+  await expect(save([{ ...draft, official_url: 'https://name:password@example.com/' }]))
+    .rejects.toThrow(/canonical HTTPS/);
+  await save([draft]);
+  await expect(db.query(
+    'select public.save_atlas(payload => null, archive_slug => $1::public.atlas_slug, dry_run => true)', [draft.slug],
+  )).rejects.toThrow(/Invalid catalog write options/);
+  expect((await db.query('select status from public.tools where slug = $1', [draft.slug])).rows).toEqual([{ status: 'draft' }]);
+  await expect(save(Array.from({ length: 51 }, () => draft))).rejects.toThrow(/1–50 listings/);
+  await expect(save([{ ...draft, description: 'x'.repeat(481000) }])).rejects.toThrow(/Invalid catalog request/);
+});
+
+
+it('keeps a draft provider edit from changing a published listing', async () => {
+  await asRole('authenticated', admin);
+  const existing = published.find(tool => tool.slug === 'firecrawl')!;
+  const draft = { ...existing, slug: 'provider-privacy-fixture', status: 'draft',
+    provider: { ...existing.provider, website_url: 'https://example.com/draft' } };
+  await expect(save([draft])).rejects.toThrow(/shared provider website/);
+  await asRole('anon');
+  const { tools: rows } = await search({ q: 'Firecrawl' });
+  expect(listingSchema.array().parse(rows).find(tool => tool.slug === existing.slug)?.provider).toEqual(existing.provider);
+});

@@ -43,6 +43,7 @@ export async function saveListing(_: SaveResult, form: FormData): Promise<SaveRe
   let input: unknown;
   try { input = JSON.parse(raw); } catch { return { error: 'The catalog contains invalid JSON.' }; }
   const mode = form.get('mode');
+  if (mode !== 'import' && mode !== 'edit' && mode !== 'create') return { error: 'Invalid catalog action.' };
   const target = form.get('target');
   const parsed = mode === 'import' ? atlasSchema.safeParse(input) : listingSchema.safeParse(input);
   if (!parsed.success) return { error: parsed.error.issues.slice(0, 5).map(issue => `${issue.path.join('.') || 'Catalog'}: ${issue.message}`).join('\n') };
@@ -58,6 +59,7 @@ export async function saveListing(_: SaveResult, form: FormData): Promise<SaveRe
     payload: tools, create_only: mode === 'create', import_mode: mode === 'import', dry_run: preview,
   });
   if (error) {
+    if (error.code === 'PT422') return { error: 'This record uses a shared provider with a different website. Review the provider website before saving.' };
     if (error.code === 'PT429') return { error: 'Write limit reached. Try again next minute.' };
     if (error.code === 'PT409') return { error: `Import conflict. Review the existing listings in the editor. ${error.message}` };
     if (error.code === '23505') return { error: 'A listing with this slug already exists.' };
