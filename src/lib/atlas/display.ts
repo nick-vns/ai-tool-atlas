@@ -10,7 +10,7 @@ export const priceLabels = {
 };
 
 export function flag(value: boolean | null) {
-  return value === null ? 'Not verified' : value ? 'Yes' : 'No';
+  return value === null ? 'Unconfirmed' : value ? 'Yes' : 'No';
 }
 
 export function formatPrice(price: Price) {

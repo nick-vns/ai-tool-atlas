@@ -1,8 +1,9 @@
+import { compareLimit, comparisonSlugs } from '@/lib/atlas/selection';
 import { describe, expect, it, vi } from 'vitest';
 import seed from '@/data/atlas.json';
 import { createDraft } from '@/lib/atlas/draft';
 import { formatPrice } from '@/lib/atlas/display';
-import { catalogSchema, filtersSchema, listingSchema } from '@/lib/atlas/schema';
+import { categories, catalogSchema, filtersSchema, listingSchema } from '@/lib/atlas/schema';
 import { fetchModelDraft } from '@/lib/atlas/model-import';
 
 describe('catalog validation', () => {
@@ -14,7 +15,7 @@ describe('catalog validation', () => {
       expect(tool.access_methods, tool.slug).not.toHaveLength(0);
       expect(tool.verified_at, tool.slug).toBeTruthy();
     }
-    expect(new Set(tools.flatMap(tool => tool.categories)).size).toBe(7);
+    expect(new Set(tools.flatMap(tool => tool.categories)).size).toBe(categories.length);
   });
 
   it('keeps missing prices distinct from zero and preserves usage units', () => {
@@ -65,4 +66,27 @@ describe('Hub metadata import', () => {
       await expect(fetchModelDraft(model, fetcher)).rejects.toThrow();
     }
   });
+});
+
+
+it('accepts five maximum-length comparison slugs while bounding the URL and removing duplicates', () => {
+  const slugs = Array.from({ length: compareLimit }, (_, index) => String(index).padEnd(80, 'a'));
+  expect(comparisonSlugs(slugs.join(','))).toEqual(slugs);
+  expect(comparisonSlugs(slugs.join(',') + 'x')).toEqual([]);
+  expect(comparisonSlugs('aider,aider,!,firecrawl,ollama,vllm,veed,descript')).toEqual([
+    'aider', 'firecrawl', 'ollama', 'vllm', 'veed',
+  ]);
+});
+
+it('keeps video editing facts grounded in reviewed evidence and accepts legacy records', () => {
+  const tools = catalogSchema.parse(seed).tools;
+  const video = tools.filter(tool => tool.categories.includes('Video editing'));
+  expect(video).toHaveLength(5);
+  expect(video.every(tool => tool.categories.includes('Media tools') && tool.video_editing)).toBe(true);
+  const editor = video[0]!;
+  const facts = editor.video_editing!;
+  expect(listingSchema.safeParse({ ...editor, video_editing: { ...facts, captions: {
+    ...facts.captions, source_url: 'https://example.com/unreviewed',
+  } } }).success).toBe(false);
+  expect(tools.find(tool => tool.slug === 'adobe-firefly')?.categories).not.toContain('Video editing');
 });

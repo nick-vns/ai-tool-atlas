@@ -1,14 +1,15 @@
 import { z } from 'zod';
 
-export const categories = ['AI agents', 'AI models', 'AI apps', 'AI coding tools', 'Media tools', 'Research tools', 'Developer infrastructure'] as const;
+export const categories = ['AI agents', 'AI models', 'AI apps', 'AI coding tools', 'Media tools', 'Research tools', 'Developer infrastructure', 'Video editing'] as const;
 export const types = ['Agent framework', 'Model', 'Application', 'Coding assistant', 'API service', 'Inference runtime'] as const;
 export const pricingTypes = ['free', 'subscription', 'usage-based', 'open-source/self-hosted', 'enterprise quote', 'unknown'] as const;
 export const deployments = ['Cloud', 'Local', 'Self-hosted'] as const;
 export const capabilities = ['Chat', 'Code editing', 'Image generation', 'Inference', 'Orchestration', 'Reranking', 'Transcription', 'Web extraction',
-  'Image editing', 'Video generation', 'Speech synthesis', 'Literature search', 'Web search', 'Workflow automation'] as const;
+  'Image editing', 'Video generation', 'Speech synthesis', 'Literature search', 'Web search', 'Workflow automation', 'Video editing'] as const;
 // How a visitor reaches the product. Deployment says where it runs; access says which surface they use.
 export const accessMethods = ['Web', 'Mobile', 'Desktop', 'IDE', 'CLI', 'API', 'Self-hosted'] as const;
-export const slug = z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+export const maxSlugLength = 80;
+export const slug = z.string().max(maxSlugLength).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const short = z.string().trim().min(1).max(180);
 const prose = z.string().trim().min(1).max(4000);
 const url = z.url({ protocol: /^https$/ }).max(2048).refine(value => {
@@ -48,6 +49,21 @@ const guideSchema = z.strictObject({
   published: z.boolean(),
 });
 
+const editingFact = z.strictObject({
+  status: z.enum(['yes', 'no', 'unconfirmed']),
+  detail: short,
+  source_url: url.nullable(),
+}).refine(fact => fact.status === 'unconfirmed' || !!fact.source_url, 'Verified editing facts need an official source');
+
+const videoEditingSchema = z.strictObject({
+  captions: editingFact,
+  transcript_editing: editingFact,
+  clip_extraction: editingFact,
+  watermark_free: editingFact,
+  export_limits: editingFact,
+  free_access: editingFact,
+});
+
 export const listingSchema = z.strictObject({
   slug, name: short, summary: z.string().trim().min(1).max(350), description: prose,
   // Optional so earlier version 2 files still import. New published entries set both (see tests/catalog-data.test.ts).
@@ -58,9 +74,10 @@ export const listingSchema = z.strictObject({
   api_available: z.boolean().nullable(), open_source: z.boolean().nullable(),
   deployment_options: z.array(z.enum(deployments)).min(1).max(3),
   status: z.enum(['draft', 'published', 'archived']), verified_at: date.nullable(),
-  categories: z.array(z.enum(categories)).min(1).max(7),
+  categories: z.array(z.enum(categories)).min(1).max(categories.length),
   capabilities: z.array(z.enum(capabilities)).min(1).max(8),
   integrations: claims, prerequisites: claims, restrictions: claims,
+  video_editing: videoEditingSchema.optional(),
   prices: z.array(priceSchema).min(1).max(20), sources: z.array(sourceSchema).min(1).max(30),
   guides: z.array(guideSchema).max(10),
 }).superRefine((tool, ctx) => {
@@ -78,6 +95,11 @@ export const listingSchema = z.strictObject({
   for (const price of tool.prices) {
     if ((price.amount !== null || price.usage_rate !== null || price.free_tier) && !price.verified_at) issue('prices', 'Published figures and free tiers require verification');
     if (price.verified_at && !tool.sources.some(source => source.pricing_key === price.key && source.manually_verified && source.verified_at === price.verified_at)) issue('prices', 'Link manually verified evidence for each verified price');
+  }
+  for (const [key, fact] of Object.entries(tool.video_editing ?? {})) {
+    if (fact.source_url && !tool.sources.some(source => source.url === fact.source_url && source.manually_verified)) {
+      ctx.addIssue({ code: 'custom', path: ['video_editing', key], message: 'Link the reviewed source on the listing' });
+    }
   }
   for (const guide of tool.guides) {
     if (guide.published && !guide.source_urls.every(url => tool.sources.some(source => source.url === url && source.manually_verified))) issue('guides', 'Published guides require manually verified sources on the listing');

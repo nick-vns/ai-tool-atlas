@@ -1,6 +1,6 @@
 # AI Atlas
 
-AI Atlas is a public research directory for comparing AI products by task, cost, capabilities, and setup. Visitors can filter by access type or category, compare up to three listings, and follow links to official documentation and pricing. Authorized editors manage listings through Supabase Auth.
+AI Atlas is a public research directory for comparing AI products by task, cost, capabilities, and setup. Visitors can filter by access type or category, compare up to five listings, and follow links to official documentation and pricing. Authorized editors manage listings through Supabase Auth.
 
 ## Start locally
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. With the Supabase settings unset, the app serves a read-only bundled snapshot of **86 published listings and 0 drafts**. With Supabase configured, public reads go to PostgreSQL and database outages show an error. Next.js requires a server for the directory, comparison, and editor.
+Open http://localhost:3000. With the Supabase settings unset, the app serves a read-only bundled snapshot of **91 published listings and 0 drafts**. With Supabase configured, public reads go to PostgreSQL and database outages show an error. Next.js requires a server for the directory, comparison, and editor.
 
 ### Enable PostgreSQL and the editor
 
@@ -25,7 +25,7 @@ Open http://localhost:3000. With the Supabase settings unset, the app serves a r
    on conflict do nothing;
    ```
 
-4. Sign into `/admin/`. Generate the import files with `npm run catalog:batches`. Upload the files in the order below using **Import JSON → Preview import → Import catalog**. A fresh database should show **86 tools** at `/directory/`.
+4. Sign into `/admin/`. Generate the import files with `npm run catalog:batches`. Upload the files in the order below using **Import JSON → Preview import → Import catalog**. A fresh database should show **91 tools** at `/directory/`.
 
 | Environment variable                                                       | Purpose                                                              |
 | -------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -65,11 +65,22 @@ npm run catalog:batches
 Upload in this order:
 
 1. `out/atlas-import/atlas-001.json` (50 listings)
-2. `out/atlas-import/atlas-002.json` (36 listings)
+2. `out/atlas-import/atlas-002.json` (41 listings)
 
-`out/atlas-import/manifest.txt` lists the files from the current run. Each file holds 1–50 listings and at most 450,000 bytes. The generator includes only published records, validates each batch, and preserves catalog order. Batches are generated build artifacts. To add the next batch, edit the canonical file, run validation and generation, and use the new manifest. To generate files for specific published slugs, run `npm run catalog:batches -- slug-one slug-two`.
+`out/atlas-import/manifest.txt` lists the files from the current run. Each file holds 1–50 listings and at most 450,000 bytes. The generator includes only published records, validates each batch, and preserves catalog order. Batches are generated build artifacts. To add the next batch, edit the canonical file, run validation and generation, and use the new manifest. To generate files for specific published slugs, run `npm run catalog:batches -- slug-one slug-two`. These files and their manifest go under `out/atlas-import/targeted/`.
 
 The importer commits each file as one transaction. Preview lists counts and conflicts. Imports protect listings predating import tracking, listings edited or archived outside a batch, and listings with newer matching evidence dates. Existing provider websites are retained because provider metadata is shared across listings. Rerunning an unchanged import preserves counts and slugs. For a conflict, compare the hosted record with the full intended listing and merge it in the editor, or generate a batch without that slug. Keep any reviewed hosted changes in the canonical JSON when they should ship in the bundled snapshot.
+
+### Add Video editing to an already seeded project
+
+After the forward migration `20261130010611_atlas_video_editing.sql` is applied, generate the five-listing update.
+
+```bash
+npm run catalog:batches -- descript veed kapwing opusclip adobe-premiere-pro
+node scripts/catalog-validate.mts out/atlas-import/targeted/atlas-001.json
+```
+
+Preview and import only `out/atlas-import/targeted/atlas-001.json`. The five editors are also filed under **Media tools**. The optional `video_editing` field holds comparison facts with explicit verification status and links to dated listing evidence.
 
 ### Optional model draft
 

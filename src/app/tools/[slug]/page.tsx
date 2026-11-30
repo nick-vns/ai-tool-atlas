@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { EditingFact, editingCriteria } from '@/components/EditingFacts';
 import { ListingGuides, Pricing, TextList } from '@/components/ListingDetails';
 import { getListing } from '@/lib/atlas/data';
 import { flag } from '@/lib/atlas/display';
@@ -44,6 +45,12 @@ export default async function ToolPage({ params }: Props) {
       {tool.best_for && <p><strong>Best for</strong> {tool.best_for}</p>}
       <div className="atlas-tags">{tool.capabilities.map(capability => <span key={capability}>{capability}</span>)}</div>
     </section>
+    {tool.video_editing && <section className="atlas-content-section"><h2>Video editing</h2>
+      <dl className="atlas-editing-facts">
+        {[...editingCriteria, ['free_access', 'Free access'] as const].map(([key, label]) =>
+          <div key={key}><dt>{label}</dt><dd><EditingFact fact={tool.video_editing?.[key]} showStatus={key !== 'export_limits'} /></dd></div>)}
+      </dl>
+    </section>}
     <section className="atlas-content-section"><h2>Pricing</h2><Pricing listing={tool} /></section>
     <div className="atlas-three">
       <section className="atlas-panel"><h2>Prerequisites</h2><TextList items={tool.prerequisites} /></section>
