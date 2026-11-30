@@ -34,6 +34,11 @@ test('admin signs in, validates input, creates, edits and archives a listing', a
   const hidden = await anonymous.get(`/tools/${slug}/`);
   expect(hidden.status()).toBe(404);
   expect((await anonymous.get(`/guides/${slug}/setup/`)).status()).toBe(404);
+  expect((await anonymous.get(`/api/discovery/?slug=${slug}`)).status()).toBe(404);
+  expect(await (await anonymous.get(`/api/discovery/?saved=${slug}`)).json()).toEqual([]);
+  const suggestions = await anonymous.get(`/api/discovery/?q=${encodeURIComponent(title)}`);
+  expect(suggestions.ok()).toBe(true);
+  expect(await suggestions.json()).not.toEqual(expect.arrayContaining([expect.objectContaining({ slug })]));
   for (const path of [`/directory/?q=${encodeURIComponent(slug)}`, '/guides/', `/compare/?tools=${slug},ollama`]) {
     expect(await (await anonymous.get(path)).text()).not.toContain(title);
   }

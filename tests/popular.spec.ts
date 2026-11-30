@@ -32,7 +32,7 @@ test('Popular paginates and composes with exact search and existing filters', as
   await expect(page.getByText('Page 2 of 2')).toBeVisible();
   const second = await resultLinks.evaluateAll(links => links.map(link => link.getAttribute('href')));
   expect([...first, ...second]).toEqual(expected);
-  await page.getByRole('searchbox', { name: 'Search tools' }).fill('Google Gemini');
+  await page.getByRole('combobox', { name: 'Search tools' }).fill('Google Gemini');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page).toHaveURL(/collection=popular/);
   await expect(resultLinks.first()).toHaveAttribute('href', '/tools/gemini/');

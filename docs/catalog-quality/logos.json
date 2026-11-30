@@ -3,6 +3,14 @@
   "upstream": "https://github.com/simple-icons/simple-icons/blob/16.0.0",
   "assets": [
     {
+      "asset": "firecrawl.png",
+      "title": "Firecrawl",
+      "artwork": "https://www.firecrawl.dev/brand/firecrawl-logo.png",
+      "originalSource": "https://www.firecrawl.dev/press-brand",
+      "providerGuidance": "https://www.firecrawl.dev/press-brand",
+      "artworkLicense": "Official press asset for referential use under Firecrawl’s published brand guidelines"
+    },
+    {
       "asset": "ollama",
       "title": "Ollama",
       "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/ollama.svg",

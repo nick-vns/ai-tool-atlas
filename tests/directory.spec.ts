@@ -8,7 +8,7 @@ async function openFilters(page: Page) {
 test('search from the landing page and combine filters', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Discover the right AI tools.' })).toBeVisible();
-  await page.getByRole('searchbox', { name: 'Search tools' }).fill('Ollama');
+  await page.getByRole('combobox', { name: 'Search tools' }).fill('Ollama');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page.getByRole('heading', { name: /matching “Ollama”/ })).toBeVisible();
   await openFilters(page);
@@ -49,12 +49,12 @@ test('compares up to three tools across directory pages within the viewport', as
   await page.getByRole('link', { name: 'Next', exact: true }).click();
   await expect(page.getByText(/Page 2 of \d+/)).toBeVisible();
   for (const name of ['Ollama', 'vLLM']) {
-    await page.getByRole('searchbox', { name: 'Search tools' }).fill(name);
+    await page.getByRole('combobox', { name: 'Search tools' }).fill(name);
     await page.getByRole('button', { name: 'Search', exact: true }).click();
     await page.getByRole('checkbox', { name: `Compare ${name}`, exact: true }).check();
   }
   await expect(page.getByText('3 of 5 selected')).toBeVisible();
-  await page.getByRole('searchbox', { name: 'Search tools' }).fill('Qwen2.5');
+  await page.getByRole('combobox', { name: 'Search tools' }).fill('Qwen2.5');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page.getByRole('checkbox', { name: 'Compare Qwen2.5 7B Instruct', exact: true })).toBeEnabled();
   await page.getByRole('link', { name: 'Compare (3)', exact: true }).click();
@@ -74,7 +74,7 @@ test('finds literature tools, local coding agents and downloadable models by tas
   ] as const;
   for (const [query, category, access, name] of journeys) {
     await page.goto('/directory/');
-    await page.getByRole('searchbox', { name: 'Search tools' }).fill(query);
+    await page.getByRole('combobox', { name: 'Search tools' }).fill(query);
     await openFilters(page);
     await page.getByLabel('Category').selectOption(category);
     await page.getByLabel('Access type').selectOption(access);
