@@ -1,15 +1,24 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function openFilters(page: Page) {
+  const button = page.getByRole('button', { name: 'Show filters' });
+  if (await button.isVisible()) await button.click();
+}
 
 test('search from the landing page and combine filters', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Find the right AI tool for the work.' })).toBeVisible();
   await page.getByRole('searchbox', { name: 'Search tools' }).fill('Ollama');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /matching “Ollama”/ })).toBeVisible();
+  await openFilters(page);
   await page.getByLabel('Product type').selectOption('Inference runtime');
   await page.getByLabel('Deployment').selectOption('Local');
   await page.getByLabel('API availability').selectOption('yes');
   await page.getByRole('button', { name: 'Apply filters' }).click();
+  await expect(page).toHaveURL(/type=Inference/);
   await expect(page.getByRole('heading', { name: '1 tool matching “Ollama”' })).toBeVisible();
+  await openFilters(page);
   await page.getByLabel('Open source').selectOption('no');
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.getByText('No tools match these filters')).toBeVisible();
@@ -43,11 +52,11 @@ test('compares up to three tools across directory pages within the viewport', as
     await page.getByRole('button', { name: 'Search', exact: true }).click();
     await page.getByRole('checkbox', { name: `Compare ${name}`, exact: true }).check();
   }
-  await expect(page.getByText('3 of 3 selected')).toBeVisible();
+  await expect(page.getByText('3 of 5 selected')).toBeVisible();
   await page.getByRole('searchbox', { name: 'Search tools' }).fill('Qwen2.5');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
-  await expect(page.getByRole('checkbox', { name: 'Compare Qwen2.5 7B Instruct', exact: true })).toBeDisabled();
-  await page.getByRole('link', { name: 'Compare', exact: true }).last().click();
+  await expect(page.getByRole('checkbox', { name: 'Compare Qwen2.5 7B Instruct', exact: true })).toBeEnabled();
+  await page.getByRole('link', { name: 'Compare (3)', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Compare tools' })).toBeVisible();
   await expect(page.getByRole('columnheader', { name: 'Aider' })).toBeVisible();
   await expect(page.getByRole('columnheader', { name: 'Ollama' })).toBeVisible();
@@ -65,6 +74,7 @@ test('finds literature tools, local coding agents and downloadable models by tas
   for (const [query, category, access, name] of journeys) {
     await page.goto('/directory/');
     await page.getByRole('searchbox', { name: 'Search tools' }).fill(query);
+    await openFilters(page);
     await page.getByLabel('Category').selectOption(category);
     await page.getByLabel('Access type').selectOption(access);
     await page.getByRole('button', { name: 'Apply filters' }).click();

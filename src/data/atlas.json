@@ -9477,6 +9477,1125 @@
           "published": true
         }
       ]
+    },
+    {
+      "slug": "descript",
+      "name": "Descript",
+      "provider": {
+        "name": "Descript",
+        "website_url": "https://www.descript.com/"
+      },
+      "official_url": "https://www.descript.com/video-editing",
+      "docs_url": "https://www.descript.com/video-editing",
+      "access_methods": [
+        "Web",
+        "Desktop"
+      ],
+      "deployment_options": [
+        "Cloud",
+        "Local"
+      ],
+      "summary": "Edit recorded video or audio from its transcript and export captioned videos or short clips.",
+      "description": "Import a recording into a project, use its generated transcript to cut dialogue, and arrange scenes before exporting a video or publishing a shareable link.",
+      "best_for": "Podcast and interview editors who want to make a rough cut by deleting dialogue and extract highlights from the same recording.",
+      "prerequisites": [
+        "Descript account",
+        "A browser or the desktop app",
+        "A recording with spoken audio for transcript editing"
+      ],
+      "restrictions": [
+        "Free local video export is limited to 720p with a watermark.",
+        "Higher resolutions and AI allowances depend on the plan."
+      ],
+      "type": "Application",
+      "api_available": null,
+      "open_source": null,
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Media tools",
+        "Video editing"
+      ],
+      "capabilities": [
+        "Video editing",
+        "Transcription"
+      ],
+      "integrations": [],
+      "video_editing": {
+        "captions": {
+          "status": "yes",
+          "detail": "Generate captions from speech and customize their presentation.",
+          "source_url": "https://www.descript.com/video-editing"
+        },
+        "transcript_editing": {
+          "status": "yes",
+          "detail": "Cut the underlying recording by deleting or rearranging transcript text.",
+          "source_url": "https://www.descript.com/video-editing"
+        },
+        "clip_extraction": {
+          "status": "yes",
+          "detail": "Create Clips suggests highlights from source recordings. AI credit allowances apply.",
+          "source_url": "https://www.descript.com/pricing"
+        },
+        "watermark_free": {
+          "status": "no",
+          "detail": "Free exports carry a watermark. Hobbyist and higher plans include watermark-free exports.",
+          "source_url": "https://www.descript.com/pricing"
+        },
+        "export_limits": {
+          "status": "yes",
+          "detail": "Local export tops out at 720p on Free, 1080p on Hobbyist, and 4K on Creator.",
+          "source_url": "https://www.descript.com/pricing"
+        },
+        "free_access": {
+          "status": "yes",
+          "detail": "Ongoing Free plan with limited media and AI usage.",
+          "source_url": "https://www.descript.com/pricing"
+        }
+      },
+      "prices": [
+        {
+          "key": "free",
+          "name": "Free",
+          "pricing_type": "free",
+          "scope": "Application",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": true,
+          "credits": null,
+          "limits": "Text-based editing and limited AI usage. Watermarked local export up to 720p.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "hobbyist-monthly",
+          "name": "Hobbyist monthly",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 24,
+          "billing_interval": "person / month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "10 media hours and 400 AI credits per month. Watermark-free export up to 1080p.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "hobbyist-annual",
+          "name": "Hobbyist annual",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 16,
+          "billing_interval": "person / month (annual commitment)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "10 media hours and 400 AI credits per month. Watermark-free export up to 1080p.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.descript.com/video-editing",
+          "fields": [
+            "Video editing",
+            "Text-based editing",
+            "Automatic captions",
+            "Getting started"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.descript.com/pricing",
+          "fields": [
+            "Free access",
+            "Create Clips",
+            "Watermark rules",
+            "Export resolutions"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.descript.com/pricing",
+          "fields": [
+            "Free offer and limits"
+          ],
+          "pricing_key": "free",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.descript.com/pricing",
+          "fields": [
+            "Subscription price, interval, and limits"
+          ],
+          "pricing_key": "hobbyist-monthly",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.descript.com/pricing",
+          "fields": [
+            "Subscription price, interval, and limits"
+          ],
+          "pricing_key": "hobbyist-annual",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": [
+        {
+          "slug": "getting-started",
+          "title": "Get started with Descript",
+          "content": "Podcast and interview editors who want to make a rough cut by deleting dialogue and extract highlights from the same recording.",
+          "prerequisites": [
+            "Descript account",
+            "A browser or the desktop app",
+            "A recording with spoken audio for transcript editing"
+          ],
+          "steps": [
+            "Create a project and import an interview. Cut one line in the transcript, then preview the video and add a caption layer."
+          ],
+          "source_urls": [
+            "https://www.descript.com/video-editing"
+          ],
+          "published": true
+        }
+      ]
+    },
+    {
+      "slug": "veed",
+      "name": "VEED",
+      "provider": {
+        "name": "VEED",
+        "website_url": "https://www.veed.io/"
+      },
+      "official_url": "https://www.veed.io/tools/video-editor",
+      "docs_url": "https://www.veed.io/tools/video-editor",
+      "access_methods": [
+        "Web",
+        "Mobile"
+      ],
+      "deployment_options": [
+        "Cloud"
+      ],
+      "summary": "Trim uploaded footage, edit spoken dialogue, and export MP4s with captions.",
+      "description": "Upload video to the browser editor or mobile app. Arrange shots on the timeline, use the script editor to cut speech, and export a finished video or generate highlight clips from a long recording.",
+      "best_for": "Educators and social teams who want a browser-based timeline for polishing talking-head footage and adding subtitles.",
+      "prerequisites": [
+        "Browser or VEED mobile app",
+        "An account for saved work or paid access",
+        "Footage with speech for transcript edits"
+      ],
+      "restrictions": [
+        "Free exports are watermarked and limited to 720p.",
+        "Edit by Script supports languages that separate words with spaces and cannot reorder footage by dragging text."
+      ],
+      "type": "Application",
+      "api_available": null,
+      "open_source": null,
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Media tools",
+        "Video editing"
+      ],
+      "capabilities": [
+        "Video editing",
+        "Transcription"
+      ],
+      "integrations": [],
+      "video_editing": {
+        "captions": {
+          "status": "yes",
+          "detail": "Auto Edits generates subtitles from speech. Subtitles can be adjusted in the editor.",
+          "source_url": "https://www.veed.io/tools/video-editor"
+        },
+        "transcript_editing": {
+          "status": "yes",
+          "detail": "Delete words to remove the matching footage. Reordering sections by dragging text is unsupported.",
+          "source_url": "https://support.veed.io/en/articles/11137955-how-to-use-our-edit-by-script-tool"
+        },
+        "clip_extraction": {
+          "status": "yes",
+          "detail": "AI Clips finds highlights from long recordings. Free accounts can try it once.",
+          "source_url": "https://support.veed.io/en/articles/11652474-how-to-use-our-clips-feature"
+        },
+        "watermark_free": {
+          "status": "no",
+          "detail": "Free and signed-out exports are watermarked. A paid subscription is required for clean exports.",
+          "source_url": "https://support.veed.io/en/articles/7056370-will-the-videos-i-created-have-a-veed-watermark-on-them"
+        },
+        "export_limits": {
+          "status": "yes",
+          "detail": "MP4 exports are 720p on Free. Creator supports up to 1080p. Pro, Studio, and Enterprise support up to 4K.",
+          "source_url": "https://support.veed.io/en/articles/10531327-how-to-export-your-project"
+        },
+        "free_access": {
+          "status": "yes",
+          "detail": "Ongoing Free plan includes basic editing and watermarked 720p exports. Some AI tools have one-time trials.",
+          "source_url": "https://www.veed.io/tools/video-editor"
+        }
+      },
+      "prices": [
+        {
+          "key": "free",
+          "name": "Free",
+          "pricing_type": "free",
+          "scope": "Application",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": true,
+          "credits": null,
+          "limits": "Basic editing and watermarked 720p export. Some AI tools are available once.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "paid-monthly",
+          "name": "Paid monthly from",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 19,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "Paid plans remove the watermark. Resolution and AI allowances vary by tier.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "paid-annual",
+          "name": "Paid annual from",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 9,
+          "billing_interval": "month (billed annually)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "Paid plans remove the watermark. Resolution and AI allowances vary by tier.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.veed.io/tools/video-editor",
+          "fields": [
+            "Browser editor",
+            "Automatic captions",
+            "Free access",
+            "Advertised starting prices",
+            "Getting started"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://support.veed.io/en/articles/11137955-how-to-use-our-edit-by-script-tool",
+          "fields": [
+            "Transcript editing",
+            "Language and reordering restrictions"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://support.veed.io/en/articles/11652474-how-to-use-our-clips-feature",
+          "fields": [
+            "Automatic clip extraction",
+            "Free plan clip limit"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://support.veed.io/en/articles/10531327-how-to-export-your-project",
+          "fields": [
+            "Mobile access",
+            "Export format and resolution"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://support.veed.io/en/articles/7056370-will-the-videos-i-created-have-a-veed-watermark-on-them",
+          "fields": [
+            "Watermark rules"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.veed.io/tools/video-editor",
+          "fields": [
+            "Free offer and limits"
+          ],
+          "pricing_key": "free",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.veed.io/tools/video-editor",
+          "fields": [
+            "Subscription price, interval, and limits"
+          ],
+          "pricing_key": "paid-monthly",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.veed.io/tools/video-editor",
+          "fields": [
+            "Subscription price, interval, and limits"
+          ],
+          "pricing_key": "paid-annual",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": [
+        {
+          "slug": "getting-started",
+          "title": "Get started with VEED",
+          "content": "Educators and social teams who want a browser-based timeline for polishing talking-head footage and adding subtitles.",
+          "prerequisites": [
+            "Browser or VEED mobile app",
+            "An account for saved work or paid access",
+            "Footage with speech for transcript edits"
+          ],
+          "steps": [
+            "Upload a talking-head clip, select it on the timeline, and choose Edit with Script to remove a short section before previewing."
+          ],
+          "source_urls": [
+            "https://www.veed.io/tools/video-editor"
+          ],
+          "published": true
+        }
+      ]
+    },
+    {
+      "slug": "kapwing",
+      "name": "Kapwing",
+      "provider": {
+        "name": "Kapwing",
+        "website_url": "https://www.kapwing.com/"
+      },
+      "official_url": "https://www.kapwing.com/tools/video-editor",
+      "docs_url": "https://www.kapwing.com/help/how-to-use-trim-with-transcript/amp/",
+      "access_methods": [
+        "Web"
+      ],
+      "deployment_options": [
+        "Cloud"
+      ],
+      "summary": "Cut footage in the browser, style captions, and turn longer recordings into social clips.",
+      "description": "Upload footage to the browser timeline. Cut spoken sections through a transcript, add styled captions, or suggest short social clips to edit and export.",
+      "best_for": "Content teams that want to repurpose webinars and polish shared short-form projects in a browser workspace.",
+      "prerequisites": [
+        "Browser and Kapwing account",
+        "Uploaded media",
+        "Repurpose requires at least 10 minutes of source audio or video"
+      ],
+      "restrictions": [
+        "Free export is limited to 4 minutes per video at 720p and carries a watermark.",
+        "Repurpose is designed for longer source material."
+      ],
+      "type": "Application",
+      "api_available": null,
+      "open_source": null,
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Media tools",
+        "Video editing"
+      ],
+      "capabilities": [
+        "Video editing",
+        "Transcription"
+      ],
+      "integrations": [],
+      "video_editing": {
+        "captions": {
+          "status": "yes",
+          "detail": "Magic Subtitles generates and styles captions. An existing SRT or VTT can also be imported.",
+          "source_url": "https://www.kapwing.com/help/add-captions/"
+        },
+        "transcript_editing": {
+          "status": "yes",
+          "detail": "Trim with Transcript removes the matching footage when you delete a selected passage.",
+          "source_url": "https://www.kapwing.com/help/how-to-use-trim-with-transcript/amp/"
+        },
+        "clip_extraction": {
+          "status": "yes",
+          "detail": "Repurpose suggests short clips from source audio or video at least 10 minutes long.",
+          "source_url": "https://www.kapwing.com/help/how-to-use-kapwings-repurpose-tool/"
+        },
+        "watermark_free": {
+          "status": "no",
+          "detail": "Free exports carry the Kapwing watermark. Pro removes it.",
+          "source_url": "https://www.kapwing.com/pricing"
+        },
+        "export_limits": {
+          "status": "yes",
+          "detail": "Free has up to 4 minutes per export at 720p and 30 export minutes per month. Pro allows up to 2 hours per export at 4K.",
+          "source_url": "https://www.kapwing.com/pricing"
+        },
+        "free_access": {
+          "status": "yes",
+          "detail": "Ongoing Free plan with watermarked exports. Kapwing explicitly says it offers no free trial of paid plans.",
+          "source_url": "https://www.kapwing.com/pricing"
+        }
+      },
+      "prices": [
+        {
+          "key": "free",
+          "name": "Free",
+          "pricing_type": "free",
+          "scope": "Application",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": true,
+          "credits": null,
+          "limits": "720p, a watermark, 4 minutes per video, and up to 30 export minutes monthly.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "pro-annual",
+          "name": "Pro annual",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 16,
+          "billing_interval": "member / month (annual commitment)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "1,000 credits per month. Watermark-free 4K export with up to 2 hours per project.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "pro-monthly",
+          "name": "Pro monthly",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 24,
+          "billing_interval": "member / month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "1,000 credits per month. Watermark-free 4K export with up to 2 hours per project.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kapwing.com/help/how-to-use-trim-with-transcript/amp/",
+          "fields": [
+            "Browser editor",
+            "Transcript editing",
+            "Getting started"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.kapwing.com/help/add-captions/",
+          "fields": [
+            "Automatic captions",
+            "Caption imports"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.kapwing.com/help/how-to-use-kapwings-repurpose-tool/",
+          "fields": [
+            "Automatic clip extraction",
+            "Input duration"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.kapwing.com/pricing",
+          "fields": [
+            "Free access",
+            "Watermark rules",
+            "Export limits"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.kapwing.com/pricing",
+          "fields": [
+            "Free offer and limits"
+          ],
+          "pricing_key": "free",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.kapwing.com/pricing",
+          "fields": [
+            "Subscription price, interval, and limits"
+          ],
+          "pricing_key": "pro-annual",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.kapwing.com/help/subscription-faq-2/amp/",
+          "fields": [
+            "Monthly price per workspace member"
+          ],
+          "pricing_key": "pro-monthly",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.kapwing.com/help/subscription-faq-2/amp/",
+          "fields": [
+            "Annual price per workspace member"
+          ],
+          "pricing_key": "pro-annual",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": [
+        {
+          "slug": "getting-started",
+          "title": "Get started with Kapwing",
+          "content": "Content teams that want to repurpose webinars and polish shared short-form projects in a browser workspace.",
+          "prerequisites": [
+            "Browser and Kapwing account",
+            "Uploaded media",
+            "Repurpose requires at least 10 minutes of source audio or video"
+          ],
+          "steps": [
+            "Upload a speech recording to Kapwing, generate the transcript, and delete a short passage to see the video cut."
+          ],
+          "source_urls": [
+            "https://www.kapwing.com/help/how-to-use-trim-with-transcript/amp/"
+          ],
+          "published": true
+        }
+      ]
+    },
+    {
+      "slug": "opusclip",
+      "name": "OpusClip",
+      "provider": {
+        "name": "OpusClip",
+        "website_url": "https://www.opus.pro/"
+      },
+      "official_url": "https://www.opus.pro/",
+      "docs_url": "https://help.opus.pro/docs/article/introduction-to-opusclip",
+      "access_methods": [
+        "Web"
+      ],
+      "deployment_options": [
+        "Cloud"
+      ],
+      "summary": "Extract captioned short clips from long footage, then refine each clip before exporting it.",
+      "description": "Submit a recording for analysis. OpusClip suggests candidate clips, frames them for social channels, and lets you adjust each clip in a timeline or text-based editor.",
+      "best_for": "Creators who need several short social clips from one interview or podcast and want a first pass at finding highlights.",
+      "prerequisites": [
+        "OpusClip account",
+        "A source video available through a supported upload or link"
+      ],
+      "restrictions": [
+        "Free clips are watermarked and no longer exportable after three days.",
+        "Processing credits and format support depend on the plan."
+      ],
+      "type": "Application",
+      "api_available": null,
+      "open_source": null,
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Media tools",
+        "Video editing"
+      ],
+      "capabilities": [
+        "Video editing",
+        "Transcription"
+      ],
+      "integrations": [],
+      "video_editing": {
+        "captions": {
+          "status": "yes",
+          "detail": "Animated captions are available. Free clips retain the product watermark.",
+          "source_url": "https://www.opus.pro/pricing"
+        },
+        "transcript_editing": {
+          "status": "yes",
+          "detail": "The in-app clip editor supports text-based and timeline-based edits. Availability depends on plan.",
+          "source_url": "https://help.opus.pro/docs/article/introduction-to-opusclip"
+        },
+        "clip_extraction": {
+          "status": "yes",
+          "detail": "Submit a long video and review automatically selected short clips.",
+          "source_url": "https://help.opus.pro/docs/article/introduction-to-opusclip"
+        },
+        "watermark_free": {
+          "status": "no",
+          "detail": "Free exports carry an OpusClip watermark. Starter includes watermark removal.",
+          "source_url": "https://www.opus.pro/pricing"
+        },
+        "export_limits": {
+          "status": "yes",
+          "detail": "Free exports render up to 1080p and must be exported within 3 days. Starter lists a 30-day export window.",
+          "source_url": "https://www.opus.pro/pricing"
+        },
+        "free_access": {
+          "status": "yes",
+          "detail": "Ongoing Free plan with 60 monthly credits. The pricing page also advertises paid-plan trials.",
+          "source_url": "https://www.opus.pro/pricing"
+        }
+      },
+      "prices": [
+        {
+          "key": "free",
+          "name": "Free",
+          "pricing_type": "free",
+          "scope": "Application",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": true,
+          "credits": 60,
+          "limits": "60 credits, 1080p maximum, watermark, and three days to export.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "starter",
+          "name": "Starter",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 15,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 150,
+          "limits": "150 credits per month and watermark removal. MP4 exports have a 30-day window.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        },
+        {
+          "key": "pro-annual",
+          "name": "Pro annual",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 174,
+          "billing_interval": "year (annual commitment)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "3,600 credits over 12 months and watermark-free export.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://help.opus.pro/docs/article/introduction-to-opusclip",
+          "fields": [
+            "Source imports",
+            "Automatic clip extraction",
+            "Clip editor",
+            "Getting started"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.opus.pro/pricing",
+          "fields": [
+            "Captions",
+            "Free access",
+            "Watermark rules",
+            "Export window"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.opus.pro/pricing",
+          "fields": [
+            "Free offer and limits"
+          ],
+          "pricing_key": "free",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.opus.pro/pricing",
+          "fields": [
+            "Subscription price, interval, and limits"
+          ],
+          "pricing_key": "starter",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.opus.pro/pricing",
+          "fields": [
+            "Subscription price, interval, and limits"
+          ],
+          "pricing_key": "pro-annual",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": [
+        {
+          "slug": "getting-started",
+          "title": "Get started with OpusClip",
+          "content": "Creators who need several short social clips from one interview or podcast and want a first pass at finding highlights.",
+          "prerequisites": [
+            "OpusClip account",
+            "A source video available through a supported upload or link"
+          ],
+          "steps": [
+            "Submit a long recording, generate clips, and preview one suggested highlight before adjusting its cut and captions."
+          ],
+          "source_urls": [
+            "https://help.opus.pro/docs/article/introduction-to-opusclip"
+          ],
+          "published": true
+        }
+      ]
+    },
+    {
+      "slug": "adobe-premiere-pro",
+      "name": "Adobe Premiere (Premiere Pro)",
+      "provider": {
+        "name": "Adobe",
+        "website_url": "https://firefly.adobe.com"
+      },
+      "official_url": "https://www.adobe.com/products/premiere.html",
+      "docs_url": "https://www.adobe.com/products/premiere/editing-and-trimming.html",
+      "access_methods": [
+        "Desktop"
+      ],
+      "deployment_options": [
+        "Local"
+      ],
+      "summary": "Edit and finish recorded footage in a desktop timeline with text-based rough cuts and caption export.",
+      "description": "Import footage into Adobe Premiere, the desktop editor also known as Premiere Pro. Assemble and refine clips on a timeline, use text to rough-cut dialogue, and export to the selected delivery format.",
+      "best_for": "Editors finishing complex projects who need precise trimming, multicam timelines, and control over caption delivery and codecs.",
+      "prerequisites": [
+        "Adobe account",
+        "Compatible macOS or Windows computer",
+        "Creative Cloud installation and an active trial or subscription"
+      ],
+      "restrictions": [
+        "The desktop editor is a subscription after its seven-day trial.",
+        "Export settings and embedded caption support depend on the selected format."
+      ],
+      "type": "Application",
+      "api_available": null,
+      "open_source": null,
+      "status": "published",
+      "verified_at": "2026-11-29",
+      "categories": [
+        "Media tools",
+        "Video editing"
+      ],
+      "capabilities": [
+        "Video editing",
+        "Transcription"
+      ],
+      "integrations": [],
+      "video_editing": {
+        "captions": {
+          "status": "yes",
+          "detail": "Speech to Text produces a transcript and captions. Language packs may be needed.",
+          "source_url": "https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/auto-transcribe-video-using-speech-to-text.html"
+        },
+        "transcript_editing": {
+          "status": "yes",
+          "detail": "Text-Based Editing creates rough cuts by adding, moving, or trimming transcript selections.",
+          "source_url": "https://www.adobe.com/products/premiere/editing-and-trimming.html"
+        },
+        "clip_extraction": {
+          "status": "unconfirmed",
+          "detail": "Automatic extraction of ready-to-publish highlights from a recording is unconfirmed. Adobe documents transcript-based clip selection.",
+          "source_url": null
+        },
+        "watermark_free": {
+          "status": "unconfirmed",
+          "detail": "Adobe’s reviewed plan and export documentation does not specify a watermark rule for trial exports.",
+          "source_url": null
+        },
+        "export_limits": {
+          "status": "yes",
+          "detail": "The export format determines supported frame sizes and options. Embedded captions are available only in supported formats.",
+          "source_url": "https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/overview-of-export-settings.html"
+        },
+        "free_access": {
+          "status": "yes",
+          "detail": "Seven-day trial only. It converts to a paid subscription unless canceled.",
+          "source_url": "https://www.adobe.com/products/premiere/plans.html"
+        }
+      },
+      "prices": [
+        {
+          "key": "individual",
+          "name": "Premiere single app",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": "United States",
+          "amount": 22.99,
+          "billing_interval": "month (annual commitment)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "Seven-day full trial converts unless canceled. Individual US plan billed monthly on an annual contract.",
+          "notes": null,
+          "verified_at": "2026-11-29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.adobe.com/products/premiere.html",
+          "fields": [
+            "Current product name",
+            "Desktop video editor"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.adobe.com/products/premiere/editing-and-trimming.html",
+          "fields": [
+            "Transcript editing",
+            "Multicam and timeline tools",
+            "Getting started"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/auto-transcribe-video-using-speech-to-text.html",
+          "fields": [
+            "Automatic captions"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/overview-of-export-settings.html",
+          "fields": [
+            "Export settings and caption format limits"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.adobe.com/products/premiere/plans.html",
+          "fields": [
+            "Trial duration and renewal"
+          ],
+          "pricing_key": null,
+          "source_type": "documentation",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        },
+        {
+          "url": "https://www.adobe.com/products/premiere/plans.html",
+          "fields": [
+            "Subscription price, interval, and limits"
+          ],
+          "pricing_key": "individual",
+          "source_type": "pricing",
+          "checked_at": "2026-11-29",
+          "verified_at": "2026-11-29",
+          "verification_status": "verified",
+          "manually_verified": true
+        }
+      ],
+      "guides": [
+        {
+          "slug": "getting-started",
+          "title": "Get started with Adobe Premiere (Premiere Pro)",
+          "content": "Editors finishing complex projects who need precise trimming, multicam timelines, and control over caption delivery and codecs.",
+          "prerequisites": [
+            "Adobe account",
+            "Compatible macOS or Windows computer",
+            "Creative Cloud installation and an active trial or subscription"
+          ],
+          "steps": [
+            "Open a new Premiere project, import an interview, and use the Text-Based Editing workspace to place a transcript selection on the timeline."
+          ],
+          "source_urls": [
+            "https://www.adobe.com/products/premiere/editing-and-trimming.html"
+          ],
+          "published": true
+        }
+      ]
     }
   ]
 }

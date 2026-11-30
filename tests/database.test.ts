@@ -109,3 +109,16 @@ it('previews imports and rejects an edited listing without modifying the rest of
   const rows = await db.query('select slug, name from public.tools where slug in ($1, $2)', [fixture.slug, second.slug]);
   expect(rows.rows).toEqual([{ slug: fixture.slug, name: 'Editor revision' }]);
 });
+
+
+it('finds every editing product and retains its comparison evidence after import', async () => {
+  await asRole('anon');
+  const editors = published.filter(tool => tool.categories.includes('Video editing'));
+  const matches = await search({ q: 'video editing', category: 'Video editing' });
+  expect(matches.total).toBe(5);
+  expect(matches.tools.map(tool => listingSchema.parse(tool).slug).sort()).toEqual(editors.map(tool => tool.slug).sort());
+  expect(listingSchema.array().parse(matches.tools).find(tool => tool.slug === 'adobe-premiere-pro')
+    ?.video_editing?.clip_extraction.status).toBe('unconfirmed');
+  const { tools: unfiltered } = await search({ q: 'video editing' });
+  expect(listingSchema.array().parse(unfiltered).map(tool => tool.slug)).toEqual(expect.arrayContaining(editors.map(tool => tool.slug)));
+});

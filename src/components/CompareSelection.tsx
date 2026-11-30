@@ -1,18 +1,74 @@
 'use client';
 
-import { createContext, useContext, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import Link from 'next/link';
+import { useSyncExternalStore } from 'react';
+import { compareLimit, compareMin, comparisonHref } from '@/lib/atlas/selection';
+import { slug } from '@/lib/atlas/schema';
 
-type Selection = Record<string, string>;
+type Selection = [slug: string, name: string][];
+const storageKey = 'atlas-compare-selection';
+let fallback = '[]';
 
-const CompareContext = createContext<[Selection, Dispatch<SetStateAction<Selection>>] | null>(null);
+function snapshot() {
+  try { return sessionStorage.getItem(storageKey) ?? fallback; } catch { return fallback; }
+}
 
-export function CompareSelection({ children }: { children: ReactNode }) {
-  const state = useState<Selection>({});
-  return <CompareContext.Provider value={state}>{children}</CompareContext.Provider>;
+function subscribe(listener: () => void) {
+  window.addEventListener(storageKey, listener);
+  window.addEventListener('storage', listener);
+  return () => {
+    window.removeEventListener(storageKey, listener);
+    window.removeEventListener('storage', listener);
+  };
+}
+
+function parseSelection(raw: string): Selection {
+  try {
+    const entries: unknown = JSON.parse(raw);
+    if (!Array.isArray(entries)) return [];
+    const selection = new Map<string, string>();
+    for (const entry of entries) {
+      if (Array.isArray(entry) && slug.safeParse(entry[0]).success &&
+          typeof entry[1] === 'string' && entry[1].length > 0 && entry[1].length <= 180) {
+        selection.set(entry[0], entry[1]);
+        if (selection.size === compareLimit) break;
+      }
+    }
+    return [...selection];
+  } catch { return []; }
+}
+
+function updateSelection(update: (previous: Selection) => Selection) {
+  fallback = JSON.stringify(update(parseSelection(snapshot())));
+  try { sessionStorage.setItem(storageKey, fallback); } catch { /* Use the in-memory selection. */ }
+  window.dispatchEvent(new Event(storageKey));
 }
 
 export function useCompareSelection() {
-  const state = useContext(CompareContext);
-  if (!state) throw new Error('Compare selection provider is missing');
-  return state;
+  const selection = parseSelection(useSyncExternalStore(subscribe, snapshot, () => '[]'));
+  const toggle = (id: string, name: string, checked: boolean) => updateSelection(previous =>
+    checked && previous.length < compareLimit && !previous.some(([key]) => key === id)
+      ? [...previous, [id, name]]
+      : checked ? previous : previous.filter(([key]) => key !== id));
+  return { selection, toggle };
+}
+
+export function CompareTray({ category }: { category?: string }) {
+  const { selection, toggle } = useCompareSelection();
+  const count = selection.length;
+  return <div className={`atlas-compare-bar${count ? ' is-active' : ''}`}>
+    <p aria-live="polite">{count ? `${count} of ${compareLimit} selected` : `Select ${compareMin} to ${compareLimit} tools to compare`}</p>
+    {count >= compareMin && <Link className="atlas-button" href={comparisonHref(selection.map(([key]) => key), category)}>Compare ({count})</Link>}
+    {count > 0 && <ul className="atlas-chips" aria-label="Selected tools">{selection.map(([key, name]) =>
+      <li key={key}><button type="button" aria-label={`Remove ${name}`} onClick={() => toggle(key, name, false)}>{name} <span aria-hidden="true">×</span></button></li>
+    )}</ul>}
+  </div>;
+}
+
+export function RemoveComparedTool({ id, name, remaining, category }: {
+  id: string; name: string; remaining: string[]; category?: string;
+}) {
+  return <Link className="atlas-remove-compared" aria-label={`Remove ${name}`}
+    onClick={() => updateSelection(previous => previous.filter(([key]) => key !== id))}
+    href={comparisonHref(remaining, category)}>Remove</Link>;
 }

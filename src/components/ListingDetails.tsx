@@ -14,11 +14,11 @@ export function Pricing({ listing, compact = false }: { listing: Listing; compac
         <h3>{price.name}</h3>
         <p className="atlas-eyebrow">{price.scope} · {priceLabels[price.pricing_type]}</p>
         <p className="atlas-figure">{formatPrice(price)}</p>
-        {(price.region || price.currency) && <p>{price.region ?? 'Regional applicability not verified'}</p>}
+        {(price.region || (!compact && price.currency)) && <p>{price.region ?? 'Regional applicability not verified'}</p>}
         {price.credits !== null && <p>{price.credits.toLocaleString('en-US')} credits{price.billing_interval ? ` per ${price.billing_interval}` : ''}</p>}
         {price.limits && <p>{price.limits}</p>}
         {price.notes && <p>{price.notes}</p>}
-        <p className="atlas-meta">{price.verified_at ? `Verified ${price.verified_at}` : 'Not verified'}</p>
+        {!compact && <p className="atlas-meta">{price.verified_at ? `Verified ${price.verified_at}` : 'Not verified'}</p>}
         {sources.map((source, index) => <a key={index} href={source.url}>Provider {source.source_type}</a>)}
       </article>;
     })}

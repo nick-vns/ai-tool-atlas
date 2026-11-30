@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
 import { accessMethods, capabilities, categories, deployments, pricingTypes, types, type Filters } from '@/lib/atlas/schema';
 
@@ -13,6 +16,7 @@ export function SearchField({ value = '' }: { value?: string }) {
 }
 
 export function FilterFields({ filters }: { filters: Filters }) {
+  const [expanded, setExpanded] = useState(false);
   const fields = [
     ['category', 'Category', categories], ['type', 'Product type', types],
     ['capability', 'Capability', capabilities], ['pricing', 'Pricing', pricingTypes],
@@ -20,15 +24,22 @@ export function FilterFields({ filters }: { filters: Filters }) {
     ['api', 'API availability', ['yes', 'no', 'unknown']],
   ] as const;
   return <aside className="atlas-filter">
-    <div className="atlas-filter-title"><h2>Filters</h2><Link href="/directory/">Reset</Link></div>
-    <div className="atlas-filter-fields">
-      {fields.map(([key, label, options]) => <label key={key}>{label}
-        <select name={key} defaultValue={filters[key] ?? ''}>
-          <option value="">Any</option>
-          {options.map(option => <option key={option} value={option}>{option.charAt(0).toUpperCase() + option.slice(1)}</option>)}
-        </select>
-      </label>)}
+    <button type="button" className="atlas-filter-toggle atlas-button secondary" aria-expanded={expanded}
+      aria-controls="atlas-filter-content" onClick={() => setExpanded(value => !value)}>
+      {expanded ? 'Hide filters' : 'Show filters'}
+    </button>
+    <div id="atlas-filter-content" className={expanded ? 'is-expanded' : undefined}>
+      <div className="atlas-filter-title"><h2>Filters</h2><Link href="/directory/">Reset</Link></div>
+      <div className="atlas-filter-fields">
+        {fields.map(([key, label, options]) => <div className="atlas-filter-field" key={key}>
+          <label htmlFor={`atlas-filter-${key}`}>{label}</label>
+          <select id={`atlas-filter-${key}`} name={key} defaultValue={filters[key] ?? ''}>
+            <option value="">Any</option>
+            {options.map(option => <option key={option} value={option}>{option.charAt(0).toUpperCase() + option.slice(1)}</option>)}
+          </select>
+        </div>)}
+      </div>
+      <button type="submit" className="atlas-button secondary">Apply filters</button>
     </div>
-    <button type="submit" className="atlas-button secondary">Apply filters</button>
   </aside>;
 }

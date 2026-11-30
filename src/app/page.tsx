@@ -10,6 +10,7 @@ const categoryNotes = [
   'Generate images or transcribe audio.',
   'Retrieve, rank, and explore information.',
   'Run inference and connect data to your apps.',
+  'Edit existing footage, add captions, and extract clips.',
 ];
 
 export default function HomePage() {
@@ -34,7 +35,7 @@ export default function HomePage() {
       <div className="atlas-category-grid">
         {categories.map((category, index) => <Link className="atlas-category" key={category}
           href={`/directory/?category=${encodeURIComponent(category)}`}>
-          <span className="atlas-category-icon" aria-hidden="true">{['◇', '⊞', '◫', '⌘', '◈', '◎', '▤'][index]}</span>
+          <span className="atlas-category-icon" aria-hidden="true">{['◇', '⊞', '◫', '⌘', '◈', '◎', '▤', '▸'][index]}</span>
           <div><h3>{category}</h3><p>{categoryNotes[index]}</p></div>
           <span className="atlas-arrow" aria-hidden="true">↗</span>
         </Link>)}

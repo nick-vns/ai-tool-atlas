@@ -27,8 +27,8 @@ export async function readCatalog() {
   return catalogSchema.parse(JSON.parse(await readFile(new URL('../src/data/atlas.json', import.meta.url), 'utf8')));
 }
 
-export function batchPath(index: number) {
-  return `out/atlas-import/atlas-${String(index + 1).padStart(3, '0')}.json`;
+function batchPath(directory: string, index: number) {
+  return `${directory}/atlas-${String(index + 1).padStart(3, '0')}.json`;
 }
 
 if (import.meta.main) {
@@ -39,15 +39,16 @@ if (import.meta.main) {
     throw new Error('Every requested slug must belong to a published listing.');
   }
   const batches = splitCatalog(published.filter(tool => !selected.size || selected.has(tool.slug)));
-  await mkdir('out/atlas-import', { recursive: true });
+  const directory = selected.size ? 'out/atlas-import/targeted' : 'out/atlas-import';
+  await mkdir(directory, { recursive: true });
   const paths: string[] = [];
   for (const [index, batch] of batches.entries()) {
     const json = serialize(batch);
     atlasSchema.parse(JSON.parse(json));
-    const path = batchPath(index);
+    const path = batchPath(directory, index);
     await writeFile(path, json);
     paths.push(path);
     console.log(`${path} (${batch.length} published, ${Buffer.byteLength(json)} bytes)`);
   }
-  await writeFile('out/atlas-import/manifest.txt', paths.join('\n') + '\n');
+  await writeFile(`${directory}/manifest.txt`, paths.join('\n') + '\n');
 }
