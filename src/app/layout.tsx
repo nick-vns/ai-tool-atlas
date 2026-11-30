@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default function RootLayout({
         <header className="atlas-nav">
           <div className="container atlas-nav-inner">
             <Link href="/" className="atlas-brand">
-              <span className="atlas-mark" aria-hidden="true" />
+              <Image className="atlas-mark" src="/brand/atlas-compass-v2.png" alt="" width={46} height={46} unoptimized />
               Atlas
             </Link>
 
