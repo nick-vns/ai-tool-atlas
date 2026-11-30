@@ -18,7 +18,8 @@
     "catalog:model": "node scripts/import-model.mts",
     "test:live": "node scripts/test-live.mts",
     "catalog:batches": "node scripts/catalog-batches.mts",
-    "catalog:review": "node scripts/catalog-review.mts"
+    "catalog:review": "node scripts/catalog-review.mts",
+    "catalog:agent": "node --env-file=.env.local scripts/catalog-agent.mts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
