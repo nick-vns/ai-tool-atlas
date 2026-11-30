@@ -30,7 +30,7 @@ export default function RootLayout({
           <div className="container atlas-nav-inner">
             <Link href="/" className="atlas-brand">
               <span className="atlas-mark" aria-hidden="true" />
-              AI Atlas
+              Atlas
             </Link>
 
             <nav aria-label="Primary">
@@ -47,7 +47,7 @@ export default function RootLayout({
 
         <footer className="atlas-footer">
           <div className="container">
-            <span>AI Atlas</span>
+            <span>Atlas</span>
 
             <nav aria-label="Resources">
               <Link href="/editorial/">Editorial policy</Link>
