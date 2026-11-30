@@ -10,7 +10,10 @@
   background: var(--navigation);
 }
 
-.obsidian-hero-copy { min-width: 0; }
+.obsidian-hero-copy {
+  min-width: 0;
+}
+
 .obsidian-kicker {
   margin: 0 0 .65rem;
   color: var(--gold);
@@ -19,6 +22,7 @@
   letter-spacing: .15em;
   text-transform: uppercase;
 }
+
 .obsidian-hero h1 {
   margin: 0;
   color: var(--text-primary);
@@ -27,9 +31,22 @@
   line-height: 1.08;
   letter-spacing: -.045em;
 }
-.obsidian-hero h1 span { color: var(--gold); }
-.obsidian-intro { max-width: 54ch; margin: .85rem 0 1.25rem; color: var(--text-secondary); }
-.obsidian-orbits { width: 100%; max-height: 275px; }
+
+.obsidian-hero h1 span {
+  color: var(--gold);
+}
+
+.obsidian-intro {
+  max-width: 54ch;
+  margin: .85rem 0 1.25rem;
+  color: var(--text-secondary);
+}
+
+.obsidian-orbits {
+  width: 100%;
+  max-height: 275px;
+}
+
 .obsidian-hero .atlas-search {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -41,16 +58,35 @@
   background: var(--background);
   color: var(--text-secondary);
 }
-.obsidian-hero .atlas-search input { width: 100%; min-width: 0; background: transparent; color: var(--text-primary); }
-.obsidian-hero .atlas-search input::placeholder { color: var(--text-secondary); opacity: 1; }
+
+.obsidian-hero .atlas-search input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.obsidian-hero .atlas-search input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
 .obsidian-hero .atlas-search button {
   min-height: 44px;
   background: var(--accent);
   color: var(--background);
   border: 0;
 }
-.obsidian-hero .atlas-search button:hover { background: var(--accent-hover); color: var(--background); }
-.obsidian-hero .atlas-suggestions { gap: .3rem .5rem; }
+
+.obsidian-hero .atlas-search button:hover {
+  background: var(--accent-hover);
+  color: var(--background);
+}
+
+.obsidian-hero .atlas-suggestions {
+  gap: .3rem .5rem;
+}
+
 .obsidian-hero .atlas-suggestions a {
   display: inline-flex;
   align-items: center;
@@ -59,14 +95,154 @@
   border: 1px solid var(--border);
   color: var(--accent);
 }
-.obsidian-home .atlas-section-heading h2 { color: var(--text-primary); font-size: clamp(1.4rem, 2vw, 1.625rem); font-weight: 650; }
-.obsidian-home .atlas-popular-meta { border-top: 1px solid var(--border); padding-top: .55rem; font-size: .8rem; }
-.obsidian-home .atlas-popular-meta span:first-child { color: var(--text-secondary); }
-.obsidian-home .atlas-tool-icon[data-icon-kind="initials"] { background: var(--navigation); color: var(--accent); }
-@media (max-width: 760px) {
-  .obsidian-hero { grid-template-columns: minmax(0, 1fr); }
-  .obsidian-orbits { display: none; }
+
+.obsidian-home .atlas-section-heading h2 {
+  color: var(--text-primary);
+  font-size: clamp(1.4rem, 2vw, 1.625rem);
+  font-weight: 650;
 }
+
+.obsidian-home .atlas-popular-meta {
+  border-top: 1px solid var(--border);
+  padding-top: .55rem;
+  font-size: .8rem;
+}
+
+.obsidian-home .atlas-popular-meta span:first-child {
+  color: var(--text-secondary);
+}
+
+.obsidian-home .atlas-tool-icon[data-icon-kind="initials"] {
+  background: var(--navigation);
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .obsidian-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .obsidian-orbits {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .obsidian-home .atlas-category { transition: none; }
+  .obsidian-home .atlas-category {
+    transition: none;
+  }
+}
+
+/* ---------- Homepage motion ---------- */
+
+.obsidian-hero-copy {
+  animation: atlas-hero-enter 650ms ease-out both;
+}
+
+.obsidian-orbit-motion {
+  transform-box: view-box;
+  transform-origin: 204px 147px;
+  animation: atlas-orbit-enter 4.6s ease-out both;
+}
+
+.obsidian-halo-motion {
+  animation: atlas-halo-breathe 4.6s ease-in-out both;
+}
+
+.obsidian-stars-motion {
+  animation: atlas-stars-shimmer 4.6s ease-in-out both;
+}
+
+@keyframes atlas-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes atlas-orbit-enter {
+  from {
+    transform: rotate(-28deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes atlas-halo-breathe {
+
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes atlas-stars-shimmer {
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Interactive product cards */
+
+.obsidian-home .atlas-popular-card,
+.obsidian-home .atlas-category {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .obsidian-home .atlas-popular-card:hover,
+  .obsidian-home .atlas-category:hover {
+    transform: translateY(-3px);
+    border-color: #697B9C;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.obsidian-hero .atlas-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(161, 167, 245, 0.12);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .obsidian-hero-copy,
+  .obsidian-orbit-motion,
+  .obsidian-halo-motion,
+  .obsidian-stars-motion {
+    animation: none;
+  }
+
+  .obsidian-home .atlas-popular-card,
+  .obsidian-home .atlas-category {
+    transition: none;
+  }
+
+  .obsidian-home .atlas-popular-card:hover,
+  .obsidian-home .atlas-category:hover {
+    transform: none;
+  }
 }
