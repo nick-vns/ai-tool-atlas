@@ -27,11 +27,11 @@ Open http://localhost:3000. With the Supabase settings unset, the app serves a r
 
 4. Sign into `/admin/`. Generate the import files with `npm run catalog:batches`. Upload the files in the order below using **Import JSON → Preview import → Import catalog**. A fresh database should show **86 tools** at `/directory/`.
 
-| Environment variable | Purpose |
-| --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project URL. |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public Data API and Auth key. |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Legacy alternative to the publishable key. |
+| Environment variable                                                       | Purpose                                                              |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`                                                 | The Supabase project URL.                                            |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`                                     | Public Data API and Auth key.                                        |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY`                                            | Legacy alternative to the publishable key.                           |
 | `ATLAS_TEST_ADMIN_EMAIL`, `ATLAS_TEST_ADMIN_PASSWORD`, `ATLAS_TEST_RUN_ID` | Disposable credentials and run ID set by the local live test runner. |
 
 The app uses only the public project settings and the editor's authenticated session. The live runner reads the local service-role key in memory to provision and remove a disposable test user.
