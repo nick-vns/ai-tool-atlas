@@ -17,15 +17,17 @@ export default function HomePage() {
   return <>
     <section className="atlas-hero">
       <div className="atlas-hero-inner">
-        <h1>Find the right AI tool for the work.</h1>
-        <p>Explore AI tools, agents, and models. Compare pricing and requirements, then get started with guides grounded in official documentation.</p>
+        <h1>Find the right <em>AI tool</em> for the work.</h1>
+        <p>Search tools, agents, and models. Compare what they do, what they cost, and how to get started.</p>
         <form action="/directory/"><SearchField /></form>
         <div className="atlas-suggestions"><span>Explore</span>
+          <Link href="/directory/?category=Video+editing">Video editing</Link>
           <Link href="/directory/?q=local">Local AI</Link>
           <Link href="/directory/?capability=Code+editing">Code editing</Link>
           <Link href="/directory/?capability=Transcription">Transcription</Link>
         </div>
       </div>
+      <div className="atlas-star-chart" aria-hidden="true"><span /></div>
     </section>
     <section className="atlas-home-section" aria-labelledby="browse-heading">
       <div className="atlas-section-heading">
