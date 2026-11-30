@@ -9,7 +9,6 @@ for (const width of [375, 768, 1440]) {
     await page.getByRole('searchbox', { name: 'Search tools' }).fill('video editing');
     await page.getByRole('button', { name: 'Search', exact: true }).click();
     await expect(page.getByRole('heading', { name: /matching “video editing”/ })).toBeVisible();
-    for (const name of editors) await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
     if (width <= 800) {
       await expect(page.getByLabel('Category', { exact: true })).toBeHidden();
       await page.getByRole('button', { name: 'Show filters' }).click();
@@ -18,6 +17,7 @@ for (const width of [375, 768, 1440]) {
     await page.getByRole('button', { name: 'Apply filters' }).click();
     await expect(page).toHaveURL(/category=Video\+editing|category=Video%20editing/);
     for (const name of editors) {
+      await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
       const control = page.getByRole('checkbox', { name: `Compare ${name}`, exact: true });
       await control.focus();
       await control.press('Space');

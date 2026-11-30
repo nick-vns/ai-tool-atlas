@@ -62,23 +62,28 @@ it('pages the full editor catalog and exposes only published records to visitors
   await asRole('authenticated', draftEditor);
   const count = await db.query<{ total: number }>('select count(*)::int as total from public.atlas_listings');
   expect(count.rows[0]?.total).toBe(tools.length);
-  const editorPage = await db.query('select slug from public.atlas_listings where status = $1 order by slug limit 25 offset 250', ['draft']);
-  expect(editorPage.rows).toHaveLength(25);
+  const pageSize = 8;
+  const offset = Math.floor((drafts.length - 1) / pageSize) * pageSize;
+  const editorPage = await db.query<{ slug: string }>('select slug from public.atlas_listings where status = $1 order by slug limit $2 offset $3', ['draft', pageSize, offset]);
+  expect(editorPage.rows.map(row => row.slug)).toEqual(drafts.map(tool => tool.slug).sort().slice(offset));
+  const privateTool = drafts.find(tool => tool.slug === 'relay-app')!;
   for (const [role, user] of [['anon', ''], ['authenticated', visitor]] as const) {
     await asRole(role, user);
-    expect((await db.query('select slug from public.atlas_listings where slug = $1', ['lovable'])).rows).toEqual([]);
+    expect((await db.query('select slug from public.atlas_listings where slug = $1', [privateTool.slug])).rows).toEqual([]);
     const last = await search({ page: Math.ceil(published.length / 8) });
     expect(last.total).toBe(published.length);
     expect(last.tools).toHaveLength((published.length - 1) % 8 + 1);
-    expect((await search({ q: 'lovable' })).tools).toEqual([]);
+    expect((await search({ q: privateTool.slug })).tools.map(tool => listingSchema.parse(tool).slug)).not.toContain(privateTool.slug);
   }
 });
 
 it('queries PostgreSQL full-text search, combined filters and stable pages', async () => {
   await asRole('anon');
   const result = await search({ q: 'local chat', deployment: 'Local', api: 'yes', open: 'yes', pricing: 'open-source/self-hosted' });
-  expect(result.total).toBe(1);
-  expect(listingSchema.parse(result.tools[0]).slug).toBe('ollama');
+  expect(result.total).toBeGreaterThan(0);
+  const localChat = result.tools.map(tool => listingSchema.parse(tool));
+  expect(localChat.map(tool => tool.slug)).toContain('ollama');
+  expect(localChat.every(tool => tool.deployment_options.includes('Local') && tool.api_available && tool.open_source)).toBe(true);
   const first = await search({});
   const second = await search({ page: 2 });
   expect(first.total).toBe(published.length);
@@ -135,7 +140,7 @@ it('finds every editing product and retains its comparison evidence after import
   await asRole('anon');
   const editors = published.filter(tool => tool.categories.includes('Video editing'));
   const matches = await search({ q: 'video editing', category: 'Video editing' });
-  expect(matches.total).toBe(5);
+  expect(matches.total).toBe(editors.length);
   expect(matches.tools.map(tool => listingSchema.parse(tool).slug).sort()).toEqual(editors.map(tool => tool.slug).sort());
   expect(listingSchema.array().parse(matches.tools).find(tool => tool.slug === 'adobe-premiere-pro')
     ?.video_editing?.clip_extraction.status).toBe('unconfirmed');
@@ -171,4 +176,20 @@ it('keeps a draft provider edit from changing a published listing', async () => 
   await asRole('anon');
   const { tools: rows } = await search({ q: 'Firecrawl' });
   expect(listingSchema.array().parse(rows).find(tool => tool.slug === existing.slug)?.provider).toEqual(existing.provider);
+});
+
+it('imports a reviewed revision over the same published slug and keeps the public count stable', async () => {
+  const tool = published.find(tool => tool.slug === 'tavily')!;
+  const revised = { ...tool, summary: 'Revision fixture for import identity and count.' };
+  await asRole('authenticated', draftEditor);
+  expect(await importBatch([revised], true)).toMatchObject({ created: 0, updated: 1, conflicts: [] });
+  expect(await importBatch([revised])).toMatchObject({ created: 0, updated: 1, conflicts: [] });
+  expect(await importBatch([revised])).toMatchObject({ created: 0, unchanged: 1, conflicts: [] });
+  await asRole('anon');
+  expect((await search({})).total).toBe(published.length);
+  const { rows } = await db.query<{ listing: unknown }>('select listing from public.atlas_listings where slug = $1', [tool.slug]);
+  expect(rows).toHaveLength(1);
+  expect(listingSchema.parse(rows[0]!.listing)).toMatchObject({
+    summary: revised.summary, slug: tool.slug, prices: tool.prices,
+  });
 });

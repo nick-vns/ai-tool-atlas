@@ -121,9 +121,11 @@ it('accepts five maximum-length comparison slugs while bounding the URL and remo
 it('keeps video editing facts grounded in reviewed evidence and accepts legacy records', () => {
   const tools = catalogSchema.parse(seed).tools;
   const video = tools.filter(tool => tool.status === 'published' && tool.categories.includes('Video editing'));
-  expect(video).toHaveLength(5);
-  expect(video.every(tool => tool.categories.includes('Media tools') && tool.video_editing)).toBe(true);
-  const editor = video[0]!;
+  const reviewedSlugs = ['adobe-premiere-pro', 'descript', 'kapwing', 'opusclip', 'veed'];
+  const reviewed = video.filter(tool => reviewedSlugs.includes(tool.slug));
+  expect(reviewed.map(tool => tool.slug).sort()).toEqual(reviewedSlugs);
+  expect(reviewed.every(tool => tool.categories.includes('Media tools') && tool.video_editing)).toBe(true);
+  const editor = reviewed[0]!;
   const facts = editor.video_editing!;
   expect(listingSchema.safeParse({ ...editor, video_editing: { ...facts, captions: {
     ...facts.captions, source_url: 'https://example.com/unreviewed',

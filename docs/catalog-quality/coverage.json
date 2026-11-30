@@ -1,0 +1,1280 @@
+{
+  "entries": [
+    {
+      "slug": "nano-banana",
+      "baseDigest": null,
+      "candidate": {
+        "slug": "nano-banana",
+        "name": "Nano Banana",
+        "summary": "Google’s Gemini model family for generating and editing images.",
+        "description": "Submit a text brief and optional reference images to produce or revise an image. Google documents Nano Banana 2.1, Nano Banana 2 Lite, Nano Banana 2 and Nano Banana Pro as separate model choices within the family.",
+        "best_for": "Design and development teams iterating on a visual from written instructions and references.",
+        "access_methods": [
+          "API"
+        ],
+        "provider": {
+          "name": "Google",
+          "website_url": "https://ai.google"
+        },
+        "type": "Model",
+        "official_url": "https://aistudio.google.com/docs/image-generation",
+        "docs_url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1",
+        "api_available": true,
+        "open_source": null,
+        "deployment_options": [
+          "Cloud"
+        ],
+        "status": "draft",
+        "verified_at": null,
+        "categories": [
+          "AI models",
+          "Media tools"
+        ],
+        "capabilities": [
+          "Image generation",
+          "Image editing"
+        ],
+        "integrations": [],
+        "prerequisites": [
+          "Use a Gemini API key and check the exact model ID and supported input modalities in Google AI Studio."
+        ],
+        "restrictions": [
+          "Output token usage varies with resolution. Individual models expose different limits and response capabilities."
+        ],
+        "prices": [
+          {
+            "key": "unknown",
+            "name": "Price under review",
+            "pricing_type": "unknown",
+            "scope": "Model",
+            "currency": null,
+            "region": null,
+            "amount": null,
+            "billing_interval": null,
+            "usage_unit": null,
+            "usage_rate": null,
+            "free_tier": false,
+            "credits": null,
+            "limits": null,
+            "notes": null,
+            "verified_at": null
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://aistudio.google.com/docs/image-generation",
+            "source_type": "documentation",
+            "fields": [
+              "Summary"
+            ],
+            "pricing_key": null,
+            "checked_at": null,
+            "verified_at": null,
+            "verification_status": "unverified",
+            "manually_verified": false
+          }
+        ],
+        "guides": []
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs/image-generation",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "seedance",
+      "baseDigest": null,
+      "candidate": {
+        "slug": "seedance",
+        "name": "Seedance 2.5",
+        "summary": "ByteDance’s model for generating and editing video sequences.",
+        "description": "Provide creative instructions and supported multimodal references, then use the generated video or request changes within a time range. ByteDance documents single-pass clips up to 30 seconds and rollout through Jimeng and Doubao Pro.",
+        "best_for": "Creators prototyping a short sequence with continuity between shots.",
+        "access_methods": [
+          "Web"
+        ],
+        "provider": {
+          "name": "ByteDance Seed",
+          "website_url": "https://seed.bytedance.com/en/"
+        },
+        "type": "Model",
+        "official_url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "docs_url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+        "api_available": null,
+        "open_source": null,
+        "deployment_options": [
+          "Cloud"
+        ],
+        "status": "draft",
+        "verified_at": null,
+        "categories": [
+          "AI models",
+          "Media tools"
+        ],
+        "capabilities": [
+          "Video generation",
+          "Video editing"
+        ],
+        "integrations": [],
+        "prerequisites": [
+          "Use an eligible Jimeng or Doubao Pro account and select Seedance 2.5 in video generation."
+        ],
+        "restrictions": [
+          "Availability depends on the rollout surface. The announcement lists BytePlus API access as forthcoming."
+        ],
+        "prices": [
+          {
+            "key": "unknown",
+            "name": "Price under review",
+            "pricing_type": "unknown",
+            "scope": "Model",
+            "currency": null,
+            "region": null,
+            "amount": null,
+            "billing_interval": null,
+            "usage_unit": null,
+            "usage_rate": null,
+            "free_tier": false,
+            "credits": null,
+            "limits": null,
+            "notes": null,
+            "verified_at": null
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+            "source_type": "documentation",
+            "fields": [
+              "Summary"
+            ],
+            "pricing_key": null,
+            "checked_at": null,
+            "verified_at": null,
+            "verification_status": "unverified",
+            "manually_verified": false
+          }
+        ],
+        "guides": []
+      },
+      "evidence": [
+        {
+          "url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "seedream",
+      "baseDigest": null,
+      "candidate": {
+        "slug": "seedream",
+        "name": "Seedream 5.5",
+        "summary": "ByteDance’s multimodal model for image generation and iterative editing.",
+        "description": "Describe a scene to generate an image, then provide follow-up editing instructions to revise its content. The release emphasizes preserving the visual characteristics that users have not asked to change.",
+        "best_for": "Creative teams refining a visual over multiple revisions.",
+        "access_methods": [
+          "Web"
+        ],
+        "provider": {
+          "name": "ByteDance Seed",
+          "website_url": "https://seed.bytedance.com/en/"
+        },
+        "type": "Model",
+        "official_url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "docs_url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+        "api_available": null,
+        "open_source": null,
+        "deployment_options": [
+          "Cloud"
+        ],
+        "status": "draft",
+        "verified_at": null,
+        "categories": [
+          "AI models",
+          "Media tools"
+        ],
+        "capabilities": [
+          "Image generation",
+          "Image editing"
+        ],
+        "integrations": [],
+        "prerequisites": [
+          "Confirm Seedream 5.5 is available for your account in the product rollout surfaces named by ByteDance."
+        ],
+        "restrictions": [
+          "Check access and credit terms for the service hosting the exact model version."
+        ],
+        "prices": [
+          {
+            "key": "unknown",
+            "name": "Price under review",
+            "pricing_type": "unknown",
+            "scope": "Model",
+            "currency": null,
+            "region": null,
+            "amount": null,
+            "billing_interval": null,
+            "usage_unit": null,
+            "usage_rate": null,
+            "free_tier": false,
+            "credits": null,
+            "limits": null,
+            "notes": null,
+            "verified_at": null
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+            "source_type": "documentation",
+            "fields": [
+              "Summary"
+            ],
+            "pricing_key": null,
+            "checked_at": null,
+            "verified_at": null,
+            "verification_status": "unverified",
+            "manually_verified": false
+          }
+        ],
+        "guides": []
+      },
+      "evidence": [
+        {
+          "url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "gpt-image",
+      "baseDigest": null,
+      "candidate": {
+        "slug": "gpt-image",
+        "name": "GPT Image",
+        "summary": "OpenAI’s model family for generating and editing images through the API.",
+        "description": "Send an image brief and optionally existing images to create or revise a visual. The Responses API can include image generation as a tool within a conversation, and the supported variants differ in generation and editing controls.",
+        "best_for": "Application developers adding prompt-driven visual creation or revisions.",
+        "access_methods": [
+          "API"
+        ],
+        "provider": {
+          "name": "OpenAI",
+          "website_url": "https://openai.com"
+        },
+        "type": "Model",
+        "official_url": "https://developers.openai.com/api/docs/guides/tools-image-generation",
+        "docs_url": "https://developers.openai.com/api/docs/guides/tools-image-generation",
+        "api_available": true,
+        "open_source": null,
+        "deployment_options": [
+          "Cloud"
+        ],
+        "status": "draft",
+        "verified_at": null,
+        "categories": [
+          "AI models",
+          "Media tools"
+        ],
+        "capabilities": [
+          "Image generation",
+          "Image editing"
+        ],
+        "integrations": [],
+        "prerequisites": [
+          "Create an OpenAI API project and select a currently supported image model from the developer docs."
+        ],
+        "restrictions": [
+          "The original gpt-image-1 identifier was shut down. Supported options depend on the exact model and endpoint."
+        ],
+        "prices": [
+          {
+            "key": "unknown",
+            "name": "Price under review",
+            "pricing_type": "unknown",
+            "scope": "Model",
+            "currency": null,
+            "region": null,
+            "amount": null,
+            "billing_interval": null,
+            "usage_unit": null,
+            "usage_rate": null,
+            "free_tier": false,
+            "credits": null,
+            "limits": null,
+            "notes": null,
+            "verified_at": null
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://developers.openai.com/api/docs/guides/tools-image-generation",
+            "source_type": "documentation",
+            "fields": [
+              "Summary"
+            ],
+            "pricing_key": null,
+            "checked_at": null,
+            "verified_at": null,
+            "verification_status": "unverified",
+            "manually_verified": false
+          }
+        ],
+        "guides": []
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/tools-image-generation",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "deepseek-chat",
+      "baseDigest": "fb19d4bf0bcee1bfb3a6ab21985b8c7c93b43997def76362d97848509c91d5b2",
+      "candidate": {
+        "slug": "deepseek-chat",
+        "name": "DeepSeek Chat",
+        "summary": "DeepSeek’s consumer chat assistant for web and mobile.",
+        "description": "Open a conversation with DeepSeek and enter a question or writing request. Its consumer interface returns a chat response that you can refine with follow-up messages.",
+        "best_for": "People who want to use DeepSeek without integrating a developer API.",
+        "access_methods": [
+          "Web",
+          "Mobile"
+        ],
+        "provider": {
+          "name": "DeepSeek",
+          "website_url": "https://huggingface.co/deepseek-ai"
+        },
+        "type": "Application",
+        "official_url": "https://chat.deepseek.com/",
+        "docs_url": "https://www.deepseek.com/en/",
+        "api_available": null,
+        "open_source": null,
+        "deployment_options": [
+          "Cloud"
+        ],
+        "status": "draft",
+        "verified_at": null,
+        "categories": [
+          "AI apps"
+        ],
+        "capabilities": [
+          "Chat"
+        ],
+        "integrations": [],
+        "prerequisites": [
+          "Use the official web chat or mobile app and follow its sign-in flow."
+        ],
+        "restrictions": [
+          "App availability and model access can differ by device and region. Developer API pricing is separate."
+        ],
+        "prices": [
+          {
+            "key": "review",
+            "name": "Pricing pending review",
+            "pricing_type": "unknown",
+            "scope": "Application",
+            "currency": null,
+            "region": null,
+            "amount": null,
+            "billing_interval": null,
+            "usage_unit": null,
+            "usage_rate": null,
+            "free_tier": false,
+            "credits": null,
+            "limits": null,
+            "notes": null,
+            "verified_at": null
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.deepseek.com/",
+            "source_type": "documentation",
+            "fields": [
+              "Product identity and proposed capabilities"
+            ],
+            "pricing_key": null,
+            "checked_at": "2026-11-30",
+            "verified_at": null,
+            "verification_status": "unverified",
+            "manually_verified": false
+          }
+        ],
+        "guides": []
+      },
+      "evidence": [
+        {
+          "url": "https://www.deepseek.com/en/",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "deepseek-api",
+      "baseDigest": "346c86366f3697b8fe35a09f23650ce71443aa522e18ad5cfdf416f4c4ef5072",
+      "changes": {
+        "summary": "Hosted DeepSeek model inference for application developers.",
+        "description": "Send messages through the OpenAI-compatible or Anthropic-compatible API format and handle the model response. Use deepseek-flash or deepseek-v4-pro as documented. Vision is documented for Flash, and both models support JSON output and tool calls.",
+        "best_for": "Teams adding metered text inference or multimodal input to their applications.",
+        "docs_url": "https://api-docs.deepseek.com/",
+        "prerequisites": [
+          "Create a DeepSeek Platform API key and select the API format and model in the official quickstart."
+        ],
+        "restrictions": [
+          "The selected model determines modality and concurrency. Cached input, uncached input and output have separate charges."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://api-docs.deepseek.com/",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "gemini",
+      "baseDigest": "a860b8f7096d7ac931a8414b17d4c7f17fb2716acb6303cca6e808bf23565b02",
+      "changes": {
+        "summary": "Google’s consumer assistant for conversation and supported creative workflows.",
+        "description": "Use Gemini on the web or on mobile to ask questions, refine a draft, or work with supported files. Google’s consumer plans offer varying access to research and creative tools, including image generation in eligible regions.",
+        "best_for": "People using a Google Account who want to work with questions, text and creative inputs in one app.",
+        "prerequisites": [
+          "Sign in with an eligible Google Account and check access for your country and account type."
+        ],
+        "restrictions": [
+          "Model, research and media limits depend on the plan and region. Gemini API usage has separate billing."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://gemini.google/subscriptions/",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "veo",
+      "baseDigest": null,
+      "candidate": {
+        "slug": "veo",
+        "name": "Veo",
+        "summary": "Google DeepMind’s video generation model family.",
+        "description": "Describe a scene in text or supply a supported image reference to generate video. Veo 3 and 3.1 document native audio generation, including sound effects or dialogue.",
+        "best_for": "Filmmakers and creative teams testing a short video concept from a prompt or reference image.",
+        "access_methods": [
+          "Web"
+        ],
+        "provider": {
+          "name": "Google",
+          "website_url": "https://ai.google"
+        },
+        "type": "Model",
+        "official_url": "https://deepmind.google/models/veo/",
+        "docs_url": "https://deepmind.google/models/veo/",
+        "api_available": null,
+        "open_source": null,
+        "deployment_options": [
+          "Cloud"
+        ],
+        "status": "draft",
+        "verified_at": null,
+        "categories": [
+          "AI models",
+          "Media tools"
+        ],
+        "capabilities": [
+          "Video generation"
+        ],
+        "integrations": [],
+        "prerequisites": [
+          "Choose a Google surface and verify that it offers your required Veo version."
+        ],
+        "restrictions": [
+          "Access, controls and pricing vary by model version and hosting surface. Google’s current Gemini API catalog separately highlights Gemini Omni."
+        ],
+        "prices": [
+          {
+            "key": "unknown",
+            "name": "Price under review",
+            "pricing_type": "unknown",
+            "scope": "Model",
+            "currency": null,
+            "region": null,
+            "amount": null,
+            "billing_interval": null,
+            "usage_unit": null,
+            "usage_rate": null,
+            "free_tier": false,
+            "credits": null,
+            "limits": null,
+            "notes": null,
+            "verified_at": null
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://deepmind.google/models/veo/",
+            "source_type": "documentation",
+            "fields": [
+              "Summary"
+            ],
+            "pricing_key": null,
+            "checked_at": null,
+            "verified_at": null,
+            "verification_status": "unverified",
+            "manually_verified": false
+          }
+        ],
+        "guides": []
+      },
+      "evidence": [
+        {
+          "url": "https://deepmind.google/models/veo/",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "url": "https://aistudio.google.com/docs",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "microsoft-copilot",
+      "baseDigest": null,
+      "candidate": {
+        "slug": "microsoft-copilot",
+        "name": "Microsoft Copilot",
+        "summary": "Microsoft’s consumer assistant for conversation and supported everyday tasks.",
+        "description": "Ask Copilot a question to get a conversational answer, or continue a chat to refine a draft or work through an idea. Use the consumer entry point for personal use.",
+        "best_for": "Individuals looking for Microsoft’s consumer chat assistant.",
+        "access_methods": [
+          "Web"
+        ],
+        "provider": {
+          "name": "Microsoft",
+          "website_url": "https://huggingface.co/microsoft"
+        },
+        "type": "Application",
+        "official_url": "https://www.microsoft.com/en-us/copilot/solutions/individuals",
+        "docs_url": "https://www.microsoft.com/en-us/copilot/solutions/individuals",
+        "api_available": null,
+        "open_source": null,
+        "deployment_options": [
+          "Cloud"
+        ],
+        "status": "draft",
+        "verified_at": null,
+        "categories": [
+          "AI apps"
+        ],
+        "capabilities": [
+          "Chat"
+        ],
+        "integrations": [],
+        "prerequisites": [
+          "Open the official consumer Copilot entry point and check account requirements for the selected feature."
+        ],
+        "restrictions": [
+          "Consumer features and plan terms vary. Organization-specific Copilot products have separate entitlements."
+        ],
+        "prices": [
+          {
+            "key": "unknown",
+            "name": "Price under review",
+            "pricing_type": "unknown",
+            "scope": "Application",
+            "currency": null,
+            "region": null,
+            "amount": null,
+            "billing_interval": null,
+            "usage_unit": null,
+            "usage_rate": null,
+            "free_tier": false,
+            "credits": null,
+            "limits": null,
+            "notes": null,
+            "verified_at": null
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.microsoft.com/en-us/copilot/solutions/individuals",
+            "source_type": "documentation",
+            "fields": [
+              "Summary"
+            ],
+            "pricing_key": null,
+            "checked_at": null,
+            "verified_at": null,
+            "verification_status": "unverified",
+            "manually_verified": false
+          }
+        ],
+        "guides": []
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/copilot/solutions/individuals",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "higgsfield",
+      "baseDigest": null,
+      "candidate": {
+        "slug": "higgsfield",
+        "name": "Higgsfield",
+        "summary": "A web creation platform for generating and editing visual media.",
+        "description": "Choose a visual workflow in Higgsfield and provide a prompt or supported visual input. The platform offers video and image workflows through its own interface, with different controls and output formats by workflow.",
+        "best_for": "Creative teams comparing camera and motion controls for a short generated shot.",
+        "access_methods": [
+          "Web"
+        ],
+        "provider": {
+          "name": "Higgsfield",
+          "website_url": "https://higgsfield.ai/"
+        },
+        "type": "Application",
+        "official_url": "https://higgsfield.ai/",
+        "docs_url": "https://higgsfield.ai/",
+        "api_available": null,
+        "open_source": null,
+        "deployment_options": [
+          "Cloud"
+        ],
+        "status": "draft",
+        "verified_at": null,
+        "categories": [
+          "Media tools"
+        ],
+        "capabilities": [
+          "Video generation",
+          "Image generation"
+        ],
+        "integrations": [],
+        "prerequisites": [
+          "Create a Higgsfield account and select the generation or editing workflow you need."
+        ],
+        "restrictions": [
+          "Controls and availability depend on the selected workflow and model. Confirm product-specific credit terms."
+        ],
+        "prices": [
+          {
+            "key": "unknown",
+            "name": "Price under review",
+            "pricing_type": "unknown",
+            "scope": "Application",
+            "currency": null,
+            "region": null,
+            "amount": null,
+            "billing_interval": null,
+            "usage_unit": null,
+            "usage_rate": null,
+            "free_tier": false,
+            "credits": null,
+            "limits": null,
+            "notes": null,
+            "verified_at": null
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://higgsfield.ai/",
+            "source_type": "documentation",
+            "fields": [
+              "Summary"
+            ],
+            "pricing_key": null,
+            "checked_at": null,
+            "verified_at": null,
+            "verification_status": "unverified",
+            "manually_verified": false
+          }
+        ],
+        "guides": []
+      },
+      "evidence": [
+        {
+          "url": "https://higgsfield.ai/",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    }
+  ],
+  "rates": {
+    "nano-banana": [
+      {
+        "source": {
+          "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "nb21-standard-input",
+          "name": "Nano Banana 2.1 standard input",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M text, image or video input tokens",
+          "usage_rate": 1.5,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "nb21-standard-image",
+          "name": "Nano Banana 2.1 standard image output",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M image output tokens",
+          "usage_rate": 30,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Google gives USD 0.0336 as the equivalent for a standard 1024 × 1024 output image. Input tokens and other output types are separate.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "nb21-batch-image",
+          "name": "Nano Banana 2.1 batch image output",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M image output tokens",
+          "usage_rate": 15,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Applies to Batch, which has separate input and output rates.",
+          "verified_at": null
+        }
+      }
+    ],
+    "deepseek-api": [
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-flash-peak-0",
+          "name": "DeepSeek Flash · peak cache-hit input",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M cache-hit input tokens",
+          "usage_rate": 0.006,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-flash-off-peak-0",
+          "name": "DeepSeek Flash · off-peak cache-hit input",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M cache-hit input tokens",
+          "usage_rate": 0.003,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-flash-peak-1",
+          "name": "DeepSeek Flash · peak cache-miss input",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M cache-miss input tokens",
+          "usage_rate": 0.3,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-flash-off-peak-1",
+          "name": "DeepSeek Flash · off-peak cache-miss input",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M cache-miss input tokens",
+          "usage_rate": 0.15,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-flash-peak-2",
+          "name": "DeepSeek Flash · peak output",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M output tokens",
+          "usage_rate": 1.2,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-flash-off-peak-2",
+          "name": "DeepSeek Flash · off-peak output",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M output tokens",
+          "usage_rate": 0.6,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-pro-peak-0",
+          "name": "DeepSeek V4 Pro · peak cache-hit input",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M cache-hit input tokens",
+          "usage_rate": 0.044,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-pro-off-peak-0",
+          "name": "DeepSeek V4 Pro · off-peak cache-hit input",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M cache-hit input tokens",
+          "usage_rate": 0.022,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-pro-peak-1",
+          "name": "DeepSeek V4 Pro · peak cache-miss input",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M cache-miss input tokens",
+          "usage_rate": 1.32,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-pro-off-peak-1",
+          "name": "DeepSeek V4 Pro · off-peak cache-miss input",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M cache-miss input tokens",
+          "usage_rate": 0.66,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-pro-peak-2",
+          "name": "DeepSeek V4 Pro · peak output",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M output tokens",
+          "usage_rate": 3.96,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "ds-pro-off-peak-2",
+          "name": "DeepSeek V4 Pro · off-peak output",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1M output tokens",
+          "usage_rate": 1.98,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Peak hours are 01:00–04:00 and 06:00–10:00 UTC Monday–Friday excluding Chinese public holidays. Other times are off-peak.",
+          "verified_at": null
+        }
+      }
+    ],
+    "tavily": [
+      {
+        "source": {
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "researcher-free",
+          "name": "Researcher",
+          "pricing_type": "free",
+          "scope": "API",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": true,
+          "credits": 1000,
+          "limits": "Recurring allowance. No credit card required for the API key.",
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "plan-project",
+          "name": "Project",
+          "pricing_type": "subscription",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": 30,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 4000,
+          "limits": null,
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "plan-bootstrap",
+          "name": "Bootstrap",
+          "pricing_type": "subscription",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": 100,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 15000,
+          "limits": null,
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "plan-startup",
+          "name": "Startup",
+          "pricing_type": "subscription",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": 220,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 38000,
+          "limits": null,
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "plan-growth",
+          "name": "Growth",
+          "pricing_type": "subscription",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": 500,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 100000,
+          "limits": null,
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "payg",
+          "name": "Pay as you go",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "API credit",
+          "usage_rate": 0.008,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "enterprise",
+          "name": "Enterprise",
+          "pricing_type": "enterprise quote",
+          "scope": "API",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "Custom volumes and pricing.",
+          "notes": null,
+          "verified_at": null
+        }
+      }
+    ],
+    "cloudflare-workers-ai": [
+      {
+        "source": {
+          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "daily-free",
+          "name": "Daily Workers AI allocation",
+          "pricing_type": "free",
+          "scope": "API",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "10,000 Neurons per day",
+          "usage_rate": null,
+          "free_tier": true,
+          "credits": null,
+          "limits": "Usage beyond this allocation requires Workers Paid.",
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "workers-paid-overage",
+          "name": "Workers Paid overage",
+          "pricing_type": "usage-based",
+          "scope": "API",
+          "currency": "USD",
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": "1,000 Neurons",
+          "usage_rate": 0.011,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Billed above the 10,000 Neurons per day allocation.",
+          "verified_at": null
+        }
+      }
+    ]
+  }
+}

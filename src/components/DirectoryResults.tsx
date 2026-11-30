@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ToolIcon } from './ToolIcon';
 import { useCompareSelection } from './CompareSelection';
 import { formatPrice } from '@/lib/atlas/display';
 import { compareLimit } from '@/lib/atlas/selection';
@@ -15,8 +16,13 @@ export function DirectoryResults({ tools }: { tools: DirectoryTool[] }) {
       const selected = selection.some(([key]) => key === tool.slug);
       return <li key={tool.slug} className={selected ? 'is-selected' : undefined}>
         <div>
-          <h3><Link className="atlas-tool-name" href={`/tools/${tool.slug}/`}>{tool.name}</Link></h3>
-          <div className="atlas-provider">{tool.provider.name}</div>
+          <div className="atlas-tool-heading">
+            <ToolIcon slug={tool.slug} name={tool.name} provider={tool.provider.name} />
+            <div>
+              <h3><Link className="atlas-tool-name" href={`/tools/${tool.slug}/`}>{tool.name}</Link></h3>
+              <div className="atlas-provider">{tool.provider.name}</div>
+            </div>
+          </div>
           <p>{tool.best_for ?? tool.summary}</p>
         </div>
         <div className="atlas-result-prices">

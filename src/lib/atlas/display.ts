@@ -28,3 +28,15 @@ export function formatPrice(price: Price) {
   }
   return 'Pricing unconfirmed';
 }
+
+export function detailDescription(summary: string, description: string, restrictions: string[] = []) {
+  const overview = summary.trim();
+  const detail = description.trim();
+  const normalized = (value: string) => value.toLowerCase().trim().replace(/[.!?]+$/, '');
+  const repeated = [overview, ...restrictions].map(normalized);
+  const tail = detail.slice(overview.length);
+  const repeatsLead = overview && detail.toLowerCase().startsWith(overview.toLowerCase()) &&
+    (/[.!?]$/.test(overview) ? /^\s/.test(tail) : /^[.!?](?:\s|$)/.test(tail));
+  const result = repeatsLead ? tail.replace(/^[.!?]/, '').trim() : detail;
+  return repeated.includes(normalized(result)) ? '' : result;
+}

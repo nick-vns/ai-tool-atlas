@@ -1,0 +1,1814 @@
+{
+  "status": "pending-human-review",
+  "proposals": [
+    {
+      "slug": "openai-api",
+      "baseDigest": "98827d94c1b07021919cd035245ff06476f1d413e76a36cb5d519a3321f238b7",
+      "changes": {
+        "summary": "Model inference and structured responses for applications.",
+        "description": "An application sends prompts, messages or supported files to an OpenAI model and consumes the response as text, structured data or a tool request. Developers can stream results into an interface.",
+        "best_for": "Teams adding model-generated output to an existing service.",
+        "docs_url": "https://developers.openai.com/api/docs/quickstart",
+        "prerequisites": [
+          "Create an API project and issue an API key; read the quickstart for the supported SDK or HTTP setup."
+        ],
+        "restrictions": [
+          "Inputs and tools are model-specific. Token usage and separately billed tools can both contribute to the cost."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/quickstart",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [
+        {
+          "slug": "openai-api",
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "kind": "usage-based",
+          "name": "GPT-6.2 Sol standard",
+          "terms": "USD 2 per 1M input tokens; USD 0.10 per 1M cached input tokens; USD 10 per 1M output tokens",
+          "conditions": "Other service tiers and cache writes are separate. Recheck at approval.",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "pricingFollowUp": "Confirm current rate and availability; these observations cover selected products or plans.",
+      "batch": 1
+    },
+    {
+      "slug": "anthropic-api",
+      "baseDigest": "d70fcd2f6b911c2d92f3b7e82b9c774eff09b5e2bf05a02b9f777a08e19094b7",
+      "changes": {
+        "summary": "Claude model access through the Messages API.",
+        "description": "An application sends a conversation to Claude and receives a response. When tools are configured, the model may return tool-use requests for the application to dispatch and return results from.",
+        "best_for": "Teams incorporating Claude’s message and tool interfaces into an existing application.",
+        "docs_url": "https://platform.claude.com/docs/en/intro",
+        "prerequisites": [
+          "Create an Anthropic Console account and API key. Start with a Messages API request from the official quickstart."
+        ],
+        "restrictions": [
+          "Prompt-cache reads and writes use different billing units from uncached input; model and tier determine other limits."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/intro",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [
+        {
+          "slug": "anthropic-api",
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "kind": "usage-based",
+          "name": "Claude Sonnet 5.5 standard",
+          "terms": "USD 2 per 1M input tokens; USD 10 per 1M output tokens; USD 2.50 per 1M tokens for 5-minute cache writes; USD 4 per 1M tokens for 1-hour cache writes; USD 0.10 per 1M cache read tokens",
+          "conditions": "Batch and other model rates are separate.",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "pricingFollowUp": "Confirm current rate and availability; these observations cover selected products or plans.",
+      "batch": 1
+    },
+    {
+      "slug": "gemini-api",
+      "baseDigest": "ae0760593a2de1243d0c36cfb1c62203335b75fd81f982bc82ac17cc404b6453",
+      "changes": {
+        "summary": "Google model access for text and supported media.",
+        "description": "An application submits instructions and supported media to a Gemini model and receives a generated response. Model-specific documentation shows which file formats and modalities are accepted.",
+        "best_for": "Developers combining a prompt with document or media input.",
+        "docs_url": "https://aistudio.google.com/docs",
+        "prerequisites": [
+          "Create an API key in Google AI Studio and start with the provider’s SDK quickstart."
+        ],
+        "restrictions": [
+          "Supported input types, request limits and billing vary by model. Country and territory access is restricted."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://aistudio.google.com/docs",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "mistral-api",
+      "baseDigest": "46c5e1ab573b6803c16f0c639747c4c80b9bc2d7e1282295620c5648f78a3f3e",
+      "changes": {
+        "summary": "Hosted chat and embedding endpoints.",
+        "description": "Send chat requests to supported Mistral models or pass text to an embedding endpoint to obtain vector representations. Select the endpoint according to the output needed by the application.",
+        "best_for": "Teams integrating hosted text generation or embedding into an application.",
+        "docs_url": "https://docs.mistral.ai/",
+        "prerequisites": [
+          "Create a Mistral developer account, obtain an API key and use the documentation for the intended endpoint."
+        ],
+        "restrictions": [
+          "Model and endpoint determine supported modalities. Chat and embeddings use different request and response formats."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.mistral.ai/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "hugging-face-inference-providers",
+      "baseDigest": "d64079cd231c1c6baec7e8deda0919e801187bf64ad08a8203a6f867301ba082",
+      "changes": {
+        "summary": "Route model inference to supported providers from the Hub.",
+        "description": "Choose a model and a task supported by an inference provider. Send the task’s input using the provider integration and receive the corresponding model result.",
+        "best_for": "Developers evaluating shared inference services for models listed on the Hub.",
+        "docs_url": "https://huggingface.co/docs/inference-providers/index",
+        "prerequisites": [
+          "Use an appropriately scoped Hugging Face token and check the model’s Inference Providers section."
+        ],
+        "restrictions": [
+          "Availability depends on the task and provider. A Hub model can exist without managed inference support."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://huggingface.co/docs/inference-providers/index",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "hugging-face-endpoints",
+      "baseDigest": "738e552712087f27f8d4e08e2ff81d0415e3623c4494da9ff7669002b37551a0",
+      "changes": {
+        "summary": "Deploy a managed endpoint for a specific model.",
+        "description": "Choose a compatible model, configure compute and deploy a dedicated endpoint. Client applications call that endpoint while Hugging Face manages the serving infrastructure.",
+        "best_for": "Teams serving a selected Hub model on dedicated managed compute.",
+        "docs_url": "https://huggingface.co/docs/inference-endpoints/index",
+        "prerequisites": [
+          "Choose a model and supported compute in the Inference Endpoints dashboard; set the access policy before calling the endpoint."
+        ],
+        "restrictions": [
+          "Scaling and hardware selections affect cost and latency. Scaling to zero can introduce startup delay."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://huggingface.co/docs/inference-endpoints/index",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "amazon-bedrock",
+      "baseDigest": "4686fbde046294c7b1ddad5767cee8b346802e80a57bff83886658e614e83643",
+      "changes": {
+        "summary": "Managed foundation model access through AWS.",
+        "description": "An application calls a Bedrock runtime API with an AWS-authorized request. Supported models return generated text, embeddings or other responses according to the chosen API and model.",
+        "best_for": "AWS teams using IAM to govern access to model inference.",
+        "docs_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+        "prerequisites": [
+          "Choose an AWS region, configure IAM permissions, and follow the Bedrock model invocation quickstart."
+        ],
+        "restrictions": [
+          "Model access and supported inference options vary across regions. Some model features may require separate permissions."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "cloudflare-workers-ai",
+      "baseDigest": "e23e85992951ce4e0071b6be6044e6b698c09630a1bff45d1958a88827506e2f",
+      "changes": {
+        "summary": "Hosted inference integrated with Cloudflare Workers.",
+        "description": "Bind Workers AI to a Worker or use the documented API. Submit input to a model in Cloudflare’s catalog and handle the returned result according to that model’s schema.",
+        "best_for": "Developers adding inference to an existing Worker without hosting model servers.",
+        "docs_url": "https://developers.cloudflare.com/workers-ai/",
+        "prerequisites": [
+          "Use a Cloudflare account. Configure a Workers AI binding or API token, depending on the access method."
+        ],
+        "restrictions": [
+          "The daily Neuron allocation applies across usage; exceeding the allocation requires Workers Paid."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/workers-ai/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [
+        {
+          "slug": "cloudflare-workers-ai",
+          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+          "kind": "free",
+          "name": "Workers AI daily allowance",
+          "terms": "10,000 Neurons per day at no charge",
+          "conditions": "Model-specific Neuron consumption varies.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "cloudflare-workers-ai",
+          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+          "kind": "usage-based",
+          "name": "Workers Paid overage",
+          "terms": "USD 0.011 per 1,000 Neurons",
+          "conditions": "Applies above the daily allocation; a Workers Paid plan is required.",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "pricingFollowUp": "Confirm current rate and availability; these observations cover selected products or plans.",
+      "batch": 1
+    },
+    {
+      "slug": "vercel-ai-sdk",
+      "baseDigest": "032182c83d789b49f76e1251dcb4231ba03f6d7ef841bd9a352c881d804866a9",
+      "changes": {
+        "summary": "TypeScript interfaces for generation and streaming.",
+        "description": "Use a provider adapter with the AI SDK to generate or stream output. Application code supplies a model and input and handles the returned text, data or tool calls.",
+        "best_for": "TypeScript teams integrating more than one model provider behind a common interface.",
+        "docs_url": "https://ai-sdk.dev/docs/introduction",
+        "prerequisites": [
+          "Set up a supported TypeScript application and configure credentials for the selected model provider."
+        ],
+        "restrictions": [
+          "The SDK does not provide model capacity. Model access, features and usage charges depend on the provider."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://ai-sdk.dev/docs/introduction",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "pinecone",
+      "baseDigest": "1385f66dbb18254831cb7c4fae45736499ac1a283a7db215596adc1caf7a5192",
+      "changes": {
+        "summary": "Hosted vector indexing and similarity retrieval.",
+        "description": "Store vectors with record IDs and optional metadata in an index. Query with a vector and optional filters to retrieve matching records for downstream search or retrieval.",
+        "best_for": "Teams building hosted retrieval over precomputed embeddings.",
+        "docs_url": "https://docs.pinecone.io/home",
+        "prerequisites": [
+          "Create a Pinecone project and index. Use an API key and match the embedding dimension to the index configuration."
+        ],
+        "restrictions": [
+          "Query results depend on the index metric and embedding model. Vector dimensions must match the index."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.pinecone.io/home",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [
+        {
+          "slug": "pinecone",
+          "url": "https://www.pinecone.io/pricing/",
+          "kind": "usage-based",
+          "name": "Standard",
+          "terms": "USD 50 minimum usage per month",
+          "conditions": "Pay-as-you-go above the minimum. The three-week credit offer is a trial, not a recurring free allowance.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "pinecone",
+          "url": "https://www.pinecone.io/pricing/",
+          "kind": "usage-based",
+          "name": "Enterprise",
+          "terms": "USD 500 minimum usage per month",
+          "conditions": "Pay-as-you-go above the minimum. This published minimum is distinct from a custom quote.",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "pricingFollowUp": "Confirm current rate and availability; these observations cover selected products or plans.",
+      "batch": 1
+    },
+    {
+      "slug": "weaviate",
+      "baseDigest": "03aea215817734e3929e17a52ce1c10ef7f852a6f0ac29b4a78993519ff60768",
+      "changes": {
+        "summary": "Vector and keyword retrieval in a single database.",
+        "description": "Store objects and their vectors in collections. Query by similarity, keyword or a hybrid method to retrieve matching objects and their properties.",
+        "best_for": "Teams combining semantic and keyword retrieval in the same search backend.",
+        "docs_url": "https://docs.weaviate.io/weaviate",
+        "prerequisites": [
+          "Use the database quickstart to connect to a cloud or locally deployed instance and create a collection."
+        ],
+        "restrictions": [
+          "Cloud GraphQL is scheduled to turn off May 1, 2027; review the provider’s migration guidance if your integration uses it."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.weaviate.io/weaviate",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "qdrant",
+      "baseDigest": "6935ba4aafed84f9bcddd1b9618ddc58014b35dace176730b62bb2a5c207834d",
+      "changes": {
+        "summary": "Vector similarity search with payload filters.",
+        "description": "Store points consisting of vectors and optional structured payloads. Combine similarity search with payload filters to return relevant points from a collection.",
+        "best_for": "Developers building retrieval that must enforce metadata filters.",
+        "docs_url": "https://qdrant.tech/documentation/",
+        "prerequisites": [
+          "Run a supported Qdrant instance or create a cloud cluster, then create a collection with the intended vector size and distance."
+        ],
+        "restrictions": [
+          "Vector size and distance must match the collection configuration. Filters do not replace application-level authorization."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://qdrant.tech/documentation/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1,
+      "licenseObservations": [
+        {
+          "license": "Apache-2.0",
+          "scope": "Qdrant server repository; managed service terms are separate",
+          "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/LICENSE",
+          "checkedOn": "2026-11-30",
+          "humanReviewed": false
+        }
+      ]
+    },
+    {
+      "slug": "milvus",
+      "baseDigest": "c07489495f1895c8c697c05fce662ea02a6c260be2f69a4178a1ce3da2732712",
+      "changes": {
+        "summary": "Collection-based vector search.",
+        "description": "Define a collection schema, insert vectors and metadata, and use a vector index to retrieve nearby records. Choose a deployment topology that fits the corpus and serving load.",
+        "best_for": "Teams indexing large embedding collections.",
+        "docs_url": "https://milvus.io/docs",
+        "prerequisites": [
+          "Pick the documented Milvus deployment and connect with a supported client. Create a collection and vector index before searching."
+        ],
+        "restrictions": [
+          "Deployment and index choices determine resource requirements. Similarity metric and embedding model affect result quality."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://milvus.io/docs",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "chroma",
+      "baseDigest": "2221501216e1873737ebb0df99aad80cc818e03ee61a52f7231fb80ba04e2cc1",
+      "changes": {
+        "summary": "Document and embedding storage for retrieval.",
+        "description": "Add records to collections with documents, embeddings or metadata. Query the collection for matching records and use returned documents to supply context to an application.",
+        "best_for": "Developers prototyping retrieval over a document corpus.",
+        "docs_url": "https://docs.trychroma.com/docs/overview/introduction",
+        "prerequisites": [
+          "Start a documented Chroma client and choose persistent, server or managed deployment as appropriate."
+        ],
+        "restrictions": [
+          "Records in a collection must use compatible embedding dimensions. An in-memory client does not provide durable storage."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.trychroma.com/docs/overview/introduction",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "pgvector",
+      "baseDigest": "b7433f13ab40452163753adbc265f79c7ac6b4ae8a0cbc053a75b146c26b1b37",
+      "changes": {
+        "summary": "Vector similarity inside PostgreSQL.",
+        "description": "Install the vector extension, store embeddings in a vector column, then order SQL queries by distance. Add an approximate index where query performance warrants it.",
+        "best_for": "PostgreSQL users keeping vectors beside existing relational records.",
+        "docs_url": "https://github.com/pgvector/pgvector",
+        "prerequisites": [
+          "Enable pgvector in a compatible PostgreSQL database. Create the extension and choose a column dimension matching your embeddings."
+        ],
+        "restrictions": [
+          "Approximate indexes trade recall for speed. The extension stores and searches vectors but does not generate embeddings."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pgvector/pgvector",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1,
+      "licenseObservations": [
+        {
+          "license": "PostgreSQL License",
+          "scope": "PostgreSQL extension source",
+          "url": "https://raw.githubusercontent.com/pgvector/pgvector/master/LICENSE",
+          "checkedOn": "2026-11-30",
+          "humanReviewed": false
+        }
+      ]
+    },
+    {
+      "slug": "langfuse",
+      "baseDigest": "bd4fb313b6c123aa80334d3755d9818a285a4aa63922294cfa7454bc70517c70",
+      "changes": {
+        "summary": "Trace, score and inspect model applications.",
+        "description": "Instrument model calls and related steps so Langfuse can associate prompts, outputs, timings and scores with a trace. Use the collected events to investigate failures or compare behavior.",
+        "best_for": "Teams debugging model applications across several pipeline steps.",
+        "docs_url": "https://langfuse.com/docs",
+        "prerequisites": [
+          "Use a Langfuse project and configure SDK credentials or documented telemetry export before sending the first trace."
+        ],
+        "restrictions": [
+          "Trace events may include prompt or response data. Configure masking and retention to fit your data policy."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://langfuse.com/docs",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [
+        {
+          "slug": "langfuse",
+          "url": "https://langfuse.com/pricing",
+          "kind": "subscription",
+          "name": "Core hosted base",
+          "terms": "USD 29 base per month",
+          "conditions": "The first 100,000 units are included; the next usage tier charges USD 8 per 100,000 units.",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "pricingFollowUp": "Confirm current rate and availability; these observations cover selected products or plans.",
+      "batch": 1
+    },
+    {
+      "slug": "langsmith",
+      "baseDigest": "50ca56ed6a28675d19932773400d270a77432255b4890e9a3e60e21474f5359b",
+      "changes": {
+        "summary": "Traces and evaluations for LLM applications.",
+        "description": "Send traces from an instrumented application to see the sequence of model calls and other operations. Use datasets and evaluations to compare behavior against expected outcomes.",
+        "best_for": "Teams diagnosing regressions in a multi-step model application.",
+        "docs_url": "https://docs.langchain.com/langsmith/observability",
+        "prerequisites": [
+          "Create a LangSmith project and configure trace credentials. Use the relevant integration guide for your stack."
+        ],
+        "restrictions": [
+          "Trace retention and access depend on deployment and configuration. Review handling of sensitive inputs."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.langchain.com/langsmith/observability",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "arize-phoenix",
+      "baseDigest": "27ce302eaac12d1fa0329528d4b5897ae810236470fe66dfbce3f792fd553ed3",
+      "changes": {
+        "summary": "Model application tracing and evaluation.",
+        "description": "Send telemetry from application spans and inspect how retrieval, generation and other stages contributed to an output. Run evaluations against stored traces or datasets.",
+        "best_for": "Teams debugging retrieval quality and model behavior in the same workflow.",
+        "docs_url": "https://github.com/Arize-ai/phoenix",
+        "prerequisites": [
+          "Set up a supported Phoenix instance and instrument the application to transmit traces."
+        ],
+        "restrictions": [
+          "Only instrumented stages appear in traces. Model-based evaluations depend on the evaluator and data supplied."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/Arize-ai/phoenix",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "ragas",
+      "baseDigest": "8dd923e1975addc4cbc803b998b6ea25be5eda9f6745f5921f5488bf4bc0d566",
+      "changes": {
+        "summary": "Evaluation metrics for retrieval and generated answers.",
+        "description": "Construct evaluation cases with the inputs each metric needs, such as a question, retrieved context or reference answer. Run metric evaluations to identify retrieval or answer-quality problems.",
+        "best_for": "Teams comparing retrieval-augmented applications across a fixed test set.",
+        "docs_url": "https://github.com/vibrantlabsai/ragas",
+        "prerequisites": [
+          "Follow the current project’s installation guide and configure an evaluator and embedding provider when required by the selected metric."
+        ],
+        "restrictions": [
+          "Different metrics require different fields. Model-based scores are estimates that depend on evaluator behavior."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/vibrantlabsai/ragas",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "deepeval",
+      "baseDigest": "5791d28edfac6ffb4d8b8b0555b4e58c24571de6b79f6ea00cfa6278a7a7ffc2",
+      "changes": {
+        "summary": "Test-case-based evaluation of model outputs.",
+        "description": "Define test cases that contain inputs and actual outputs plus reference data required by a metric. Run the evaluation suite to surface regressions in generated behavior.",
+        "best_for": "Python teams integrating model-output tests into development or CI.",
+        "docs_url": "https://github.com/confident-ai/deepeval",
+        "prerequisites": [
+          "Install the official package and configure the evaluator required by the chosen metrics."
+        ],
+        "restrictions": [
+          "Some tests call a separate model judge and may incur charges. Results can vary when the evaluator is nondeterministic."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/confident-ai/deepeval",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "docling",
+      "baseDigest": "136120cb47b813df6c56259392979c4fc18a77f72916f0fc20f3a1c9a683f978",
+      "changes": {
+        "summary": "Structured conversion of documents for downstream use.",
+        "description": "Give the converter a supported file so it can extract text, layout and tables into a structured document representation. Export that representation for indexing or further processing.",
+        "best_for": "Teams turning PDFs and other documents into machine-readable input for retrieval.",
+        "docs_url": "https://github.com/docling-project/docling",
+        "prerequisites": [
+          "Use the official installation guide and choose OCR when input is scanned rather than text-based."
+        ],
+        "restrictions": [
+          "OCR quality depends on page content and configuration. Complex tables and layouts may need inspection before use."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/docling-project/docling",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1,
+      "licenseObservations": [
+        {
+          "license": "MIT",
+          "scope": "Docling code; bundled or downloaded models have separate terms",
+          "url": "https://raw.githubusercontent.com/docling-project/docling/main/LICENSE",
+          "checkedOn": "2026-11-30",
+          "humanReviewed": false
+        }
+      ]
+    },
+    {
+      "slug": "unstructured",
+      "baseDigest": "bbc06343751209d9bfb22b1f8a87d33f92a98581938652650f6c67c703bc5c37",
+      "changes": {
+        "summary": "Partition documents into reusable elements.",
+        "description": "Submit files to the documented partition workflow. The output separates document elements, such as titles, paragraphs or tables, so an application can use them for indexing or chunking.",
+        "best_for": "Teams normalizing varied documents into retrieval inputs.",
+        "docs_url": "https://docs.unstructured.io/transform/first-request",
+        "prerequisites": [
+          "Select the hosted or library workflow that matches your file types and configure credentials for hosted requests."
+        ],
+        "restrictions": [
+          "File formats, partition strategy and connector support depend on the selected deployment."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.unstructured.io/transform/first-request",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "sglang",
+      "baseDigest": "f78d47d4482733f25729f605ed58dff81f0f406ad1dfe469bc048d501c8ee92c",
+      "changes": {
+        "summary": "Serving runtime for supported generative models.",
+        "description": "Configure the serving runtime on compatible hardware, load a supported checkpoint and call the serving endpoint. The deployment handles model execution and returns generation results.",
+        "best_for": "Engineers serving open-weight model checkpoints on managed hardware of their choice.",
+        "docs_url": "https://github.com/sgl-project/sglang",
+        "prerequisites": [
+          "Check the hardware and model support matrix before installing or launching the server."
+        ],
+        "restrictions": [
+          "Checkpoint architecture, driver compatibility and accelerator memory constrain model choice."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/sgl-project/sglang",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1,
+      "licenseObservations": [
+        {
+          "license": "Apache-2.0",
+          "scope": "Serving runtime code; model licenses and infrastructure are separate",
+          "url": "https://raw.githubusercontent.com/sgl-project/sglang/main/LICENSE",
+          "checkedOn": "2026-11-30",
+          "humanReviewed": false
+        }
+      ]
+    },
+    {
+      "slug": "lm-studio",
+      "baseDigest": "656d8f300d5f345b39333e63f0842419bc5ed24991f194d47f3456fd32fde4aa",
+      "changes": {
+        "summary": "Local desktop model chat and server.",
+        "description": "Load a compatible model in LM Studio and use the desktop interface to chat with it, or start the local server to call it from another application.",
+        "best_for": "People evaluating local models without building their own runtime integration.",
+        "docs_url": "https://lmstudio.ai/docs/app",
+        "prerequisites": [
+          "Install the desktop app for your OS and download a compatible checkpoint that fits available memory."
+        ],
+        "restrictions": [
+          "Memory depends on model size and context settings. Check model terms separately from LM Studio’s application terms."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://lmstudio.ai/docs/app",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "openvino-genai",
+      "baseDigest": "42366b27ac1a40df464d12c97ec3093a8e7cdb9a8e226317230f3bbccec17d5e",
+      "changes": {
+        "summary": "Local inference pipelines on supported devices.",
+        "description": "Select an OpenVINO-compatible generative pipeline and model, then run it on a supported device. The pipeline converts input into model outputs without requiring a hosted inference API.",
+        "best_for": "Teams optimizing generative inference on compatible local hardware.",
+        "docs_url": "https://github.com/openvinotoolkit/openvino.genai",
+        "prerequisites": [
+          "Check the OpenVINO release and device support before converting or obtaining a compatible model."
+        ],
+        "restrictions": [
+          "Supported devices and model conversions differ by pipeline. Model licenses are separate from the toolkit."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/openvinotoolkit/openvino.genai",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "ray-serve",
+      "baseDigest": "7103c105e9a9c0334b58e3163de3702b77bbcc22f3cc4a17bc621ba67897abf7",
+      "changes": {
+        "summary": "Deploy inference services on Ray.",
+        "description": "Wrap model execution and preprocessing as Ray Serve deployments. Route requests through an ingress or deployment composition, then scale the services on a configured Ray cluster.",
+        "best_for": "Python teams operating multi-stage inference services.",
+        "docs_url": "https://docs.ray.io/en/latest/serve/index.html",
+        "prerequisites": [
+          "Configure a Ray environment and declare resource requirements for each deployment before testing with the Serve quickstart."
+        ],
+        "restrictions": [
+          "A cluster must have compatible resources for each replica. Provisioning GPUs and serving capacity remains a deployment task."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.ray.io/en/latest/serve/index.html",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "bentoml",
+      "baseDigest": "898be04b31ea34bfbce04c861029b145e00b38e596ee6fcf8dfea9af37696fee",
+      "changes": {
+        "summary": "Package model inference as a deployable Python service.",
+        "description": "Define service inputs and outputs around your model, then package code and dependencies into a Bento. Deploy it in your chosen infrastructure or a compatible managed service.",
+        "best_for": "Teams moving Python model code from experiments into an API service.",
+        "docs_url": "https://github.com/bentoml/BentoML",
+        "prerequisites": [
+          "Use a supported Python environment, install BentoML and follow the first-service guide for packaging and testing."
+        ],
+        "restrictions": [
+          "Packaging does not include production compute. Benchmark the chosen hardware for your model and workload."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/bentoml/BentoML",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "deepgram",
+      "baseDigest": "3126e4fdd23562b37d22e076eaa2726ffbd3253837a24ea6fc4919ad9f195b43",
+      "changes": {
+        "summary": "Speech-to-text for recorded and streaming audio.",
+        "description": "Submit a file for batch transcription or stream audio for live transcripts. A chosen model returns text and supported metadata such as timing or speakers.",
+        "best_for": "Developers needing transcripts from recordings or live audio streams.",
+        "docs_url": "https://developers.deepgram.com/home",
+        "prerequisites": [
+          "Create a Deepgram API key and choose the prerecorded or streaming quickstart."
+        ],
+        "restrictions": [
+          "Feature and language support depend on the speech model. Streaming and batch requests use different integration paths."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://developers.deepgram.com/home",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [
+        {
+          "slug": "deepgram",
+          "url": "https://deepgram.com/pricing",
+          "kind": "usage-based",
+          "name": "Nova-3 Monolingual pay-as-you-go",
+          "terms": "USD 0.0048 per audio minute",
+          "conditions": "Displayed as a discounted rate; confirm expiry and the applicable model before approval.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "deepgram",
+          "url": "https://deepgram.com/pricing",
+          "kind": "usage-based",
+          "name": "Nova-3 Multilingual pay-as-you-go",
+          "terms": "USD 0.0058 per audio minute",
+          "conditions": "Displayed as a discounted rate; confirm expiry and the applicable model before approval.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "deepgram",
+          "url": "https://deepgram.com/pricing",
+          "kind": "trial",
+          "name": "Pay-as-you-go introductory credit",
+          "terms": "USD 200 introductory credit",
+          "conditions": "Introductory credit does not establish permanent free access.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "deepgram",
+          "url": "https://deepgram.com/pricing",
+          "kind": "subscription",
+          "name": "Growth annual commitment",
+          "terms": "USD 4,000 or more in prepaid credits per year",
+          "conditions": "Prepaid annual commitment. Usage discounts and concurrency differ from pay-as-you-go.",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "pricingFollowUp": "Confirm current rate and availability; these observations cover selected products or plans.",
+      "batch": 1
+    },
+    {
+      "slug": "assemblyai",
+      "baseDigest": "8227e22aa3641111ad1ae1663f69fa81836ada495b82f822c9acd2cca94ddfe3",
+      "changes": {
+        "summary": "Async and streaming transcription APIs.",
+        "description": "Submit recorded audio for asynchronous transcription or stream audio to receive partial and finalized text. Add analysis options only when the selected API supports them.",
+        "best_for": "Teams transcribing uploaded recordings or integrating live captions.",
+        "docs_url": "https://www.assemblyai.com/docs",
+        "prerequisites": [
+          "Create an AssemblyAI API key and follow the transcription or streaming quickstart for your input."
+        ],
+        "restrictions": [
+          "Feature eligibility and metering depend on the transcription model and processing mode."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.assemblyai.com/docs",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [
+        {
+          "slug": "assemblyai",
+          "url": "https://www.assemblyai.com/pricing",
+          "kind": "usage-based",
+          "name": "AssemblyAI STT 3.7 Realtime",
+          "terms": "USD 0.30 per hour",
+          "conditions": "Model-specific realtime rate; advanced features or other models may have separate terms.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "assemblyai",
+          "url": "https://www.assemblyai.com/pricing",
+          "kind": "usage-based",
+          "name": "AssemblyAI STT 3.7 Realtime Agent",
+          "terms": "USD 0.45 per hour",
+          "conditions": "Specific to the Realtime Agent model, distinct from standard Realtime.",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "pricingFollowUp": "Confirm current rate and availability; these observations cover selected products or plans.",
+      "batch": 1
+    },
+    {
+      "slug": "speechmatics",
+      "baseDigest": "cc345be74b84b86c232dbffd5a6a89930448a97545b1d3bc6fb603841a1fa3b0",
+      "changes": {
+        "summary": "Batch and real-time speech recognition.",
+        "description": "Send recorded audio to a batch job or open a supported real-time connection for live transcription. Consume returned text and timestamps from the corresponding response format.",
+        "best_for": "Teams supporting both recorded and live audio workflows.",
+        "docs_url": "https://docs.speechmatics.com/",
+        "prerequisites": [
+          "Use a Speechmatics account and token or API key for the deployment described in its documentation."
+        ],
+        "restrictions": [
+          "Language and deployment support vary. Batch and real-time modes use different protocols and response formats."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.speechmatics.com/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "cartesia",
+      "baseDigest": "db7c82028c954e5107808d275b96f442107888c2bccff1160fb229f711df8815",
+      "changes": {
+        "summary": "Streaming synthetic speech from text.",
+        "description": "Choose a supported voice and send text to a speech endpoint. The application plays or stores the returned audio using the selected output format.",
+        "best_for": "Teams delivering spoken responses in applications where latency matters.",
+        "docs_url": "https://docs.cartesia.ai/get-started/overview",
+        "prerequisites": [
+          "Create a Cartesia API key and select a documented voice and output format before requesting speech."
+        ],
+        "restrictions": [
+          "Available voices and supported output formats depend on the model and endpoint."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.cartesia.ai/get-started/overview",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "exa",
+      "baseDigest": "797893efe83847594dd65a48c0b297fe99b747e4a2e88645581baa5c2c15acd9",
+      "changes": {
+        "summary": "Web search and page-content retrieval for applications.",
+        "description": "Send a query and receive a ranked set of web results. Request content for selected pages when downstream ranking or a model application needs more than links.",
+        "best_for": "Developers grounding model answers in independently retrievable pages.",
+        "docs_url": "https://exa.ai/docs",
+        "prerequisites": [
+          "Create an Exa API key and choose Search or Contents from the API documentation."
+        ],
+        "restrictions": [
+          "Fetching content and searching are separately documented operations. Access and extraction can vary by page."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://exa.ai/docs",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "tavily",
+      "baseDigest": "e94c373556458bbf1bec8150eff2af3c4500323f7a397e48ea6cb4172c94d718",
+      "changes": {
+        "summary": "Web search and extraction metered in credits.",
+        "description": "Search returns web results for a query. Extract takes URLs and retrieves content from successful fetches, so a downstream model can use selected evidence.",
+        "best_for": "Developers supplying web context to research or retrieval applications.",
+        "docs_url": "https://docs.tavily.com/",
+        "prerequisites": [
+          "Create a Tavily API key and choose the documented Search or Extract operation."
+        ],
+        "restrictions": [
+          "Basic search consumes one credit and advanced search consumes two. Extraction is charged according to successful URL count and depth."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.tavily.com/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [
+        {
+          "slug": "tavily",
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "kind": "free",
+          "name": "Researcher",
+          "terms": "1,000 API credits per month",
+          "conditions": "No card required per the documentation. Basic search costs one credit; advanced costs two.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "tavily",
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "kind": "subscription",
+          "name": "Project",
+          "terms": "USD 30 per month for 4,000 credits",
+          "conditions": "Documented monthly bundle.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "tavily",
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "kind": "subscription",
+          "name": "Bootstrap",
+          "terms": "USD 100 per month for 15,000 credits",
+          "conditions": "Documented monthly bundle.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "tavily",
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "kind": "subscription",
+          "name": "Startup",
+          "terms": "USD 220 per month for 38,000 credits",
+          "conditions": "Documented monthly bundle.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "tavily",
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "kind": "subscription",
+          "name": "Growth",
+          "terms": "USD 500 per month for 100,000 credits",
+          "conditions": "Documented monthly bundle.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "tavily",
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "kind": "usage-based",
+          "name": "Pay as you go",
+          "terms": "USD 0.008 per API credit",
+          "conditions": "Credits consumed vary by endpoint and depth.",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "slug": "tavily",
+          "url": "https://docs.tavily.com/documentation/api-credits",
+          "kind": "enterprise quote",
+          "name": "Enterprise",
+          "terms": "Custom volume and pricing",
+          "conditions": "Use the enterprise quote type after human review.",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "pricingFollowUp": "Confirm current rate and availability; these observations cover selected products or plans.",
+      "batch": 1
+    },
+    {
+      "slug": "brave-search-api",
+      "baseDigest": "90a55a5243da2469fbaceba0eeb4a1f3e85d49a877b79ce68df9d4a705879a79",
+      "changes": {
+        "summary": "Programmatic access to Brave’s web search index.",
+        "description": "Send query parameters to the Search API to receive ranked web results and snippets. An application can display or filter the results or use them as evidence inputs.",
+        "best_for": "Developers integrating a web results feed without running a crawler.",
+        "docs_url": "https://brave.com/search/api/",
+        "prerequisites": [
+          "Create an API dashboard account and use the key with the documented search endpoint."
+        ],
+        "restrictions": [
+          "Endpoint billing and limits can differ. Check plan terms covering retention and downstream use."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://brave.com/search/api/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [
+        {
+          "slug": "brave-search-api",
+          "url": "https://brave.com/search/api/",
+          "kind": "usage-based",
+          "name": "Search",
+          "terms": "USD 5 per 1,000 requests",
+          "conditions": "The provider currently advertises monthly promotional credits. The page also contains other credit and plan descriptions, so confirm eligibility and amount separately.",
+          "checkedOn": "2026-11-30"
+        }
+      ],
+      "pricingFollowUp": "Confirm current rate and availability; these observations cover selected products or plans.",
+      "batch": 1
+    },
+    {
+      "slug": "quizlet",
+      "baseDigest": "72589e2181ebcd92baa79d9da9402a3b7efdceb249dbe46c11c17cbf5e5c864b",
+      "changes": {
+        "summary": "Practice tests generated from your study materials.",
+        "description": "Upload notes or choose existing flashcards and generate a set of practice questions. Supported options let you choose question formats and a time limit before taking and scoring the test.",
+        "best_for": "Students checking recall from their own notes or flashcard sets.",
+        "docs_url": "https://help.quizlet.com/hc/en-ca/articles/25946589648013-Studying-with-Practice-Tests",
+        "prerequisites": [
+          "Sign in to Quizlet and choose Practice test from the Generate menu where eligible."
+        ],
+        "restrictions": [
+          "Practice Tests require English settings and availability varies by age, region, subject, platform and subscription."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://help.quizlet.com/hc/en-ca/articles/25946589648013-Studying-with-Practice-Tests",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "poe",
+      "baseDigest": "7b6c2b13d27ffc4d7012f05807252e74e9ec1357e63a8128a0434e50cbab1f58",
+      "changes": {
+        "summary": "Access several models and user-created bots through Poe.",
+        "description": "Choose a bot and send it a prompt through the chat interface. Model availability and interaction costs depend on the bot; API access is documented for developers using a Poe key.",
+        "best_for": "People comparing model responses without setting up each provider separately.",
+        "docs_url": "https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs/",
+        "prerequisites": [
+          "Sign in to Poe. For API access, use a Poe key and follow the creator documentation."
+        ],
+        "restrictions": [
+          "Bots spend different amounts of compute points. Availability and point balances depend on plan and bot."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 1
+    },
+    {
+      "slug": "mastra",
+      "baseDigest": "71ea1af2c6e5f547c6bf0c14b262c8b5919dc5a7e1093288eb5a473a85d846cd",
+      "changes": {
+        "summary": "TypeScript agent and workflow framework.",
+        "description": "Define a model-backed agent or connect typed workflow steps. Application code supplies inputs, the framework runs the configured steps, and the caller receives an agent response or workflow result.",
+        "best_for": "TypeScript teams embedding repeatable AI workflows in their own services.",
+        "docs_url": "https://github.com/mastra-ai/mastra",
+        "prerequisites": [
+          "Use the project’s TypeScript quickstart and configure a supported model provider for steps that require one."
+        ],
+        "restrictions": [
+          "Agent output depends on the configured model. Tools and workflow steps need their own validation and permissions."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/mastra-ai/mastra",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "voiceflow",
+      "baseDigest": "62b0e5843095c4198114a83254aa477709c705ca8bc38e78454df5e5b0493f27",
+      "changes": {
+        "summary": "Visual conversation and assistant development.",
+        "description": "Design conversation behavior in a project, connect reference content, and use the test interface to see how the assistant responds. Connect an integration only when it is needed for the intended workflow.",
+        "best_for": "Teams prototyping customer-facing assistants collaboratively before deployment.",
+        "docs_url": "https://www.voiceflow.com/docs",
+        "prerequisites": [
+          "Create a Voiceflow project, add a conversation or source, then test it in the editor."
+        ],
+        "restrictions": [
+          "Connected tools require their own access settings. Assistant answers depend on what you add to its knowledge base."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.voiceflow.com/docs",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "livekit-agents",
+      "baseDigest": "9d86ff8ca14e2ed17de9166380c7f28b34a016380b66fd0921d9428e90c9cb98",
+      "changes": {
+        "summary": "Real-time media pipelines for voice assistants.",
+        "description": "An agent joins a LiveKit session, processes incoming audio with configured model components and returns synthesized audio or text to the session. Developers choose the models and how the conversation proceeds.",
+        "best_for": "Developers building a voice interaction into a real-time application.",
+        "docs_url": "https://github.com/livekit/agents",
+        "prerequisites": [
+          "Set up a LiveKit project or server, configure media credentials and select a supported model pipeline."
+        ],
+        "restrictions": [
+          "Latency depends on the full pipeline and network. A compatible media deployment and model access are separate requirements."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/livekit/agents",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2,
+      "licenseObservations": [
+        {
+          "license": "Apache-2.0",
+          "scope": "Agent framework repository; hosted media or model service terms are separate",
+          "url": "https://raw.githubusercontent.com/livekit/agents/main/LICENSE",
+          "checkedOn": "2026-11-30",
+          "humanReviewed": false
+        }
+      ]
+    },
+    {
+      "slug": "pipecat",
+      "baseDigest": "409bb95d14b63780552f58745539880251372c0569b763df8e909068a53a61a0",
+      "changes": {
+        "summary": "Composable real-time voice and multimodal pipelines.",
+        "description": "Connect an audio transport with speech recognition, a model and speech synthesis components. Inbound audio becomes model input, and output flows back through the selected transport.",
+        "best_for": "Developers swapping voice pipeline components without rewriting the whole conversation application.",
+        "docs_url": "https://github.com/pipecat-ai/pipecat",
+        "prerequisites": [
+          "Use the project quickstart and select compatible transport, speech recognition and synthesis providers."
+        ],
+        "restrictions": [
+          "Real-time performance depends on the transport and speech services. Provider setup and billing are separate."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/pipecat-ai/pipecat",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "kestra",
+      "baseDigest": "1581d537d7a0b8ea41228d424928f6effcdc78383933dc712d195d4ebe30bf11",
+      "changes": {
+        "summary": "Declarative workflows with scheduled and event triggers.",
+        "description": "Declare tasks, their inputs and trigger conditions in workflow definitions. Kestra executes the configured tasks and retains run information so operators can inspect data or model-processing jobs.",
+        "best_for": "Teams orchestrating recurring AI data preparation alongside other batch workflows.",
+        "docs_url": "https://github.com/kestra-io/kestra",
+        "prerequisites": [
+          "Run the supported Kestra distribution and define a small flow using the plugins needed for your job."
+        ],
+        "restrictions": [
+          "A task calls the integration you configure. Each external service has separate credentials and runtime requirements."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/kestra-io/kestra",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "prefect",
+      "baseDigest": "9c6b51d7dd05645cb0b2950533170a2c6a3eebe07b3abd10de86a8d6b7d59dad",
+      "changes": {
+        "summary": "Orchestration for Python data and model jobs.",
+        "description": "Turn Python functions into flows and tasks, then run them or define a deployment. Use run histories and retries to see when scheduled data or model work succeeds or fails.",
+        "best_for": "Python teams adding scheduling and retries to existing processing code.",
+        "docs_url": "https://github.com/PrefectHQ/prefect",
+        "prerequisites": [
+          "Install Prefect into a supported Python environment and try a local flow before setting up a worker or managed deployment."
+        ],
+        "restrictions": [
+          "A flow still needs a reachable execution environment and valid credentials for any external task."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/PrefectHQ/prefect",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "airbyte",
+      "baseDigest": "24c2630c4feb00d764d8e60e25ec235586f1cc0832d5a17f6934d55028755d4c",
+      "changes": {
+        "summary": "Connector-based ingestion for analytics and retrieval.",
+        "description": "Configure a source and a destination, choose the available streams and run a sync. An application can use the destination’s resulting records as input for analytics or a separate retrieval pipeline.",
+        "best_for": "Teams collecting source data before indexing or analysis.",
+        "docs_url": "https://github.com/airbytehq/airbyte",
+        "prerequisites": [
+          "Choose supported source and destination connectors, configure both credentials and test a small sync."
+        ],
+        "restrictions": [
+          "Available sync modes and streams depend on each connector. This pipeline moves records and does not generate model answers."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/airbytehq/airbyte",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "replit-agent",
+      "baseDigest": "721569fe8033b484a15d567080ff188b41730ff2f76c05ef9b7196f0a4e54ae9",
+      "changes": {
+        "summary": "Prompt-driven app building inside Replit.",
+        "description": "Describe an application and inspect the project files and runnable preview produced by Agent. Refine it with follow-up prompts and test the result in the same workspace.",
+        "best_for": "People prototyping a browser application without first configuring a separate development environment.",
+        "docs_url": "https://docs.replit.com/features/agent/overview",
+        "prerequisites": [
+          "Sign in to Replit, create an Agent project and test requested behavior in the preview."
+        ],
+        "restrictions": [
+          "Review generated code and permissions before deployment. Agent activity and application hosting have separate usage considerations."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.replit.com/features/agent/overview",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "lovable",
+      "baseDigest": "482aaa974680d301d5fd2c7f0bf40505386e9979cd282fe25adce35fcee7ca33",
+      "changes": {
+        "summary": "Prompt-driven web application building with a live preview.",
+        "description": "Describe the interface or behavior you want, then inspect the generated project in the browser preview. Iterate with prompts and connect a supported backend when the app needs stored data.",
+        "best_for": "Teams producing a first working web prototype from a written specification.",
+        "docs_url": "https://docs.lovable.dev/introduction/welcome",
+        "prerequisites": [
+          "Create a Lovable project and start with one testable workflow before connecting production data."
+        ],
+        "restrictions": [
+          "Generated output needs ordinary testing. External integrations require their own setup and credentials."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.lovable.dev/introduction/welcome",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "coderabbit",
+      "baseDigest": "1babb9750cfae51ffbab3ae5d35102d8cc47455d32fc1601e2f0132000100277",
+      "changes": {
+        "summary": "Automated review comments for code changes.",
+        "description": "Connect a supported repository and open a pull request. CodeRabbit reads the proposed changes and posts a review with summaries and suggestions in the repository workflow.",
+        "best_for": "Teams wanting an additional review pass on pull requests.",
+        "docs_url": "https://docs.coderabbit.ai/",
+        "prerequisites": [
+          "Install the provider integration with appropriate repository permissions and create a small pull request to verify review behavior."
+        ],
+        "restrictions": [
+          "Review coverage depends on configuration and accessed context. Maintainers still need to validate suggested changes."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.coderabbit.ai/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "junie",
+      "baseDigest": "4f062a9f78feffba7a432ad4a4f928bd99f510ca06b1e1232008dd6c53b48027",
+      "changes": {
+        "summary": "Coding agent integrated into JetBrains workflows.",
+        "description": "Give Junie a coding task inside a supported project. It can read project context, propose file changes and use configured project checks so developers can inspect results.",
+        "best_for": "Developers delegating a bounded change in a JetBrains project.",
+        "docs_url": "https://junie.jetbrains.com/",
+        "prerequisites": [
+          "Use a supported JetBrains environment and check the project settings for Junie before opening a task."
+        ],
+        "restrictions": [
+          "Supported environments and permissions vary. Review changes and check output before accepting generated code."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://junie.jetbrains.com/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "scite",
+      "baseDigest": "de3dc708d5643724e2af2cd51e3c95f5805d6adab274f3434f2c4761ed888476",
+      "changes": {
+        "summary": "Search research papers with citation context.",
+        "description": "Find a paper or claim and inspect excerpts from papers citing it. Citation context helps readers see how the source is used beyond the number of times it was cited.",
+        "best_for": "Researchers screening how a paper’s results are discussed by later publications.",
+        "docs_url": "https://scite.ai/",
+        "prerequisites": [
+          "Open Scite, search by title or DOI, then inspect the citation statements for a result."
+        ],
+        "restrictions": [
+          "Classifications and excerpts require interpretation. Coverage depends on accessible indexed material."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://scite.ai/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "researchrabbit",
+      "baseDigest": "15784329f5ab3d56ad0bfb27526040139b1333c2cfac314b9da1ee2ee28e7fe1",
+      "changes": {
+        "summary": "Citation-based exploration from a reading list.",
+        "description": "Start with known papers in a collection, then use related papers and authors to expand a reading list. The graph makes connections around the seed material visible.",
+        "best_for": "Researchers broadening a literature search from several known papers.",
+        "docs_url": "https://www.researchrabbit.ai/",
+        "prerequisites": [
+          "Create a ResearchRabbit collection, add a seed paper and open recommendations for related work."
+        ],
+        "restrictions": [
+          "Recommendations depend on the seed collection and coverage of citation records. Use other sources when checking search completeness."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.researchrabbit.ai/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "scholarcy",
+      "baseDigest": "13888ea92d777d2e4263f6fc40ecb25541d731fc37de3a118d3cea568a10e95d",
+      "changes": {
+        "summary": "Structured reading cards from research papers.",
+        "description": "Upload supported material and use the generated cards to scan article sections or main points. Open the original paper when you need to verify a detail or quotation.",
+        "best_for": "Students screening papers before deciding which ones to read closely.",
+        "docs_url": "https://www.scholarcy.com/",
+        "prerequisites": [
+          "Use the official upload workflow with a supported document and review the resulting cards beside the source."
+        ],
+        "restrictions": [
+          "Parsing and summary quality depend on the source layout. Generated cards can omit qualifications in the paper."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.scholarcy.com/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "explainpaper",
+      "baseDigest": "30750dc6e89799a2d10429e9a4118ad25c354f0e23866dcd2a234db2d9c52aff",
+      "changes": {
+        "summary": "Explanations of selected passages in papers.",
+        "description": "Upload a paper, highlight a difficult passage and request a plain-language explanation with the selected text as context.",
+        "best_for": "Readers trying to understand terminology or a specific passage in a technical paper.",
+        "docs_url": "https://www.explainpaper.com/",
+        "prerequisites": [
+          "Open a supported research paper and highlight the passage you want explained."
+        ],
+        "restrictions": [
+          "Read the surrounding sections before relying on a generated explanation; it can miss assumptions elsewhere in the paper."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.explainpaper.com/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "ideogram",
+      "baseDigest": "736e0d1e1ee886f3fa906211315c7ff65c758a602553c46aec7137efb53ed946",
+      "changes": {
+        "summary": "Image generation with text-aware design workflows.",
+        "description": "Provide a written prompt, including wording you want in the visual when relevant, and review the generated images. Use available editing controls to iterate on layout and appearance.",
+        "best_for": "Designers drafting posters or graphics where visible lettering matters.",
+        "docs_url": "https://docs.ideogram.ai/",
+        "prerequisites": [
+          "Sign in to the web product or consult its API documentation for programmatic access."
+        ],
+        "restrictions": [
+          "Check spelling and layout in each image before publishing. Editing controls and API access are documented separately."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.ideogram.ai/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "recraft",
+      "baseDigest": "7c92715cf9672fb2541765b8095fdebcad7284aef7f205d442da3a4d86e380b7",
+      "changes": {
+        "summary": "Raster and vector generation for design assets.",
+        "description": "Generate an asset from a prompt and choose the appropriate raster or vector workflow. Review the resulting visual and use supported design tools to iterate before export.",
+        "best_for": "Designers creating editable vector assets or consistent visual drafts.",
+        "docs_url": "https://www.recraft.ai/docs",
+        "prerequisites": [
+          "Choose a raster or vector workflow in Recraft and consult the export documentation for your intended format."
+        ],
+        "restrictions": [
+          "Export options and commercial rights can vary across plans and workflows. Confirm the terms for the generated asset."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.recraft.ai/docs",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "adobe-podcast",
+      "baseDigest": "fbe3f6c6de1b882dd571a4fa9e0445e2f23f2da60609d726b3791b20ebaad117",
+      "changes": {
+        "summary": "Browser tools for clearer spoken audio.",
+        "description": "Upload a recording to Enhance Speech to process distracting noise and improve speech clarity, then compare the processed result against the original before exporting.",
+        "best_for": "Podcasters cleaning dialogue recorded outside a studio.",
+        "docs_url": "https://podcast.adobe.com/en/guides/what-is-enhance-speech",
+        "prerequisites": [
+          "Open Adobe Podcast Enhance Speech in a browser and upload a supported audio file."
+        ],
+        "restrictions": [
+          "Speech enhancement can alter the sound of voices. File and feature limits vary by access level."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://podcast.adobe.com/en/guides/what-is-enhance-speech",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "krisp",
+      "baseDigest": "22ebe56f89071d419513ca51336eedacba40a10e5ca21122dae59efcade4f9ca",
+      "changes": {
+        "summary": "Meeting noise processing and supported transcription.",
+        "description": "Select Krisp as part of your meeting-audio setup for noise processing. Where meeting transcription is enabled, capture spoken content and use it to review what was discussed.",
+        "best_for": "Remote workers reducing audible distractions and keeping a meeting record.",
+        "docs_url": "https://krisp.ai/",
+        "prerequisites": [
+          "Install the supported client and verify the selected microphone and meeting settings before joining a call."
+        ],
+        "restrictions": [
+          "Noise cancellation and meeting transcription are distinct features. Confirm platform support and participant consent."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://krisp.ai/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "fathom",
+      "baseDigest": "26bd80281ec92c78c2023db7906896a01c0b36d4e5a69b5dd9417dccf566b581",
+      "changes": {
+        "summary": "Meeting recordings, summaries and shareable highlights.",
+        "description": "Connect a supported conferencing platform and capture a meeting. Review the resulting recording, notes and supported highlights before sharing them.",
+        "best_for": "Teams revisiting decisions from recurring customer or project calls.",
+        "docs_url": "https://www.fathom.ai/",
+        "prerequisites": [
+          "Connect your calendar or conferencing platform as documented and verify participant notification before recording."
+        ],
+        "restrictions": [
+          "Recording availability depends on the conferencing platform and permissions. Review generated notes before circulating them."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.fathom.ai/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "read-ai",
+      "baseDigest": "f7d258dfead37e0750943f8b10bc027fa70dd4591868438f4ebbe260384437f5",
+      "changes": {
+        "summary": "Summaries and follow-ups from connected meetings.",
+        "description": "Connect supported meeting surfaces so Read AI can turn captured meeting content into notes and follow-up information. Review the result after the meeting for decisions or action items.",
+        "best_for": "Teams consolidating follow-up from recurring online meetings.",
+        "docs_url": "https://www.read.ai/",
+        "prerequisites": [
+          "Connect a supported meeting account and check recording and sharing settings before using it in a call."
+        ],
+        "restrictions": [
+          "Access depends on the meeting platform and workspace settings. Generated follow-ups may omit context."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.read.ai/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    },
+    {
+      "slug": "granola",
+      "baseDigest": "775d183066774cc1c8576b65ec78f357cafac0cb24432d9c2bee94b60adfb02b",
+      "changes": {
+        "summary": "Meeting notes built from a transcript and personal notes.",
+        "description": "Write rough notes during a meeting and use Granola’s captured transcript to expand them into a structured recap. Edit the recap before sharing it with others.",
+        "best_for": "People who want meeting notes that preserve their own emphasis and observations.",
+        "docs_url": "https://www.granola.ai/",
+        "prerequisites": [
+          "Install a supported client and check the documented audio and transcription permissions before a meeting."
+        ],
+        "restrictions": [
+          "Availability depends on device and capture permissions. Confirm recording and sharing practices for participants."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.granola.ai/",
+          "checkedOn": "2026-11-30",
+          "type": "documentation",
+          "humanReviewed": false
+        }
+      ],
+      "priceObservations": [],
+      "pricingFollowUp": "No new rate proposed. Reconcile the provider plan, license or quote with this product before changing public prices.",
+      "batch": 2
+    }
+  ]
+}

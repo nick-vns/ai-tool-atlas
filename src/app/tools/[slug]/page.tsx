@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { EditingFact, editingCriteria } from '@/components/EditingFacts';
 import { ListingGuides, Pricing, TextList } from '@/components/ListingDetails';
 import { getListing } from '@/lib/atlas/data';
-import { flag } from '@/lib/atlas/display';
+import { ToolIcon } from '@/components/ToolIcon';
+import { detailDescription, flag } from '@/lib/atlas/display';
 import { slug as slugSchema } from '@/lib/atlas/schema';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,11 +24,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ToolPage({ params }: Props) {
   const tool = await getTool(params);
   if (!tool) notFound();
+  const description = detailDescription(tool.summary, tool.description, tool.restrictions);
+  const hasGuides = tool.guides.some(guide => guide.published);
   return <article className="atlas-page">
     <Link href="/directory/">← Directory</Link>
     <header className="atlas-page-heading detail">
-      <p className="atlas-eyebrow">{tool.provider.name} · {tool.type}</p>
-      <h1>{tool.name}</h1>
+      <div className="atlas-tool-heading atlas-detail-identity">
+        <ToolIcon slug={tool.slug} name={tool.name} provider={tool.provider.name} size={64} />
+        <div><p className="atlas-eyebrow">{tool.provider.name} · {tool.type}</p><h1>{tool.name}</h1></div>
+      </div>
       <p>{tool.summary}</p>
       <div className="atlas-link-row"><a className="atlas-button" href={tool.official_url}>Official site ↗</a>
         {tool.docs_url && <a href={tool.docs_url}>Documentation ↗</a>}
@@ -36,12 +41,13 @@ export default async function ToolPage({ params }: Props) {
     </header>
     <dl className="atlas-facts">
       <div><dt>Deployment</dt><dd>{tool.deployment_options.join(', ')}</dd></div>
-      {tool.access_methods.length > 0 && <div><dt>Access</dt><dd>{tool.access_methods.join(', ')}</dd></div>}
+      <div><dt>Access</dt><dd>{tool.access_methods.join(', ') || 'Unconfirmed'}</dd></div>
       <div><dt>API available</dt><dd>{flag(tool.api_available)}</dd></div>
       <div><dt>Open source</dt><dd>{flag(tool.open_source)}</dd></div>
       <div><dt>Last verified</dt><dd>{tool.verified_at ?? 'Not verified'}</dd></div>
     </dl>
-    <section className="atlas-content-section"><h2>Capabilities</h2><p>{tool.description}</p>
+    {description && <section className="atlas-content-section"><h2>What it does</h2><p>{description}</p></section>}
+    <section className="atlas-content-section"><h2>Capabilities</h2>
       {tool.best_for && <p><strong>Best for</strong> {tool.best_for}</p>}
       <div className="atlas-tags">{tool.capabilities.map(capability => <span key={capability}>{capability}</span>)}</div>
     </section>
@@ -55,9 +61,9 @@ export default async function ToolPage({ params }: Props) {
     <div className="atlas-three">
       <section className="atlas-panel"><h2>Prerequisites</h2><TextList items={tool.prerequisites} /></section>
       <section className="atlas-panel"><h2>Limitations</h2><TextList items={tool.restrictions} /></section>
-      <section className="atlas-panel"><h2>Integrations</h2><TextList items={tool.integrations} /></section>
+      {tool.integrations.length > 0 && <section className="atlas-panel"><h2>Integrations</h2><TextList items={tool.integrations} /></section>}
     </div>
-    <section className="atlas-content-section"><h2>Setup guides</h2><ListingGuides listing={tool} /></section>
+    {hasGuides && <section className="atlas-content-section"><h2>Setup guides</h2><ListingGuides listing={tool} /></section>}
     <section className="atlas-content-section"><h2>Source evidence</h2>
       <ul className="atlas-evidence">{tool.sources.map((source, index) => <li key={index}>
         <a href={source.url}>{source.source_type} ↗</a> <span>{source.fields.join(', ')}</span>

@@ -19,6 +19,7 @@ const operator = createClient(url, service, options);
 const publicKey = publishable || anon;
 const visitor = createClient(url, publicKey, options);
 const admin = createClient(url, publicKey, options);
+const seedEditor = createClient(url, publicKey, options);
 const nonEditor = createClient(url, publicKey, options);
 const runId = randomUUID();
 const email = `atlas-test-${runId}@example.com`;
@@ -27,6 +28,7 @@ const user = await operator.auth.admin.createUser({ email, password, email_confi
 if (user.error) throw new Error(`Could not create test administrator: ${user.error.message}`);
 const adminId = user.data.user.id;
 let nonEditorId: string | undefined;
+let seedEditorId: string | undefined;
 try {
   assert.match(adminId, /^[a-f0-9-]{36}$/i);
   cli(['db', 'query', `insert into atlas_private.admins(user_id) values ('${adminId}')`]);
@@ -48,10 +50,17 @@ try {
 
   const catalog = await readCatalog();
   const seed = catalog.tools.filter(tool => tool.status === 'published');
+  const seedEmail = `atlas-seed-${runId}@example.com`;
+  const seedAccount = await operator.auth.admin.createUser({ email: seedEmail, password, email_confirm: true });
+  assert.ifError(seedAccount.error);
+  seedEditorId = seedAccount.data.user!.id;
+  assert.match(seedEditorId, /^[a-f0-9-]{36}$/i);
+  cli(['db', 'query', `insert into atlas_private.admins(user_id) values ('${seedEditorId}')`]);
+  assert.ifError((await seedEditor.auth.signInWithPassword({ email: seedEmail, password })).error);
   for (const batch of splitCatalog(seed)) {
-    const inserted = await admin.rpc('save_atlas', { payload: batch, import_mode: true });
+    const inserted = await seedEditor.rpc('save_atlas', { payload: batch, import_mode: true });
     assert.ifError(inserted.error);
-    const repeated = await admin.rpc('save_atlas', { payload: batch, import_mode: true });
+    const repeated = await seedEditor.rpc('save_atlas', { payload: batch, import_mode: true });
     assert.ifError(repeated.error);
     assert.deepEqual(repeated.data, { created: 0, updated: 0, unchanged: batch.length, conflicts: [], dry_run: false });
   }
@@ -162,10 +171,28 @@ try {
   const detail = await visitor.from('atlas_listings').select('slug').eq('slug', synthetic.slug).single();
   assert.ifError(detail.error);
   assert.equal(detail.data.slug, synthetic.slug);
-  console.log('Verified approval, preview, published import, repeat import, anonymous detail and category search.');
+  const beforeRevision = await visitor.rpc('search_atlas', { filters: {} });
+  assert.ifError(beforeRevision.error);
+  const revised = { ...approved.tools[0]!, summary: 'Reviewed revision smoke-test fixture.' };
+  const revisionPayload = { payload: [revised], import_mode: true };
+  const revisionPreview = await admin.rpc('save_atlas', { ...revisionPayload, dry_run: true });
+  assert.ifError(revisionPreview.error);
+  assert.equal(revisionPreview.data.updated, 1);
+  const revision = await admin.rpc('save_atlas', revisionPayload);
+  assert.ifError(revision.error);
+  assert.equal(revision.data.created, 0);
+  assert.equal(revision.data.updated, 1);
+  const revisedDetail = await visitor.from('atlas_listings').select('listing').eq('slug', synthetic.slug).single();
+  assert.ifError(revisedDetail.error);
+  assert.equal(revisedDetail.data.listing.summary, revised.summary);
+  const latestDirectory = await visitor.rpc('search_atlas', { filters: {} });
+  assert.ifError(latestDirectory.error);
+  assert.equal(latestDirectory.data.total, beforeRevision.data.total);
+  console.log('Verified idempotent published import and public revision of the same slug without increasing the count.');
 
 } finally {
   cli(['db', 'query', `delete from public.tools where slug like 'e2e-${runId}-%'`]);
+  if (seedEditorId) await operator.auth.admin.deleteUser(seedEditorId);
   if (nonEditorId) await operator.auth.admin.deleteUser(nonEditorId);
   await operator.auth.admin.deleteUser(adminId);
 }

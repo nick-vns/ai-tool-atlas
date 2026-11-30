@@ -43,8 +43,9 @@ test('shows evidence and exact prices, then opens the published guide', async ({
 });
 
 test('compares up to three tools across directory pages within the viewport', async ({ page }) => {
-  await page.goto('/directory/');
+  await page.goto('/directory/?q=Aider');
   await page.getByRole('checkbox', { name: 'Compare Aider', exact: true }).check();
+  await page.goto('/directory/');
   await page.getByRole('link', { name: 'Next', exact: true }).click();
   await expect(page.getByText(/Page 2 of \d+/)).toBeVisible();
   for (const name of ['Ollama', 'vLLM']) {

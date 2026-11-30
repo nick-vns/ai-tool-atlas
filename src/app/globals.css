@@ -1582,3 +1582,23 @@ main.container {
   font-size: 0.9375rem;
   line-height: 1.5;
 }
+.atlas-tool-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  vertical-align: middle;
+  border-radius: 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: .78rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.atlas-tool-icon[data-icon-kind="brand"] { background: #fff; }
+.atlas-tool-icon img { object-fit: contain; }
+.atlas-tool-heading { display: flex; align-items: center; gap: .65rem; min-width: 0; }
+.atlas-tool-heading > :last-child { min-width: 0; overflow-wrap: anywhere; }
+.atlas-detail-identity { align-items: flex-start; gap: .9rem; }
+.atlas-detail-identity .atlas-eyebrow { margin-top: 0; }

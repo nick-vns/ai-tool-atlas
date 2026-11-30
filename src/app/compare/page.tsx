@@ -1,3 +1,4 @@
+import { ToolIcon } from '@/components/ToolIcon';
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { RemoveComparedTool } from "@/components/CompareSelection";
@@ -110,7 +111,10 @@ export default async function ComparePage({
                 <th scope="col">Feature</th>
                 {tools.map((tool) => (
                   <th scope="col" key={tool.slug}>
-                    <Link href={`/tools/${tool.slug}/`}>{tool.name}</Link>
+                    <div className="atlas-tool-heading">
+                      <ToolIcon slug={tool.slug} name={tool.name} provider={tool.provider.name} size={32} />
+                      <Link href={`/tools/${tool.slug}/`}>{tool.name}</Link>
+                    </div>
                     {tools.length > compareMin && (
                       <RemoveComparedTool
                         id={tool.slug}

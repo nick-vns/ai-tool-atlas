@@ -15,5 +15,8 @@ export default function EditorialPage() {
       <p>AI Atlas covers a curated selection of tools and specific products. The editor flags old reviews for follow-up. Source and verification dates appear on each listing so you can assess whether a price applies to your usage and region.</p>
       <Link href="/directory/">Browse the catalog</Link>
     </section>
+    <section className="atlas-content-section"><h2>Brand marks</h2>
+      <p>Product and provider marks identify their respective listings. Vercel, the Vercel design, Next.js and related marks, designs and logos are trademarks or registered trademarks of Vercel, Inc. or its affiliates in the US and other countries.</p>
+    </section>
   </article>;
 }

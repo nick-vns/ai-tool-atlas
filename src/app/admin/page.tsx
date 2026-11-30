@@ -1,3 +1,4 @@
+import { ToolIcon } from '@/components/ToolIcon';
 import Link from 'next/link';
 import { adminSession, reviewCutoff } from '@/lib/atlas/admin';
 import { config } from '@/lib/atlas/data';
@@ -48,7 +49,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     </nav>
     {edit.success && !current && <p role="status">Listing unavailable.</p>}
     {current && <div className="atlas-panel">
-      <h2>Edit {current.name}</h2>
+      <h2 className="atlas-tool-heading"><ToolIcon slug={current.slug} name={current.name} provider={current.provider.name} size={32} /><span>Edit {current.name}</span></h2>
       <p>Update the dated evidence alongside claims. Set a guide’s <code>published</code> field to publish it with the listing.</p>
       <CatalogEditor key={JSON.stringify(current)} mode="edit" target={current.slug} initial={JSON.stringify(current, null, 2)} />
       {current.status !== 'archived' && <ArchiveForm slug={current.slug} />}
@@ -71,7 +72,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <p>In <Link href="/admin/?import=1">Import JSON</Link>, preview and import each file in the order listed in <code>out/atlas-import/manifest.txt</code>.</p>
       </div>}
       {list.data.length ? <ul>{list.data.map(tool => <li key={tool.slug}>
-        <Link href={`/admin/?edit=${tool.slug}`}>{tool.name}</Link> · {tool.status} · {tool.verified_at ?? 'Not verified'}
+        <ToolIcon slug={tool.slug} name={tool.name} size={32} /> <Link href={`/admin/?edit=${tool.slug}`}>{tool.name}</Link> · {tool.status} · {tool.verified_at ?? 'Not verified'}
         {tool.status === 'published' && isStale(tool.verified_at, cutoff) && ' · Review due'}
       </li>)}</ul> : (showStale || list.count !== 0) && <p>No listings in this view.</p>}
       <nav className="atlas-pagination" aria-label="Admin listing pages">
