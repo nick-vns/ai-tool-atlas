@@ -7,7 +7,7 @@ async function openFilters(page: Page) {
 
 test('search from the landing page and combine filters', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Find the right AI tool for the work.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Discover the right AI tools.' })).toBeVisible();
   await page.getByRole('searchbox', { name: 'Search tools' }).fill('Ollama');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page.getByRole('heading', { name: /matching “Ollama”/ })).toBeVisible();
