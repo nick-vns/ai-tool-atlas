@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { SearchField } from "@/components/AtlasSearch";
+import { PopularTools } from "@/components/PopularTools";
 import { categories } from "@/lib/atlas/schema";
+
+export const dynamic = "force-dynamic";
 
 const categoryNotes = [
   "Build and orchestrate multi-step workflows.",
@@ -42,6 +45,7 @@ export default function HomePage() {
           <span />
         </div>
       </section>
+      <PopularTools />
       <section className="atlas-home-section" aria-labelledby="browse-heading">
         <div className="atlas-section-heading">
           <h2 id="browse-heading">Browse by category</h2>
