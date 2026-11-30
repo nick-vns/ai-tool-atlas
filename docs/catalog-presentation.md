@@ -1,5 +1,7 @@
 # Public catalog presentation and coverage
 
+The [Popular milestone](catalog-popular.md) supersedes the earlier icon counts, alias behavior and package totals below.
+
 Atlas serves 366 published listings and 19 drafts. This change improves the public presentation and search without changing the verified catalog. The prepared factual changes are separate from the app.
 
 ## Product page and search

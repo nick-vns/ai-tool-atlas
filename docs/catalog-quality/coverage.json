@@ -713,6 +713,405 @@
           "checkedOn": "2026-11-30"
         }
       ]
+    },
+    {
+      "slug": "chatgpt",
+      "baseDigest": "762a5ecfa350232aea515a9b79224ad96a1dcf335ea46a2e849d37dd35bb5e70",
+      "changes": {
+        "docs_url": "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+        "summary": "A conversational workspace for writing, questions and supported file analysis.",
+        "description": "Start a chat with a question or attach supported material such as a document, image or data file. Ask follow-up questions to refine a draft, inspect a result or generate a new visual when that feature is available.",
+        "best_for": "People iterating on a draft or exploring the contents of a supported file.",
+        "prerequisites": [
+          "Open ChatGPT on a supported device and choose the tool or attachment option you need."
+        ],
+        "restrictions": [
+          "Available models, uploads and advanced tools have plan-dependent limits. Check important answers against your sources."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "claude",
+      "baseDigest": "45f50eb6416151365621be976710bf679360a4fba29e833354250cbdf7a0eec1",
+      "changes": {
+        "docs_url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+        "summary": "A chat workspace for working through documents and drafts.",
+        "description": "Ask Claude to compare passages, improve a document or develop a draft. For eligible outputs, Artifacts give the result its own editable workspace beside the conversation, so you can revise the artifact while keeping the discussion.",
+        "best_for": "Readers and writers revising a specific output through multiple turns.",
+        "prerequisites": [
+          "Sign in to Claude, then start a chat and add any reference documents the selected surface supports."
+        ],
+        "restrictions": [
+          "Model access, limits and available tools depend on the app and subscription."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "perplexity",
+      "baseDigest": "1cdccd2c43c1b7ba3479bcdca485e10a1748019adc004ecf2c05271822e6f92c",
+      "changes": {
+        "docs_url": "https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity",
+        "summary": "Web research with source links alongside the answer.",
+        "description": "Enter a research question to retrieve and synthesize information from the web. Read the response as a starting point, then follow the cited pages to confirm a factual claim or ask a narrower follow-up.",
+        "best_for": "People who need a quick starting point with a trail back to web sources.",
+        "prerequisites": [
+          "Open Perplexity and ask a focused question, then inspect the citation links on the response."
+        ],
+        "restrictions": [
+          "Citations can point to incomplete or secondary material. Confirm consequential facts at the original source."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "grok",
+      "baseDigest": "30de0f530fcc4931e4c409e6d82260e363c926efe48ab6fad2d92b7add27ea64",
+      "changes": {
+        "docs_url": "https://docs.x.ai/grok/overview",
+        "summary": "xAI’s consumer assistant for conversations and supported media.",
+        "description": "Use an available Grok app surface to pose a question or provide a supported input. Responses can be refined with follow-up messages. Search and media features depend on which Grok surface is used.",
+        "best_for": "People exploring a topic in the Grok consumer interface.",
+        "prerequisites": [
+          "Open the official Grok app or web surface and check account access before starting a conversation."
+        ],
+        "restrictions": [
+          "Consumer entitlements vary by surface. This listing does not represent metered xAI API charges."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.x.ai/grok/overview",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "midjourney",
+      "baseDigest": "53b202e1855e38c203fa5567a77e2c3e1b2679be74a0eb5257e91ef8f2696c80",
+      "changes": {
+        "docs_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+        "summary": "Prompt-driven visuals with image references and variations.",
+        "description": "Describe an image or supply a supported reference, then compare the generated samples before making variations. The plan determines access to generation time, queue modes and features such as Stealth.",
+        "best_for": "Visual creatives exploring several art directions before picking an image.",
+        "prerequisites": [
+          "Sign in to Midjourney, check the plan comparison and start with a prompt in the supported interface."
+        ],
+        "restrictions": [
+          "Fast and Relax generation modes are plan-dependent. Confirm whether your work is eligible for Stealth if privacy matters."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "cursor",
+      "baseDigest": "729270bfc2031c6aabb5e6e3d95ba41df7f1ffcc1163520542eaaeb7a98c9491",
+      "changes": {
+        "docs_url": "https://cursor.com/docs",
+        "summary": "A coding editor with repository-aware assistance.",
+        "description": "Open a local project in Cursor and ask for help with a file or a broader change. Inspect inline suggestions or review the agent’s proposed edits across files before running the project’s own tests.",
+        "best_for": "Developers working in a local codebase who want to review AI edits in the editor.",
+        "prerequisites": [
+          "Install Cursor, open the project and configure account access and project permissions."
+        ],
+        "restrictions": [
+          "Model use and agent allowances vary by plan. Review edits and command permissions before applying changes."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://cursor.com/docs",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "codex",
+      "baseDigest": "b58fa1aa2b78ce21e461fef8c296671729b906df1f8f0767dc96b8cf12c7d844",
+      "changes": {
+        "docs_url": "https://learn.chatgpt.com/docs/quickstart",
+        "summary": "A coding agent for scoped changes and project checks.",
+        "description": "Give Codex a repository task and enough context to reproduce the expected behavior. Use the resulting explanation, code changes and available command output to review the work and decide what to keep.",
+        "best_for": "Developers delegating a bounded task with a clear way to validate it.",
+        "prerequisites": [
+          "Follow the quickstart for the intended surface, then provide access to the project files within the scope of the task."
+        ],
+        "restrictions": [
+          "Workspace permissions, integrations and available execution modes vary by surface. Review changes before merging."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://learn.chatgpt.com/docs/quickstart",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "elevenlabs",
+      "baseDigest": "fdfbe134d1bba27441cd51844e4b65e5c163da20da0cb0e34f44578b2763e54b",
+      "changes": {
+        "docs_url": "https://elevenlabs.io/pricing",
+        "summary": "Speech generation and audio processing with model-specific usage.",
+        "description": "Provide a script for text-to-speech or upload supported audio for a transcription or dubbing workflow. Choose the voice or language settings appropriate to the output before generating it.",
+        "best_for": "Content and product teams producing spoken audio or working from existing recordings.",
+        "prerequisites": [
+          "Select the specific speech, transcription or dubbing workflow. Check the plan and authentication requirements if integrating an API."
+        ],
+        "restrictions": [
+          "Billing units and rights vary by workflow and subscription. Get consent and confirm rights before producing voice likenesses."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://elevenlabs.io/pricing",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "suno",
+      "baseDigest": "7aecff4e7c0340347fcff4c2e9ff0d9ffa95dc6419a1b61985098ae454f18e83",
+      "changes": {
+        "docs_url": "https://suno.com/pricing",
+        "summary": "Generate songs from a written idea or lyrics.",
+        "description": "Describe the intended song in a prompt or supply lyrics where the selected workflow supports them. Review the generated track for style and arrangement, then iterate before downloading or using it in a project.",
+        "best_for": "Songwriters and creative teams prototyping musical directions.",
+        "prerequisites": [
+          "Sign in to Suno, choose a creation mode and review the plan’s credit and rights terms."
+        ],
+        "restrictions": [
+          "The free plan lacks commercial rights. Subscription credits and commercial-use rights depend on the plan and when the track was created."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://suno.com/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "url": "https://suno.com/",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "runway",
+      "baseDigest": "58d0a6deff7bcf80654531df4e144cc13065734ed8d47f1d1988646622393bfb",
+      "changes": {
+        "docs_url": "https://help.runwayml.com/hc/en-us",
+        "summary": "A browser suite for producing and revising generated clips.",
+        "description": "Choose a model and provide a text brief, a source image or other supported media. Review the generated clip and iterate on the prompt or references to refine motion and composition.",
+        "best_for": "Creative teams making short concepts or visual sequences from supplied references.",
+        "prerequisites": [
+          "Open a Runway workspace and select a generation tool that supports your input media."
+        ],
+        "restrictions": [
+          "Credit consumption and available generation options vary by model. Web subscription and API billing are separate."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://help.runwayml.com/hc/en-us",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "github-copilot",
+      "baseDigest": "ef77cdc99ea94e493b9eded46b69b77ab1d955510d2b7ff3d3b7003f4b3571d4",
+      "changes": {
+        "docs_url": "https://docs.github.com/en/copilot/get-started/about-github-copilot",
+        "summary": "Coding assistance within supported editors and GitHub workflows.",
+        "description": "Use suggestions while writing code or ask Copilot Chat about a selected file or task. Review the returned answer or proposed changes and use the repository’s tests to verify the result.",
+        "best_for": "Developers who want assistance in an existing editor and repository workflow.",
+        "prerequisites": [
+          "Check the supported editor or GitHub surface, then sign in with an entitled GitHub account."
+        ],
+        "restrictions": [
+          "Capabilities depend on the surface, subscription and organization policy. Generated code still needs review."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.github.com/en/copilot/get-started/about-github-copilot",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "ollama",
+      "baseDigest": "31c62828a6c30a04ea1c0159a05fac6ff701ceb07dd67964ad75b535353353ba",
+      "changes": {
+        "docs_url": "https://docs.ollama.com/api/introduction",
+        "summary": "Run compatible models and connect them to local applications.",
+        "description": "Install Ollama and obtain a model that fits your hardware. Chat with it locally or call the runtime’s HTTP API to return generated text to a script or application. Cloud model access has separate terms.",
+        "best_for": "Developers testing local inference and exposing it to their own software.",
+        "prerequisites": [
+          "Install Ollama for your operating system and choose a supported model that fits available memory."
+        ],
+        "restrictions": [
+          "Local inference uses your hardware. Model licenses and cloud usage charges are separate from the runtime."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.ollama.com/api/introduction",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "adobe-firefly",
+      "baseDigest": "c1771ecaac70c84b9427e6173eba84e3ff319ca99866ad88d4e68fb354412eb4",
+      "changes": {
+        "docs_url": "https://www.adobe.com/products/firefly/plans.html",
+        "summary": "Adobe’s creative tools for image and supported media generation.",
+        "description": "Select a Firefly generation or editing tool, provide a text prompt and add a reference asset where supported. Inspect the resulting image or clip and continue editing with the tools available for that workflow.",
+        "best_for": "Designers preparing visual concepts and editable assets in Adobe workflows.",
+        "prerequisites": [
+          "Open Firefly with an eligible Adobe account and choose the tool for the desired medium."
+        ],
+        "restrictions": [
+          "Credit use depends on the model and media. Third-party models can have separate terms and access limits."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.adobe.com/products/firefly/plans.html",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "devin",
+      "baseDigest": "9fcf01b33dfcf301a622232d384542a30a12e7cc8f3f0e370a4a84d6941aa731",
+      "changes": {
+        "docs_url": "https://docs.devin.ai/get-started/devin-intro",
+        "summary": "A hosted coding agent session for delegated engineering tasks.",
+        "description": "Describe a task and connect the repository needed for that work. Observe the remote agent session and review the resulting changes and supporting checks before deciding whether to merge them.",
+        "best_for": "Teams delegating a bounded engineering task to a remote workspace.",
+        "prerequisites": [
+          "Set up Devin access and grant only the repository permissions the assigned task needs."
+        ],
+        "restrictions": [
+          "Hosting, repository access and entitlements differ from Devin Desktop, the IDE formerly named Windsurf."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://docs.devin.ai/get-started/devin-intro",
+          "checkedOn": "2026-11-30"
+        },
+        {
+          "url": "https://devin.ai/desktop",
+          "checkedOn": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "devin-desktop",
+      "baseDigest": null,
+      "candidate": {
+        "slug": "devin-desktop",
+        "name": "Devin Desktop (formerly Windsurf)",
+        "summary": "The IDE formerly known as Windsurf, now with an agent workspace.",
+        "description": "Open a project in the desktop editor and use its IDE features or the Agent Command Center to organize agent work. The provider retains the Windsurf IDE foundation and documents continued availability of Windsurf for JetBrains.",
+        "best_for": "Windsurf users seeking the successor desktop editor and its project workflow.",
+        "access_methods": [
+          "Desktop",
+          "IDE"
+        ],
+        "provider": {
+          "name": "Cognition",
+          "website_url": "https://docs.devin.ai"
+        },
+        "type": "Coding assistant",
+        "official_url": "https://devin.ai/desktop",
+        "docs_url": "https://devin.ai/desktop",
+        "api_available": null,
+        "open_source": null,
+        "deployment_options": [
+          "Local",
+          "Cloud"
+        ],
+        "status": "draft",
+        "verified_at": null,
+        "categories": [
+          "AI coding tools"
+        ],
+        "capabilities": [
+          "Code editing"
+        ],
+        "integrations": [],
+        "prerequisites": [
+          "Download Devin Desktop or use the vendor’s upgrade instructions for an existing Windsurf installation."
+        ],
+        "restrictions": [
+          "The desktop IDE and the hosted Devin agent have different entry points. Check the terms for your plan and any JetBrains plugin separately."
+        ],
+        "prices": [
+          {
+            "key": "unknown",
+            "name": "Price under review",
+            "pricing_type": "unknown",
+            "scope": "Software",
+            "currency": null,
+            "region": null,
+            "amount": null,
+            "billing_interval": null,
+            "usage_unit": null,
+            "usage_rate": null,
+            "free_tier": false,
+            "credits": null,
+            "limits": null,
+            "notes": null,
+            "verified_at": null
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://devin.ai/desktop",
+            "source_type": "documentation",
+            "fields": [
+              "Summary"
+            ],
+            "pricing_key": null,
+            "checked_at": null,
+            "verified_at": null,
+            "verification_status": "unverified",
+            "manually_verified": false
+          }
+        ],
+        "guides": []
+      },
+      "evidence": [
+        {
+          "url": "https://devin.ai/desktop",
+          "checkedOn": "2026-11-30"
+        }
+      ]
     }
   ],
   "rates": {
@@ -1272,6 +1671,286 @@
           "credits": null,
           "limits": null,
           "notes": "Billed above the 10,000 Neurons per day allocation.",
+          "verified_at": null
+        }
+      }
+    ],
+    "suno": [
+      {
+        "source": {
+          "url": "https://suno.com/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "suno-basic",
+          "name": "Basic",
+          "pricing_type": "free",
+          "scope": "Application",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": "day",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": true,
+          "credits": 50,
+          "limits": "50 song credits per day. No commercial rights.",
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://suno.com/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "suno-pro-monthly",
+          "name": "Pro monthly",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 10,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 2500,
+          "limits": null,
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://suno.com/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "suno-pro-annual",
+          "name": "Pro annual",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 96,
+          "billing_interval": "year (annual commitment)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "2,500 song credits per month while subscribed.",
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://suno.com/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "suno-premier-monthly",
+          "name": "Premier monthly",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 30,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 10000,
+          "limits": null,
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://suno.com/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "suno-premier-annual",
+          "name": "Premier annual",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 288,
+          "billing_interval": "year (annual commitment)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "10,000 song credits per month while subscribed.",
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://suno.com/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "suno-platinum-monthly",
+          "name": "Platinum monthly",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 120,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 15000,
+          "limits": "Includes 20,000 visual credits per month.",
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://suno.com/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "suno-platinum-annual",
+          "name": "Platinum annual",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 1200,
+          "billing_interval": "year (annual commitment)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "Includes 15,000 song credits and 20,000 visual credits per month.",
+          "notes": null,
+          "verified_at": null
+        }
+      }
+    ],
+    "elevenlabs": [
+      {
+        "source": {
+          "url": "https://elevenlabs.io/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "starter-annual",
+          "name": "Starter annual",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 60,
+          "billing_interval": "year (annual commitment)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "30,000 credits per month. API usage and commercial-use terms vary by product.",
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://elevenlabs.io/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "creator-monthly",
+          "name": "Creator monthly",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 22,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 121000,
+          "limits": null,
+          "notes": "Regular rate, excluding introductory offers.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://elevenlabs.io/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "creator-annual",
+          "name": "Creator annual",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 220,
+          "billing_interval": "year (annual commitment)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "121,000 credits per month at the regular annual rate.",
+          "notes": null,
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://elevenlabs.io/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "pro-monthly",
+          "name": "Pro monthly",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 99,
+          "billing_interval": "month",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": 600000,
+          "limits": null,
+          "notes": "Regular rate, excluding introductory offers.",
+          "verified_at": null
+        }
+      },
+      {
+        "source": {
+          "url": "https://elevenlabs.io/pricing",
+          "checkedOn": "2026-11-30"
+        },
+        "price": {
+          "key": "pro-annual",
+          "name": "Pro annual",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "USD",
+          "region": null,
+          "amount": 990,
+          "billing_interval": "year (annual commitment)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": "600,000 credits per month at the regular annual rate.",
+          "notes": null,
           "verified_at": null
         }
       }

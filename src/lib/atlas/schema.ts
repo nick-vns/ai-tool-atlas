@@ -124,6 +124,7 @@ export const pageSize = 8;
 const filterValue = z.enum(['yes', 'no', 'unknown']).optional().catch(undefined);
 export const filtersSchema = z.object({
   q: z.string().trim().max(120).catch('').default(''),
+  collection: z.literal('popular').optional().catch(undefined),
   category: z.enum(categories).optional().catch(undefined),
   type: z.enum(types).optional().catch(undefined),
   capability: z.enum(capabilities).optional().catch(undefined),

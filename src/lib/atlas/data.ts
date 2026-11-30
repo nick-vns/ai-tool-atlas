@@ -1,8 +1,9 @@
 import { createClient } from '@supabase/supabase-js';
 import { cache } from 'react';
 import seed from '@/data/atlas.json';
+import { popularLimit, popularSlugs } from './popular';
 import { discoveryQuery, matchesCatalogFilters } from './search';
-import { catalogSchema, listingSchema, pageSize, type Filters } from './schema';
+import { catalogSchema, listingSchema, pageSize, type Filters, type Listing } from './schema';
 
 export function config() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -21,47 +22,73 @@ export function publicClient() {
 }
 
 const bundled = catalogSchema.parse(seed).tools.filter(tool => tool.status === 'published');
+async function publishedBySlugs(slugs: readonly string[]) {
+  let entries = bundled;
+  const client = publicClient();
+  if (client) {
+    const { data, error } = await client.from('atlas_listings').select('listing')
+      .in('slug', [...slugs]).eq('status', 'published');
+    if (error) throw new Error('Catalog search unavailable', { cause: error });
+    entries = listingSchema.array().parse(data.map(row => row.listing));
+  }
+  const index = new Map(entries.filter(tool => tool.status === 'published').map(tool => [tool.slug, tool]));
+  return slugs.flatMap(slug => {
+    const tool = index.get(slug);
+    return tool ? [tool] : [];
+  });
+}
+
+export async function getPopularListings() {
+  return (await publishedBySlugs(popularSlugs)).slice(0, popularLimit);
+}
+
+function listingPage(tools: Listing[], page: number) {
+  const offset = (page - 1) * pageSize;
+  return { total: tools.length, tools: tools.slice(offset, offset + pageSize) };
+}
+
 export async function searchCatalog(request: Filters) {
   const { filters, slugs } = discoveryQuery(request);
-  const client = publicClient();
-  if (slugs) {
-    let entries = bundled;
-    if (client) {
-      const { data, error } = await client.from('atlas_listings').select('listing')
-        .in('slug', [...slugs]).eq('status', 'published');
-      if (error) throw new Error('Catalog search unavailable', { cause: error });
-      entries = listingSchema.array().parse(data.map(row => row.listing));
+  if (filters.collection === 'popular') {
+    const popular = (await getPopularListings()).filter(tool => matchesCatalogFilters(tool, filters));
+    if (slugs) {
+      const index = new Map(popular.map(tool => [tool.slug, tool]));
+      return listingPage(slugs.flatMap(slug => {
+        const tool = index.get(slug);
+        return tool ? [tool] : [];
+      }), filters.page);
     }
-    const index = new Map(entries.map(tool => [tool.slug, tool]));
-    const found = slugs.flatMap(slug => {
-      const tool = index.get(slug);
-      return tool && matchesCatalogFilters(tool, filters) ? [tool] : [];
-    });
-    const offset = (filters.page - 1) * pageSize;
-    return { total: found.length, tools: found.slice(offset, offset + pageSize) };
+    return listingPage(filters.q ? rankListings(popular, filters.q) : popular, filters.page);
   }
+  if (slugs) {
+    const found = (await publishedBySlugs(slugs)).filter(tool => matchesCatalogFilters(tool, filters));
+    return listingPage(found, filters.page);
+  }
+  const client = publicClient();
   if (client) {
     const { data, error } = await client.rpc('search_atlas', { filters });
     if (error) throw new Error('Catalog search unavailable', { cause: error });
     return { total: Number(data.total), tools: listingSchema.array().parse(data.tools) };
   }
 
+  return listingPage(rankListings(bundled.filter(tool => matchesCatalogFilters(tool, filters)), filters.q), filters.page);
+}
+
+function rankListings(entries: Listing[], query: string) {
   const stopWords = new Set(['a', 'an', 'and', 'can', 'for', 'i', 'in', 'me', 'my', 'the', 'to', 'with']);
   const tokenize = (value: string) => value.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-  const tokens = [...new Set(tokenize(filters.q).filter(token => !stopWords.has(token)))];
-  const ranked = bundled.filter(tool => matchesCatalogFilters(tool, filters)).map(tool => {
+  const tokens = [...new Set(tokenize(query).filter(token => !stopWords.has(token)))];
+  const ranked = entries.map(tool => {
     const words = new Set(tokenize([tool.name, tool.provider.name, tool.summary, tool.description, tool.best_for, tool.type,
       ...tool.capabilities, ...tool.categories, ...tool.integrations, ...tool.access_methods].join(' ')));
     const rank = tokens.filter(token => words.has(token) || words.has(`${token}s`) ||
       (token.endsWith('s') && words.has(token.slice(0, -1)))).length;
-    return { tool, rank, exact: tool.name.toLowerCase() === filters.q.toLowerCase() };
+    return { tool, rank, exact: tool.name.toLowerCase() === query.toLowerCase() };
   });
   const strict = ranked.filter(({ rank }) => rank === tokens.length);
-  const matches = (strict.length ? strict : ranked.filter(({ rank }) => rank > 0))
+  return (strict.length ? strict : ranked.filter(({ rank }) => rank > 0))
     .sort((a, b) => Number(b.exact) - Number(a.exact) || b.rank - a.rank || a.tool.name.localeCompare(b.tool.name) || a.tool.slug.localeCompare(b.tool.slug))
     .map(({ tool }) => tool);
-  const offset = (filters.page - 1) * pageSize;
-  return { total: matches.length, tools: matches.slice(offset, offset + pageSize) };
 }
 
 export const getListing = cache(async (slug: string) => {

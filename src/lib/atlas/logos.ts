@@ -1,11 +1,54 @@
-const products: Readonly<Record<string, string>> = { ollama: 'ollama', n8n: 'n8n', perplexity: 'perplexity' };
-const providers: Readonly<Record<string, string>> = { 'hugging face': 'huggingface', vercel: 'vercel' };
+const products: Readonly<Record<string, string>> = {
+  "ollama": "ollama",
+  "n8n": "n8n",
+  "perplexity": "perplexity",
+  "claude": "claude",
+  "cursor": "cursor",
+  "elevenlabs": "elevenlabs",
+  "suno": "suno",
+  "zapier": "zapier",
+  "milvus": "milvus",
+  "temporal": "temporal",
+  "quizlet": "quizlet",
+  "grammarly": "grammarly",
+  "openrouter": "openrouter",
+  "replicate": "replicate",
+  "make": "make",
+  "airbyte": "airbyte",
+  "dvc": "dvc"
+};
+const providers: Readonly<Record<string, string>> = {
+  "hugging face": "huggingface",
+  "vercel": "vercel",
+  "notion": "notion",
+  "brave": "brave",
+  "duolingo": "duolingo",
+  "anthropic": "anthropic",
+  "mistral ai": "mistralai",
+  "langchain": "langchain",
+  "project jupyter": "jupyter",
+  "pydantic": "pydantic",
+  "pytorch": "pytorch",
+  "livekit": "livekit",
+  "sentry": "sentry",
+  "intercom": "intercom",
+  "dropbox": "dropbox",
+  "deepl": "deepl",
+  "framer": "framer",
+  "stackblitz": "stackblitz",
+  "weights & biases": "weightsandbiases"
+};
+
+
+export function logoCandidates(slug: string, provider?: string) {
+  const key = provider?.trim().toLowerCase() ?? '';
+  const product = Object.hasOwn(products, slug) ? products[slug] : undefined;
+  const company = Object.hasOwn(providers, key) ? providers[key] : undefined;
+  return [...new Set([product, company])].flatMap(file => file ? [`/logos/${file}.svg`] : []);
+}
 
 export function logoFor(slug: string, provider?: string) {
-  const key = provider?.trim().toLowerCase() ?? '';
-  const file = (Object.hasOwn(products, slug) ? products[slug] : undefined) ??
-    (Object.hasOwn(providers, key) ? providers[key] : undefined);
-  return file ? `/logos/${file}.svg` : undefined;
+  return logoCandidates(slug, provider)[0];
 }
 
 export function toolInitials(name: string) {

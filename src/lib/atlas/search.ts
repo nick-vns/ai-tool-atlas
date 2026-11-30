@@ -2,7 +2,7 @@ import type { Filters, Listing } from './schema';
 
 const gemini = ['gemini', 'gemini-api', 'gemini-cli', 'gemini-notebook', 'google-secops-gemini'];
 const deepseek = ['deepseek-chat', 'deepseek-api', 'deepseek-r1', 'deepseek-r1-distill-qwen-7b'];
-const nanoBanana = ['nano-banana', 'gemini', 'gemini-api'];
+const nanoBanana = ['nano-banana'];
 const productQueries: Readonly<Record<string, readonly string[]>> = {
   gemini, 'google gemini': gemini, 'gemini api': ['gemini-api', 'gemini'],
   'notebooklm': ['gemini-notebook'], 'gemini notebook': ['gemini-notebook'],
@@ -12,7 +12,7 @@ const productQueries: Readonly<Record<string, readonly string[]>> = {
   seedance: ['seedance'], 'seedance 2.5': ['seedance'],
   seedream: ['seedream'], 'seedream 5.5': ['seedream'],
   'gpt image': ['gpt-image'], veo: ['veo'], higgsfield: ['higgsfield'],
-  windsurf: ['devin'], 'devin desktop': ['devin'],
+  windsurf: ['devin-desktop'], 'devin desktop': ['devin-desktop'],
   'microsoft copilot': ['microsoft-copilot', 'microsoft-365-copilot', 'microsoft-copilot-studio'],
   chatgpt: ['chatgpt', 'openai-api'], claude: ['claude', 'anthropic-api', 'claude-code'],
   copilot: ['microsoft-copilot', 'microsoft-365-copilot', 'github-copilot', 'microsoft-copilot-studio'],

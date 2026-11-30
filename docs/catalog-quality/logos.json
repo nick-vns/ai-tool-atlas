@@ -1,0 +1,294 @@
+{
+  "checkedOn": "2026-11-30",
+  "upstream": "https://github.com/simple-icons/simple-icons/blob/16.0.0",
+  "assets": [
+    {
+      "asset": "ollama",
+      "title": "Ollama",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/ollama.svg",
+      "originalSource": "https://github.com/ollama/ollama/issues/2152#issuecomment-1905286922",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "n8n",
+      "title": "n8n",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/n8n.svg",
+      "originalSource": "https://n8n.io/press",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "perplexity",
+      "title": "Perplexity",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/perplexity.svg",
+      "originalSource": "https://www.perplexity.ai",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "claude",
+      "title": "Claude",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/claude.svg",
+      "originalSource": "https://claude.ai",
+      "providerGuidance": "https://claude.com/",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "cursor",
+      "title": "Cursor",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/cursor.svg",
+      "originalSource": "https://cursor.com/brand",
+      "providerGuidance": "https://cursor.com/brand",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "elevenlabs",
+      "title": "ElevenLabs",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/elevenlabs.svg",
+      "originalSource": "https://elevenlabs.io/brand",
+      "providerGuidance": "https://elevenlabs.io/brand",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "suno",
+      "title": "Suno",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/suno.svg",
+      "originalSource": "https://suno.com",
+      "providerGuidance": "https://suno.com/",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "zapier",
+      "title": "Zapier",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/zapier.svg",
+      "originalSource": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
+      "providerGuidance": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "milvus",
+      "title": "Milvus",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/milvus.svg",
+      "originalSource": "https://github.com/milvus-io/artwork/blob/e30bffa2b0632b0d4cefcdd4e1a2c09fee5b0d28/icon/black/milvus-icon-black.svg",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "temporal",
+      "title": "Temporal",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/temporal.svg",
+      "originalSource": "https://github.com/temporalio/temporaldotio/blob/b6b5f3ed1fda818d5d6c07e27ec15d51a61f2267/public/images/icons/temporal-no-text.svg",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "notion",
+      "title": "Notion",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/notion.svg",
+      "originalSource": "https://www.notion.so",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "quizlet",
+      "title": "Quizlet",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/quizlet.svg",
+      "originalSource": "https://quizlet.com",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "grammarly",
+      "title": "Grammarly",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/grammarly.svg",
+      "originalSource": "https://www.grammarly.com/media-assets",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "openrouter",
+      "title": "OpenRouter",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/openrouter.svg",
+      "originalSource": "https://openrouter.ai",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "replicate",
+      "title": "Replicate",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/replicate.svg",
+      "originalSource": "https://replicate.com",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "make",
+      "title": "Make",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/make.svg",
+      "originalSource": "https://www.make.com/en/press",
+      "providerGuidance": "https://www.make.com/en/press",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "airbyte",
+      "title": "Airbyte",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/airbyte.svg",
+      "originalSource": "https://airbyte.com",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "dvc",
+      "title": "DVC",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/dvc.svg",
+      "originalSource": "https://iterative.ai/brand/",
+      "providerGuidance": "https://iterative.ai/brand/",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "brave",
+      "title": "Brave",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/brave.svg",
+      "originalSource": "https://brave.com/brave-branding-assets",
+      "providerGuidance": "https://brave.com/brave-branding-assets",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "duolingo",
+      "title": "Duolingo",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/duolingo.svg",
+      "originalSource": "https://design.duolingo.com",
+      "providerGuidance": "https://design.duolingo.com",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "huggingface",
+      "title": "Hugging Face",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/huggingface.svg",
+      "originalSource": "https://huggingface.co/brand",
+      "providerGuidance": "https://huggingface.co/brand",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "vercel",
+      "title": "Vercel",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/vercel.svg",
+      "originalSource": "https://vercel.com/geist/brands",
+      "providerGuidance": "https://vercel.com/geist/brands",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "anthropic",
+      "title": "Anthropic",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/anthropic.svg",
+      "originalSource": "https://www.anthropic.com",
+      "providerGuidance": "https://www.anthropic.com/",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "mistralai",
+      "title": "Mistral AI",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/mistralai.svg",
+      "originalSource": "https://chat.mistral.ai",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "langchain",
+      "title": "LangChain",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/langchain.svg",
+      "originalSource": "https://www.langchain.com",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "jupyter",
+      "title": "Jupyter",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/jupyter.svg",
+      "originalSource": "https://github.com/jupyter/design/blob/80716ee75dd7b2a6ec6abcd89922d020483589b1/logos/Logo%20Mark/logomark-whitebody-whitemoons/logomark-whitebody-whitemoons.svg",
+      "providerGuidance": "https://github.com/jupyter/design",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "pydantic",
+      "title": "Pydantic",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/pydantic.svg",
+      "originalSource": "https://github.com/pydantic/pydantic/blob/94c748001a32992a587694b999fb1f3d2f1fc1fe/docs/logo-white.svg",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "pytorch",
+      "title": "PyTorch",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/pytorch.svg",
+      "originalSource": "https://github.com/pytorch/pytorch.github.io/blob/8f083bd12192ca12d5e1c1f3d236f4831d823d8f/assets/images/logo.svg",
+      "providerGuidance": "https://github.com/pytorch/pytorch.github.io/blob/381117ec296f002b2de475402ef29cca6c55e209/assets/brand-guidelines/PyTorch-Brand-Guidelines.pdf",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "livekit",
+      "title": "LiveKit",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/livekit.svg",
+      "originalSource": "https://livekit.io/brand",
+      "providerGuidance": "https://livekit.io/brand",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "sentry",
+      "title": "Sentry",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/sentry.svg",
+      "originalSource": "https://sentry.io/branding/",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "intercom",
+      "title": "Intercom",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/intercom.svg",
+      "originalSource": "https://www.intercom.com/press",
+      "providerGuidance": "https://www.intercom.com/press",
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "dropbox",
+      "title": "Dropbox",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/dropbox.svg",
+      "originalSource": "https://www.dropbox.com/branding",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "deepl",
+      "title": "DeepL",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/deepl.svg",
+      "originalSource": "https://www.deepl.com/press.html",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "framer",
+      "title": "Framer",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/framer.svg",
+      "originalSource": "https://framer.com",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "stackblitz",
+      "title": "StackBlitz",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/stackblitz.svg",
+      "originalSource": "https://stackblitz.com",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    },
+    {
+      "asset": "weightsandbiases",
+      "title": "Weights & Biases",
+      "artwork": "https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/weightsandbiases.svg",
+      "originalSource": "https://wandb.ai",
+      "providerGuidance": null,
+      "artworkLicense": "CC0-1.0 (collection); trademarks remain with owners"
+    }
+  ]
+}

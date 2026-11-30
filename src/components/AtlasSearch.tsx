@@ -18,7 +18,7 @@ export function SearchField({ value = '' }: { value?: string }) {
 export function FilterFields({ filters }: { filters: Filters }) {
   const [expanded, setExpanded] = useState(false);
   const fields = [
-    ['category', 'Category', categories], ['type', 'Product type', types],
+    ['collection', 'Collection', ['popular']], ['category', 'Category', categories], ['type', 'Product type', types],
     ['capability', 'Capability', capabilities], ['pricing', 'Pricing', pricingTypes],
     ['access', 'Access type', accessMethods], ['deployment', 'Deployment', deployments], ['open', 'Open source', ['yes', 'no', 'unknown']],
     ['api', 'API availability', ['yes', 'no', 'unknown']],

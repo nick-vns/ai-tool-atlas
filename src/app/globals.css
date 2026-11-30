@@ -1602,3 +1602,38 @@ main.container {
 .atlas-tool-heading > :last-child { min-width: 0; overflow-wrap: anywhere; }
 .atlas-detail-identity { align-items: flex-start; gap: .9rem; }
 .atlas-detail-identity .atlas-eyebrow { margin-top: 0; }
+
+.atlas-popular-intro { margin: 0 0 1rem; }
+.atlas-popular-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+.atlas-popular-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .8rem;
+  height: 100%;
+}
+.atlas-popular-card p { margin: 0; }
+.atlas-popular-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .75rem;
+  margin-top: auto;
+  font-size: .82rem;
+  font-weight: 650;
+}
+@media (max-width: 1050px) {
+  .atlas-popular-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  .atlas-popular-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 530px) {
+  .atlas-popular-grid { grid-template-columns: 1fr; }
+}

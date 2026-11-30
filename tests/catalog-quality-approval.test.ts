@@ -36,7 +36,7 @@ it('validates the coverage candidates and requires explicit approval for each ne
   const approved = applyReviewedQuality(tools, entries, packageDigest, {
     humanReview: true, reviewedOn, packageDigest, listings: selected,
   }).tools;
-  expect(approved.filter(tool => tool.status === 'published')).toHaveLength(374);
+  expect(approved.filter(tool => tool.status === 'published')).toHaveLength(375);
   expect(new Set(approved.map(tool => tool.slug)).size).toBe(approved.length);
   expect(tools.find(tool => tool.slug === 'deepseek-chat')?.status).toBe('draft');
   expect(approved.find(tool => tool.slug === 'deepseek-chat')?.status).toBe('published');

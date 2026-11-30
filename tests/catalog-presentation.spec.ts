@@ -10,14 +10,14 @@ test('major product names and aliases resolve to public listings', async ({ page
   for (const [query, path] of [
     ['Gemini', 'gemini'], ['Google Gemini', 'gemini'], ['DeepSeek', isPublished('deepseek-chat') ? 'deepseek-chat' : 'deepseek-api'],
     ['Deep Seek', isPublished('deepseek-chat') ? 'deepseek-chat' : 'deepseek-api'], ['Deesek', isPublished('deepseek-chat') ? 'deepseek-chat' : 'deepseek-api'],
-    ['Nano Banana', isPublished('nano-banana') ? 'nano-banana' : 'gemini'], ['Nano Banano', isPublished('nano-banana') ? 'nano-banana' : 'gemini'],
   ]) {
     await page.goto(`/directory/?q=${encodeURIComponent(query!)}`);
     await expect(page.locator('.atlas-results h3 a').first()).toHaveAttribute('href', `/tools/${path}/`);
   }
-  for (const query of ['Seedance', 'Seedance 2.5']) {
+  for (const [query, slug] of [['Seedance', 'seedance'], ['Seedance 2.5', 'seedance'], ['Nano Banana', 'nano-banana'],
+    ['Nano Banano', 'nano-banana'], ['Windsurf', 'devin-desktop']] as const) {
     await page.goto(`/directory/?q=${encodeURIComponent(query)}`);
-    if (isPublished('seedance')) await expect(page.locator('.atlas-results h3 a').first()).toHaveAttribute('href', '/tools/seedance/');
+    if (isPublished(slug)) await expect(page.locator('.atlas-results h3 a').first()).toHaveAttribute('href', `/tools/${slug}/`);
     else await expect(page.getByRole('heading', { name: 'No tools match these filters' })).toBeVisible();
   }
   for (const query of ['Image generation', 'Video generation', 'AI coding', 'AI research']) {
@@ -52,4 +52,10 @@ test('renders local brand icons and degrades to initials', async ({ page }) => {
   await page.route('**/logos/ollama.svg', route => route.abort());
   await page.goto('/tools/ollama/');
   await expect(page.locator('[data-icon-kind="initials"]')).toHaveText('OL');
+});
+
+test('tries the provider mark when a product mark fails', async ({ page }) => {
+  await page.route('**/logos/claude.svg', route => route.abort());
+  await page.goto('/tools/claude/');
+  await expect(page.locator('[data-icon-kind="brand"] img')).toHaveAttribute('src', '/logos/anthropic.svg');
 });
