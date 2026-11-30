@@ -38,6 +38,7 @@ export default function RootLayout({
               <Link href="/directory/">Directory</Link>
               <Link href="/compare/">Compare</Link>
               <Link href="/guides/">Guides</Link>
+              <Link href="/saved/">Saved</Link>
             </nav>
           </div>
         </header>

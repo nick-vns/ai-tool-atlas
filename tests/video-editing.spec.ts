@@ -6,7 +6,7 @@ for (const width of [375, 768, 1440]) {
   test(`compares five video editors and restores a shareable URL at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await page.goto('/directory/');
-    await page.getByRole('searchbox', { name: 'Search tools' }).fill('video editing');
+    await page.getByRole('combobox', { name: 'Search tools' }).fill('video editing');
     await page.getByRole('button', { name: 'Search', exact: true }).click();
     await expect(page.getByRole('heading', { name: /matching “video editing”/ })).toBeVisible();
     if (width <= 800) {

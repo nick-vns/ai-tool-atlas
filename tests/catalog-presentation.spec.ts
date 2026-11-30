@@ -51,11 +51,11 @@ test('renders local brand icons and degrades to initials', async ({ page }) => {
   await expect(page.getByRole('columnheader', { name: /Gemini/ }).locator('[data-icon-kind="initials"]')).toHaveText('GE');
   await page.route('**/logos/ollama.svg', route => route.abort());
   await page.goto('/tools/ollama/');
-  await expect(page.locator('[data-icon-kind="initials"]')).toHaveText('OL');
+  await expect(page.locator('.atlas-detail-identity [data-icon-kind="initials"]')).toHaveText('OL');
 });
 
 test('tries the provider mark when a product mark fails', async ({ page }) => {
   await page.route('**/logos/claude.svg', route => route.abort());
   await page.goto('/tools/claude/');
-  await expect(page.locator('[data-icon-kind="brand"] img')).toHaveAttribute('src', '/logos/anthropic.svg');
+  await expect(page.locator('.atlas-detail-identity [data-icon-kind="brand"] img')).toHaveAttribute('src', '/logos/anthropic.svg');
 });

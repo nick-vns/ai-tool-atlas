@@ -15,12 +15,19 @@ export default async function DirectoryPage({ searchParams }: { searchParams: Pr
   const { tools, total } = await searchCatalog(filters);
   const pageCount = Math.ceil(total / pageSize);
   const { page, ...rest } = filters;
-  const pageLink = (next: number) => {
+  const pageLink = (next: number, omit?: string, add?: [string, string]) => {
     const params = new URLSearchParams();
-    Object.entries(rest).forEach(([key, value]) => { if (value) params.set(key, value); });
+    Object.entries(rest).forEach(([key, value]) => { if (value && key !== omit) params.set(key, value); });
+    if (add) params.set(...add);
     if (next > 1) params.set('page', String(next));
     return `/directory/?${params}`;
   };
+  const quickFilters = [
+    ['Popular', 'collection', 'popular'], ['Free', 'pricing', 'free'],
+    ['Open source', 'open', 'yes'], ['API access', 'api', 'yes'],
+    ['Local deployment', 'deployment', 'Local'], ['Cloud deployment', 'deployment', 'Cloud'],
+  ] as const;
+  const activeFilters = Object.entries(rest).filter(([key, value]) => key !== 'q' && value);
   return <section className="atlas-page">
     <header className="atlas-page-heading">
       <h1>Tool directory</h1>
@@ -28,9 +35,21 @@ export default async function DirectoryPage({ searchParams }: { searchParams: Pr
     </header>
     <Form action="/directory/" key={JSON.stringify(rest)} className="atlas-directory">
       <div className="atlas-directory-search"><SearchField value={filters.q} /></div>
+      <nav className="atlas-quick-filters" aria-label="Quick filters">
+        <Link href={filters.q ? `/directory/?q=${encodeURIComponent(filters.q)}` : '/directory/'}
+          aria-current={activeFilters.length ? undefined : 'true'}>All tools</Link>
+        {quickFilters.map(([label, key, value]) => <Link key={label}
+          aria-current={filters[key] === value ? 'true' : undefined}
+          href={filters[key] === value ? pageLink(1, key) : pageLink(1, key, [key, value])}>{label}</Link>)}
+      </nav>
       <FilterFields filters={filters} />
       <div className="atlas-directory-results">
         <h2 className="atlas-result-count">{total} {total === 1 ? 'tool' : 'tools'}{filters.q ? ` matching “${filters.q}”` : ''}</h2>
+        {activeFilters.length > 0 && <nav className="atlas-quick-filters atlas-active-filters" aria-label="Active filters">
+          {activeFilters.map(([key, value]) => <Link key={key} href={pageLink(1, key)}
+            aria-label={`Remove ${key} filter ${value}`}>{key}: {value} ×</Link>)}
+          <Link href={filters.q ? `/directory/?q=${encodeURIComponent(filters.q)}` : '/directory/'}>Reset filters</Link>
+        </nav>}
         {tools.length ? <DirectoryResults tools={tools.map(({ slug, name, provider, summary, best_for, prices }) =>
           ({ slug, name, provider, summary, best_for, prices }))} /> : <div className="atlas-panel">
           <h3>{total ? 'No results on this page' : 'No tools match these filters'}</h3>

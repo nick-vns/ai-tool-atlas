@@ -3,7 +3,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { EditingFact, editingCriteria } from '@/components/EditingFacts';
 import { ListingGuides, Pricing, TextList } from '@/components/ListingDetails';
-import { getListing } from '@/lib/atlas/data';
+import { getListing, getRelatedListings } from '@/lib/atlas/data';
+import { ProductMedia } from '@/components/ProductMedia';
+import { SaveTool, RecordToolView } from '@/components/DiscoveryCollections';
+import { comparisonHref } from '@/lib/atlas/selection';
 import { ToolIcon } from '@/components/ToolIcon';
 import { detailDescription, flag } from '@/lib/atlas/display';
 import { slug as slugSchema } from '@/lib/atlas/schema';
@@ -26,7 +29,9 @@ export default async function ToolPage({ params }: Props) {
   if (!tool) notFound();
   const description = detailDescription(tool.summary, tool.description, tool.restrictions);
   const hasGuides = tool.guides.some(guide => guide.published);
+  const related = await getRelatedListings(tool).catch(() => []);
   return <article className="atlas-page">
+    <RecordToolView slug={tool.slug} />
     <Link href="/directory/">← Directory</Link>
     <header className="atlas-page-heading detail">
       <div className="atlas-tool-heading atlas-detail-identity">
@@ -37,8 +42,10 @@ export default async function ToolPage({ params }: Props) {
       <div className="atlas-link-row"><a className="atlas-button" href={tool.official_url}>Official site ↗</a>
         {tool.docs_url && <a href={tool.docs_url}>Documentation ↗</a>}
         <Link href={`/compare/?tools=${tool.slug}`}>Compare</Link>
+        <SaveTool slug={tool.slug} name={tool.name} />
       </div>
     </header>
+    <ProductMedia slug={tool.slug} />
     <dl className="atlas-facts">
       <div><dt>Deployment</dt><dd>{tool.deployment_options.join(', ')}</dd></div>
       <div><dt>Access</dt><dd>{tool.access_methods.join(', ') || 'Unconfirmed'}</dd></div>
@@ -72,5 +79,18 @@ export default async function ToolPage({ params }: Props) {
           ? `Manually verified ${source.verified_at}` : source.verified_at ? `Verified ${source.verified_at} · Automated` : 'Not verified'}</div>
       </li>)}</ul>
     </section>
+    {related.length > 0 && <section className="atlas-content-section" aria-labelledby="atlas-related-heading">
+      <h2 id="atlas-related-heading">Related tools</h2>
+      <ul className="atlas-related">
+        {related.map(candidate => <li className="atlas-panel" key={candidate.slug}>
+          <div className="atlas-tool-heading">
+            <ToolIcon slug={candidate.slug} name={candidate.name} provider={candidate.provider.name} />
+            <h3><Link href={`/tools/${candidate.slug}/`}>{candidate.name}</Link></h3>
+          </div>
+          <p>{candidate.summary}</p>
+          <Link href={comparisonHref([tool.slug, candidate.slug])}>Compare with {tool.name}</Link>
+        </li>)}
+      </ul>
+    </section>}
   </article>;
 }

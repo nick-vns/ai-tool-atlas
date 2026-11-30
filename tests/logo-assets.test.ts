@@ -4,12 +4,19 @@ import seed from '@/data/atlas.json';
 import assets from '../docs/catalog-quality/logos.json';
 import { logoCandidates, logoFor } from '@/lib/atlas/logos';
 
-it('resolves brand assets from a sourced local inventory using non-executable SVG paths', () => {
-  const approved = new Set(assets.assets.map(row => `/logos/${row.asset}.svg`));
+it('resolves brand assets from a sourced local inventory using safe static formats', () => {
+  const approved = new Set(assets.assets.map(row => `/logos/${row.asset.includes(".") ? row.asset : `${row.asset}.svg`}`));
   for (const tool of seed.tools.filter(tool => tool.status === 'published')) {
     for (const path of logoCandidates(tool.slug, tool.provider.name)) {
       expect(approved.has(path), tool.slug).toBe(true);
-      expect(readFileSync(`public${path}`, 'utf8')).toMatch(
+      const image = readFileSync(`public${path}`);
+      if (path.endsWith('.png')) {
+        expect(image.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+        expect(image.readUInt32BE(16)).toBeLessThanOrEqual(256);
+        expect(image.readUInt32BE(20)).toBeLessThanOrEqual(256);
+        continue;
+      }
+      expect(image.toString('utf8')).toMatch(
         /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 24 24"><path d="[MmLlHhVvCcSsQqTtAaZzEe0-9 ,.+\-]+"\/><\/svg>\n$/,
       );
     }

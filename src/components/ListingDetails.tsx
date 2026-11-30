@@ -6,7 +6,7 @@ export function TextList({ items, empty = 'Not verified' }: { items: string[]; e
   return items.length ? <ul>{items.map((item, index) => <li key={index}>{item}</li>)}</ul> : <p>{empty}</p>;
 }
 
-export function Pricing({ listing, compact = false }: { listing: Listing; compact?: boolean }) {
+export function Pricing({ listing, compact = false }: { listing: Pick<Listing, 'prices' | 'sources'>; compact?: boolean }) {
   return <div className={compact ? 'atlas-prices compact' : 'atlas-prices'}>
     {listing.prices.map(price => {
       const sources = listing.sources.filter(source => source.pricing_key === price.key);

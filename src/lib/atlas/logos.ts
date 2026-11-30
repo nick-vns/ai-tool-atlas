@@ -1,4 +1,5 @@
 const products: Readonly<Record<string, string>> = {
+  "firecrawl": "firecrawl.png",
   "ollama": "ollama",
   "n8n": "n8n",
   "perplexity": "perplexity",
@@ -44,7 +45,7 @@ export function logoCandidates(slug: string, provider?: string) {
   const key = provider?.trim().toLowerCase() ?? '';
   const product = Object.hasOwn(products, slug) ? products[slug] : undefined;
   const company = Object.hasOwn(providers, key) ? providers[key] : undefined;
-  return [...new Set([product, company])].flatMap(file => file ? [`/logos/${file}.svg`] : []);
+  return [...new Set([product, company])].flatMap(file => file ? [`/logos/${file.includes(".") ? file : `${file}.svg`}`] : []);
 }
 
 export function logoFor(slug: string, provider?: string) {

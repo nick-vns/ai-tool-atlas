@@ -22,7 +22,7 @@ export function publicClient() {
 }
 
 const bundled = catalogSchema.parse(seed).tools.filter(tool => tool.status === 'published');
-async function publishedBySlugs(slugs: readonly string[]) {
+export async function publishedBySlugs(slugs: readonly string[]) {
   let entries = bundled;
   const client = publicClient();
   if (client) {
@@ -74,6 +74,25 @@ export async function searchCatalog(request: Filters) {
   return listingPage(rankListings(bundled.filter(tool => matchesCatalogFilters(tool, filters)), filters.q), filters.page);
 }
 
+export async function suggestListings(query: string) {
+  const normalized = query.toLowerCase();
+  const client = publicClient();
+  const prefixMatches = async () => {
+    if (!client) return bundled.filter(tool => tool.name.toLowerCase().startsWith(normalized));
+    // The only wildcard in this predicate is the suffix supplied by Atlas.
+    if (!/^[\p{L}\p{N} .'-]+$/u.test(query)) return [];
+    const { data, error } = await client.from('atlas_listings').select('listing')
+      .eq('status', 'published').ilike('name', `${query}%`).order('name').limit(6);
+    if (error) throw new Error('Catalog suggestions unavailable', { cause: error });
+    return listingSchema.array().parse(data.map(row => row.listing));
+  };
+  const [{ tools }, prefixes] = await Promise.all([searchCatalog({ q: query, page: 1 }), prefixMatches()]);
+  const distinct = new Map([...prefixes, ...tools].map(tool => [tool.slug, tool]));
+  const exact = (tool: Listing) => Number(tool.name.toLowerCase() === normalized);
+  return [...distinct.values()].filter(tool => tool.status === 'published')
+    .sort((a, b) => exact(b) - exact(a)).slice(0, 6);
+}
+
 function rankListings(entries: Listing[], query: string) {
   const stopWords = new Set(['a', 'an', 'and', 'can', 'for', 'i', 'in', 'me', 'my', 'the', 'to', 'with']);
   const tokenize = (value: string) => value.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
@@ -109,4 +128,20 @@ export async function guideIndex() {
   if (error) throw new Error('Guides unavailable', { cause: error });
   return (data as unknown as { slug: string; title: string; tools: { slug: string; name: string } }[])
     .map(guide => ({ slug: guide.slug, title: guide.title, toolSlug: guide.tools.slug, toolName: guide.tools.name }));
+}
+
+export async function getRelatedListings(tool: Listing) {
+  const category = tool.categories[0];
+  const { tools } = await searchCatalog({ q: '', page: 1, category });
+  return tools.filter(candidate => candidate.slug !== tool.slug && candidate.status === 'published')
+    .map(candidate => ({
+      candidate,
+      score: 4 * candidate.capabilities.filter(value => tool.capabilities.includes(value)).length +
+        3 * Number(candidate.type === tool.type) +
+        candidate.access_methods.filter(value => tool.access_methods.includes(value)).length +
+        candidate.deployment_options.filter(value => tool.deployment_options.includes(value)).length,
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5)
+    .map(({ candidate }) => candidate);
 }

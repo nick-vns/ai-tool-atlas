@@ -1,5 +1,6 @@
 import Link from "next/link";
 import "./obsidian.css";
+import { DiscoveryCollections } from "@/components/DiscoveryCollections";
 import { SearchField } from "@/components/AtlasSearch";
 import { PopularTools } from "@/components/PopularTools";
 import { categories } from "@/lib/atlas/schema";
@@ -96,6 +97,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      <DiscoveryCollections />
     </div>
   );
 }
