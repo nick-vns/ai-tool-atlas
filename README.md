@@ -143,3 +143,5 @@ curl --fail-with-body --silent --show-error \
 ```
 
 See the [architecture notes](docs/architecture.md) for the data model and deployment boundaries.
+
+The [catalog research agent guide](docs/catalog-agent-v2.md) covers direct retrieval, spending controls, editorial review, and local catalog imports.

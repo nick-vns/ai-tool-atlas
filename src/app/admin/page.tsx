@@ -1,3 +1,8 @@
+import { readFile } from 'node:fs/promises';
+import { EditorialReview } from '@/components/EditorialReview';
+import { editorialSnapshot } from '../../../scripts/catalog-editorial.mts';
+import { editorialReviewEnabled } from './editorial-actions';
+import { AgentResearch } from '@/components/AgentResearch';
 import { ToolIcon } from '@/components/ToolIcon';
 import Link from 'next/link';
 import { adminSession, reviewCutoff } from '@/lib/atlas/admin';
@@ -23,6 +28,18 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   </section>;
 
   const params = await searchParams;
+  const allowEditorial = await editorialReviewEnabled();
+  if (params.review === '1' && allowEditorial) {
+    const { entries, notes, packageDigest } = await editorialSnapshot();
+    const inspection = await readFile('out/catalog-agent/v23-preview/graphite-favicon.png').catch(() => undefined);
+    const assetPreview = inspection && inspection.length <= 100_000 && inspection.subarray(0, 8).toString('hex') === '89504e470d0a1a0a'
+      ? 'data:image/png;base64,' + inspection.toString('base64') : undefined;
+    return <section className="atlas-page atlas-admin">
+      <h1>Catalog administration</h1><Link href="/admin/">All listings</Link>
+      <EditorialReview entries={entries} notes={notes} packageDigest={packageDigest} assetPreview={assetPreview} />
+    </section>;
+  }
+
   const cutoff = reviewCutoff();
   const edit = slug.safeParse(params.edit);
   const rawPage = typeof params.page === 'string' && /^\d{1,4}$/.test(params.page) ? Number(params.page) : 1;
@@ -45,6 +62,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     {params.archived === '1' && <p role="status">Listing archived.</p>}
     <nav className="atlas-link-row" aria-label="Catalog editor">
       <Link href="/admin/">All listings</Link><Link href="/admin/?stale=1">Stale listings</Link>
+      {allowEditorial && <Link href="/admin/?review=1">Research review</Link>}
       <Link href="/admin/?new=1">Create listing</Link><Link href="/admin/?import=1">Import JSON</Link>
     </nav>
     {edit.success && !current && <p role="status">Listing unavailable.</p>}
@@ -52,6 +70,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <h2 className="atlas-tool-heading"><ToolIcon slug={current.slug} name={current.name} provider={current.provider.name} size={32} /><span>Edit {current.name}</span></h2>
       <p>Update the dated evidence alongside claims. Set a guide’s <code>published</code> field to publish it with the listing.</p>
       <CatalogEditor key={JSON.stringify(current)} mode="edit" target={current.slug} initial={JSON.stringify(current, null, 2)} />
+      <AgentResearch tool={current} />
       {current.status !== 'archived' && <ArchiveForm slug={current.slug} />}
     </div>}
     {params.new === '1' && <div className="atlas-panel">

@@ -19,7 +19,7 @@
     "test:live": "node scripts/test-live.mts",
     "catalog:batches": "node scripts/catalog-batches.mts",
     "catalog:review": "node scripts/catalog-review.mts",
-    "catalog:agent": "node --env-file=.env.local scripts/catalog-agent.mts"
+    "catalog:agent": "node --env-file-if-exists=.env.local scripts/catalog-agent.mts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
@@ -39,6 +39,7 @@
     "@types/react-dom": "19.3.0",
     "eslint": "10.16.0",
     "eslint-config-next": "16.4.6",
+    "parse5": "8.0.1",
     "supabase": "3.4.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"

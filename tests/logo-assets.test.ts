@@ -2,10 +2,14 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import seed from '@/data/atlas.json';
 import assets from '../docs/catalog-quality/logos.json';
-import { logoCandidates, logoFor } from '@/lib/atlas/logos';
+import { approvedResearchLogos, logoCandidates, logoFor } from '@/lib/atlas/logos';
 
 it('resolves brand assets from a sourced local inventory using safe static formats', () => {
   const approved = new Set(assets.assets.map(row => `/logos/${row.asset.includes(".") ? row.asset : `${row.asset}.svg`}`));
+  for (const item of Object.values(approvedResearchLogos)) {
+    expect(item.file).toMatch(/^research-[a-f0-9]{64}\.png$/);
+    approved.add('/logos/' + item.file);
+  }
   for (const tool of seed.tools.filter(tool => tool.status === 'published')) {
     for (const path of logoCandidates(tool.slug, tool.provider.name)) {
       expect(approved.has(path), tool.slug).toBe(true);

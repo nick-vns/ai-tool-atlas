@@ -57,8 +57,11 @@ if (import.meta.main) {
     }
     selectedTools = published.filter(tool => !selected.size || selected.has(tool.slug));
   }
-  const batches = splitCatalog(selectedTools);
-  const directory = selected.size ? 'out/atlas-import/targeted' : 'out/atlas-import';
+  await writeCatalogBatches(selectedTools, selected.size ? 'out/atlas-import/targeted' : 'out/atlas-import');
+}
+
+export async function writeCatalogBatches(tools: Listing[], directory: string) {
+  const batches = splitCatalog(tools);
   await mkdir(directory, { recursive: true });
   const paths: string[] = [];
   for (const [index, batch] of batches.entries()) {

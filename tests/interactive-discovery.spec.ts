@@ -72,3 +72,19 @@ test('a failed preview image leaves the product information available', async ({
   await expect(page.getByRole('heading', { name: 'Jupyter AI', exact: true })).toBeVisible();
   await expect(page.getByRole('img', { name: /JupyterLab launcher/ })).toHaveCount(0);
 });
+
+test('public product browsing uses stored catalog data without exposing research proposals', async ({ page, request }) => {
+  const paidRequests: string[] = [];
+  page.on('request', outgoing => {
+    if (new URL(outgoing.url()).hostname === 'api.openai.com') paidRequests.push(outgoing.url());
+  });
+  await page.goto('/tools/crewai/');
+  await expect(page.getByRole('heading', { name: 'CrewAI', exact: true })).toBeVisible();
+  await expect(page.getByText('AI research preview')).toHaveCount(0);
+  expect(paidRequests).toEqual([]);
+  expect((await request.get('/out/catalog-agent/ledger.sqlite')).status()).toBe(404);
+  expect((await request.get('/out/catalog-agent/editorial-v24.json')).status()).toBe(404);
+  await page.goto('/admin/?review=1');
+  await expect(page.getByRole('heading', { name: 'Consolidated research review' })).toHaveCount(0);
+  expect((await request.get('/out/catalog-agent/results-v2/crewai.json')).status()).toBe(404);
+});
