@@ -21,6 +21,17 @@ const productQueries: Readonly<Record<string, readonly string[]>> = {
 
 export function discoveryQuery(filters: Filters) {
   const key = filters.q.toLowerCase().trim().replace(/\s+/g, ' ');
+  // Match local repository work by deployment metadata. Requiring the word
+  // "local" in prose hides tools whose description already says "repository".
+  if (/^(?:(?:choose|find) (?:a )?)?coding agent for (?:a |my )?local (?:git )?(?:repo|repository)$/.test(key)) {
+    return {
+      slugs: undefined,
+      filters: {
+        ...filters, q: 'coding agent repository', category: filters.category ?? 'AI coding tools',
+        deployment: filters.deployment ?? 'Local',
+      } satisfies Filters,
+    };
+  }
   const slugs = Object.hasOwn(productQueries, key) ? productQueries[key] : undefined;
   const category = key === 'ai coding' ? 'AI coding tools' : key === 'ai research' ? 'Research tools' : undefined;
   const capability = key === 'image generation' ? 'Image generation' : key === 'video generation' ? 'Video generation' : undefined;

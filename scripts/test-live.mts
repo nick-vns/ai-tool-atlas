@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 import { approveListings, materialDigest, prepareApproval } from './catalog-approve.mts';
+import { listingSchema } from '../src/lib/atlas/schema.ts';
 import { createDraft } from '../src/lib/atlas/draft.ts';
 import { readCatalog, splitCatalog } from './catalog-batches.mts';
 
@@ -152,7 +153,18 @@ try {
   ] };
   const signed = { ...prepareApproval(testCatalog, review, [synthetic.slug]), humanReview: true, reviewedOn: day };
   const { catalog: approved } = approveListings(testCatalog, review, signed);
-  const upload = { payload: splitCatalog(approved.tools)[0]!, import_mode: true };
+  const publishedFixture = approved.tools[0]!;
+  const evidence = publishedFixture.sources[0]!;
+  const reviewedFixture = listingSchema.parse({
+    ...publishedFixture,
+    prices: [{ ...publishedFixture.prices[0]!, key: 'fixture-price', name: 'Fixture subscription',
+      pricing_type: 'subscription', scope: 'Application', amount: 12, currency: 'USD',
+      billing_interval: 'month', verified_at: day }],
+    sources: [...publishedFixture.sources, { ...evidence, pricing_key: 'fixture-price', source_type: 'pricing', fields: ['Price'] }],
+    guides: [{ slug: 'fixture-setup', title: 'Fixture setup', content: 'Reviewed fixture instructions.',
+      steps: ['Open the fixture.'], prerequisites: [], source_urls: [evidence.url], published: true }],
+  });
+  const upload = { payload: splitCatalog([reviewedFixture])[0]!, import_mode: true };
   const preview = await admin.rpc('save_atlas', { ...upload, dry_run: true });
   assert.ifError(preview.error);
   assert.equal(preview.data.created, 1);
@@ -168,12 +180,12 @@ try {
   const found = await visitor.rpc('search_atlas', { filters: { q: synthetic.name, category: 'AI apps' } });
   assert.ifError(found.error);
   assert.equal(found.data.tools[0]?.slug, synthetic.slug);
-  const detail = await visitor.from('atlas_listings').select('slug').eq('slug', synthetic.slug).single();
+  const detail = await visitor.from('atlas_listings').select('id, slug').eq('slug', synthetic.slug).single();
   assert.ifError(detail.error);
   assert.equal(detail.data.slug, synthetic.slug);
   const beforeRevision = await visitor.rpc('search_atlas', { filters: {} });
   assert.ifError(beforeRevision.error);
-  const revised = { ...approved.tools[0]!, summary: 'Reviewed revision smoke-test fixture.' };
+  const revised = { ...reviewedFixture, summary: 'Reviewed revision smoke-test fixture.' };
   const revisionPayload = { payload: [revised], import_mode: true };
   const revisionPreview = await admin.rpc('save_atlas', { ...revisionPayload, dry_run: true });
   assert.ifError(revisionPreview.error);
@@ -182,9 +194,12 @@ try {
   assert.ifError(revision.error);
   assert.equal(revision.data.created, 0);
   assert.equal(revision.data.updated, 1);
-  const revisedDetail = await visitor.from('atlas_listings').select('listing').eq('slug', synthetic.slug).single();
+  const revisedDetail = await visitor.from('atlas_listings').select('id, listing').eq('slug', synthetic.slug).single();
   assert.ifError(revisedDetail.error);
+  assert.equal(revisedDetail.data.id, detail.data.id);
   assert.equal(revisedDetail.data.listing.summary, revised.summary);
+  assert.deepEqual(revisedDetail.data.listing.prices, reviewedFixture.prices);
+  assert.deepEqual(revisedDetail.data.listing.guides, reviewedFixture.guides);
   const latestDirectory = await visitor.rpc('search_atlas', { filters: {} });
   assert.ifError(latestDirectory.error);
   assert.equal(latestDirectory.data.total, beforeRevision.data.total);

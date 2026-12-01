@@ -1,3 +1,5 @@
+import approved from '../../data/approved-research-logos.json' with { type: 'json' };
+
 const products: Readonly<Record<string, string>> = {
   "firecrawl": "firecrawl.png",
   "ollama": "ollama",
@@ -41,9 +43,18 @@ const providers: Readonly<Record<string, string>> = {
 };
 
 
+export const approvedResearchLogos = approved as Record<string, { file: string; kind: 'product-logo' | 'favicon' }>;
+export function logoKind(slug: string, provider?: string) {
+  if (Object.hasOwn(products, slug)) return 'product';
+  if (Object.hasOwn(approvedResearchLogos, slug)) return 'approved';
+  if (provider && Object.hasOwn(providers, provider.trim().toLowerCase())) return 'provider';
+  return 'initials';
+}
+
 export function logoCandidates(slug: string, provider?: string) {
   const key = provider?.trim().toLowerCase() ?? '';
-  const product = Object.hasOwn(products, slug) ? products[slug] : undefined;
+  const installed = Object.hasOwn(approvedResearchLogos, slug) ? approvedResearchLogos[slug]?.file : undefined;
+  const product = Object.hasOwn(products, slug) ? products[slug] : installed;
   const company = Object.hasOwn(providers, key) ? providers[key] : undefined;
   return [...new Set([product, company])].flatMap(file => file ? [`/logos/${file.includes(".") ? file : `${file}.svg`}`] : []);
 }

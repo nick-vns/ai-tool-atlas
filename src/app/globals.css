@@ -1307,6 +1307,18 @@ input:-webkit-autofill {
   max-width: 26rem;
 }
 
+.atlas-admin .atlas-editorial-confirm {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .5rem;
+}
+.atlas-editorial-confirm input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin-top: .15rem;
+  accent-color: var(--accent);
+}
+
 .atlas-admin .atlas-panel {
   margin: 1rem 0;
 }
