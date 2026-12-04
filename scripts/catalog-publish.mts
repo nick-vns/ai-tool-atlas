@@ -444,6 +444,60 @@ export function enrich(
       ),
     );
   }
+
+  // Publish a source-backed getting-started guide.
+  // Existing guides must never be overwritten automatically.
+  const guide = checked.getting_started;
+
+  const guideSlug = "ai-getting-started";
+  const guideField = `guide:${guideSlug}`;
+
+  if (
+    guide &&
+    !next.guides.some((item) => item.published) &&
+    !next.guides.some((item) => item.slug === guideSlug) &&
+    isDeepStrictEqual(next.guides, base.guides)
+  ) {
+    const claims = [
+      guide.overview,
+      ...guide.prerequisites,
+      ...guide.steps,
+      guide.verification,
+    ];
+
+    const sources = evidence(
+      claims.flatMap((item) => item.evidence),
+      guideField,
+    );
+
+    if (sources.length) {
+      const newGuide: Listing["guides"][number] = {
+        slug: guideSlug,
+        title: "Getting started",
+        content: guide.overview.text.trim(),
+        prerequisites: guide.prerequisites.map((item) => item.text.trim()),
+        steps: [
+          ...guide.steps.map((item) => item.text.trim()),
+          `Verify success: ${guide.verification.text.trim()}`,
+        ],
+        source_urls: unique(sources.map((source) => source.url)),
+        published: true,
+      };
+
+      stage(
+        guideField,
+        {
+          ...next,
+          sources: [...next.sources],
+          guides: [...next.guides, newGuide],
+        },
+        sources,
+      );
+    } else {
+      skipped.push(guideField + ": missing fresh official evidence");
+    }
+  }
+
   // Do not replace an existing price, even an automated one, without a dedicated refresh policy.
   for (const item of checked.pricing) {
     const doc = byId.get(item.evidence.sourceId);
