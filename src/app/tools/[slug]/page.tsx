@@ -39,6 +39,17 @@ export default async function ToolPage({ params }: Props) {
     tool.restrictions,
   );
   const hasGuides = tool.guides.some((guide) => guide.published);
+  const automatedSources = tool.sources.filter(
+    (source) =>
+      !source.manually_verified &&
+      source.fields.includes("AI source checked") &&
+      source.fields.includes("description"),
+  );
+
+  const researchDate = automatedSources
+    .flatMap((source) => (source.checked_at ? [source.checked_at] : []))
+    .sort()
+    .at(-1);
   const related = await getRelatedListings(tool).catch(() => []);
   return (
     <article className="atlas-page">
@@ -88,14 +99,40 @@ export default async function ToolPage({ params }: Props) {
           <dd>{flag(tool.open_source)}</dd>
         </div>
         <div>
-          <dt>Last verified</dt>
+          <dt>Last manual verification</dt>
           <dd>{tool.verified_at ?? "Not verified"}</dd>
         </div>
       </dl>
       {description && (
         <section className="atlas-content-section">
           <h2>What it does</h2>
+
+          {automatedSources.length > 0 && (
+            <p className="atlas-meta">
+              AI-researched · Official sources checked
+              {researchDate ? ` · ${researchDate}` : ""}
+              {" · Not manually verified"}
+            </p>
+          )}
+
           <p>{description}</p>
+
+          {automatedSources.length > 0 && (
+            <div className="atlas-link-row">
+              {[...new Set(automatedSources.map((source) => source.url))].map(
+                (url, index) => (
+                  <a
+                    key={url}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Official source {index + 1} ↗
+                  </a>
+                ),
+              )}
+            </div>
+          )}
         </section>
       )}
       <section className="atlas-content-section">
@@ -176,12 +213,13 @@ export default async function ToolPage({ params }: Props) {
                 </span>
               )}
               <div className="atlas-meta">
-                Checked {source.checked_at ?? "date unknown"} ·{" "}
                 {source.manually_verified
                   ? `Manually verified ${source.verified_at}`
-                  : source.verified_at
-                    ? `Verified ${source.verified_at} · Automated`
-                    : "Not verified"}
+                  : source.fields.includes("AI source checked")
+                    ? "AI-researched · Source checked · Not manually verified"
+                    : source.verified_at
+                      ? `Verified ${source.verified_at} · Automated`
+                      : "Not verified"}
               </div>
             </li>
           ))}

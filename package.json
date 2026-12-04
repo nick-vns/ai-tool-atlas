@@ -19,7 +19,8 @@
     "test:live": "node scripts/test-live.mts",
     "catalog:batches": "node scripts/catalog-batches.mts",
     "catalog:review": "node scripts/catalog-review.mts",
-    "catalog:agent": "node --env-file-if-exists=.env.local scripts/catalog-agent.mts"
+    "catalog:agent": "node --env-file-if-exists=.env.local scripts/catalog-agent.mts",
+    "catalog:sync": "node --env-file-if-exists=.env.local scripts/catalog-agent-sync.mts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

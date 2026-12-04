@@ -809,7 +809,12 @@
       "slug": "crewai",
       "name": "CrewAI",
       "summary": "Organize agents into crews and coordinate execution using flows.",
-      "description": "Organize agents into crews and coordinate execution using flows. Framework and managed deployment costs are separate.",
+      "description": "CrewAI centers on two building blocks: Flows, which provide structured, event-driven workflow control, and Crews, which are teams of autonomous agents that collaborate on tasks. The docs describe agents, tasks, and crews as configurable through JSONC or code, with options for state, memory, tools, callbacks, and execution control. A separate CrewAI AMP offering adds managed infrastructure, Studio, observability, triggers, REST API access, and governance features for production deployments.",
+      "best_for": "Python developers dividing a process into role-based agents and coordinating it with a flow.",
+      "access_methods": [
+        "API",
+        "CLI"
+      ],
       "provider": {
         "name": "CrewAI",
         "website_url": "https://www.crewai.com"
@@ -873,14 +878,48 @@
           "verified_at": "2026-11-29",
           "verification_status": "verified",
           "manually_verified": true
+        },
+        {
+          "url": "https://docs.crewai.com/v1.15.47/en/concepts/crews",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-30",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://docs.crewai.com/v1.15.47/en/concepts/flows",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-30",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://docs-platform.crewai.com/platform/en/introduction",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-30",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
         }
       ],
-      "guides": [],
-      "best_for": "Python developers dividing a process into role-based agents and coordinating it with a flow.",
-      "access_methods": [
-        "API",
-        "CLI"
-      ]
+      "guides": []
     },
     {
       "slug": "aider",
@@ -14612,7 +14651,7 @@
       "slug": "graphite",
       "name": "Graphite",
       "summary": "Organize stacked pull requests and use AI review assistance on code changes.",
-      "description": "Organize stacked pull requests and use AI review assistance on code changes. Hosted integration depends on repository setup.",
+      "description": "Graphite provides a GitHub-centered workflow for creating, reviewing, and merging stacked pull requests. Graphite Chat is built into the PR page to provide context-aware AI feedback, suggested fixes, and commit actions without leaving the review flow.",
       "best_for": "Teams that split large changes into several dependent reviews.",
       "access_methods": [
         "Web"
@@ -14675,6 +14714,45 @@
           "verified_at": "2026-11-30",
           "verification_status": "verified",
           "manually_verified": true
+        },
+        {
+          "url": "https://graphite.com/docs/get-started",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://graphite.com/",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://graphite.com/features/chat",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
         }
       ],
       "guides": []
@@ -17214,7 +17292,7 @@
       "slug": "clipdrop",
       "name": "Clipdrop",
       "summary": "Upload images to remove backgrounds, clean up regions, or apply visual transformations.",
-      "description": "Upload images to remove backgrounds, clean up regions, or apply visual transformations. Check current access and credits for each individual tool.",
+      "description": "Clipdrop offers a set of AI-powered image tools for common editing tasks such as removing backgrounds, cleaning up pictures, upscaling, relighting, uncropping, and removing text. It includes both a web experience for individual use and an API-oriented offering for integration into other products.",
       "best_for": "Design teams doing quick asset cleanup before manual finishing.",
       "access_methods": [
         "Web"
@@ -17277,6 +17355,19 @@
           "verified_at": "2026-11-30",
           "verification_status": "verified",
           "manually_verified": true
+        },
+        {
+          "url": "https://clipdrop.co/",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
         }
       ],
       "guides": []
@@ -18481,7 +18572,7 @@
       "slug": "capcut",
       "name": "CapCut",
       "summary": "Import footage into an editor that offers timeline edits, captions and AI-assisted refinements.",
-      "description": "Import footage into an editor that offers timeline edits, captions and AI-assisted refinements. Feature availability and export terms can vary by platform and region.",
+      "description": "CapCut Desktop is downloadable video editing software for Mac and PC, and it is presented as an AI-powered editor for creating and refining videos. CapCut is positioned for creators making social video content, with examples focused on YouTube, Instagram, TikTok, templates, and quick editing workflows.",
       "best_for": "Creators preparing social videos from existing recordings.",
       "access_methods": [
         "Desktop",
@@ -18548,6 +18639,32 @@
           "verified_at": "2026-11-30",
           "verification_status": "verified",
           "manually_verified": true
+        },
+        {
+          "url": "https://www.capcut.com/tools/desktop-video-editor",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://www.capcut.com/",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
         }
       ],
       "guides": []
@@ -20223,7 +20340,7 @@
       "slug": "beautiful-ai",
       "name": "Beautiful.ai",
       "summary": "Create a presentation with AI drafting and templates that adapt slide layouts as content changes.",
-      "description": "Create a presentation with AI drafting and templates that adapt slide layouts as content changes. Template flexibility and exports depend on plan.",
+      "description": "Its Smart Slides realign, resize, and animate content automatically, and the platform offers more than 300 Smart Slide layouts plus data slides, charts, graphs, timelines, and diagrams. The product supports collaboration, secure sharing, and export to PDF and PowerPoint, with brand kits and shared themes to keep presentations consistent across a company.",
       "best_for": "Presenters who need consistent slides without manual layout on every page.",
       "access_methods": [
         "Web"
@@ -20286,6 +20403,32 @@
           "verified_at": "2026-11-30",
           "verification_status": "verified",
           "manually_verified": true
+        },
+        {
+          "url": "https://www.beautiful.ai/",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://www.beautiful.ai/brand-controls-themes",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
         }
       ],
       "guides": []
