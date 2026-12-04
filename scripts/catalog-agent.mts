@@ -1123,7 +1123,9 @@ async function main() {
             JSON.stringify([
               model,
               baseline,
-              "v22",
+              "v23",
+              config.output,
+              [...preflight.requested].sort(),
               ...collected.documents.map((doc) => doc.id).sort(),
             ]),
           );

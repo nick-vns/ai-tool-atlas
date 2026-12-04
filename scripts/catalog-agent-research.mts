@@ -415,6 +415,31 @@ response format.
 Prioritize complete descriptions and pricing
 over optional fields when approaching the
 output limit.
+
+RESPONSE EFFICIENCY
+
+Return concise but informative structured data.
+
+For descriptions, prioritize 3–5 factual sentences
+covering functionality, workflow and practical use.
+
+Use one supporting citation per sentence whenever
+one citation is sufficient.
+
+Limit capabilities to 5 important entries.
+Limit prerequisites to 4 important entries.
+Limit limitations to 4 important entries.
+Limit integrations to 3 important entries.
+
+Keep pricing plans distinct and concise.
+Do not omit billing commitments, currency,
+seat requirements or usage units.
+
+Use null or empty arrays for unsupported fields.
+Avoid repeating information across fields.
+
+Return a complete valid JSON response rather
+than an overly detailed incomplete response.
 `;
 
 export function prepareResearchRequest(
@@ -499,6 +524,18 @@ export async function analyze(
   const result = z
     .object({
       status: z.string(),
+      incomplete_details: z
+        .object({
+          reason: z.string().optional(),
+        })
+        .nullish(),
+
+      error: z
+        .object({
+          code: z.string().optional(),
+          message: z.string().optional(),
+        })
+        .nullish(),
       output: z.array(
         z.object({
           type: z.string(),
@@ -523,8 +560,16 @@ export async function analyze(
       output: result.usage.output_tokens,
       tools: result.output.filter((item) => item.type.endsWith("_call")).length,
     });
-  if (result.status !== "completed")
-    throw new Error("Research response was incomplete");
+  if (result.status !== "completed") {
+    const reason =
+      result.incomplete_details?.reason ?? result.error?.code ?? "unknown";
+
+    throw new Error(
+      `Research response ${result.status}: ${reason}. ` +
+        `Output tokens: ${result.usage?.output_tokens ?? "unknown"}. ` +
+        `Configured limit: ${config.output}.`,
+    );
+  }
   const content = result.output
     .filter((item) => item.type === "message")
     .flatMap((item) => item.content ?? [])
