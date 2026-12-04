@@ -16,6 +16,8 @@ const signals = {
   pricing: /pricing|subscription|billing|per.month|per.token/i,
   limitations: /limitations|constraints|rate.limit|restrictions/i,
   assets: /brand|press|media|logo|screenshots/i,
+  getting_started:
+    /quick.?start|getting.started|install|setup|tutorial|first.request/i,
 };
 export type ResearchField = keyof typeof signals;
 export const copyFields = ["summary", "description", "best_for"] as const;
@@ -45,7 +47,13 @@ export function linkPriority(url: URL, fields: readonly ResearchField[]) {
     (score, field) =>
       score +
       Number(signals[field].test(url.pathname)) *
-        (["pricing", "license", "prerequisites", "api"].includes(field)
+        ([
+          "pricing",
+          "license",
+          "prerequisites",
+          "api",
+          "getting_started",
+        ].includes(field)
           ? 4
           : 1),
     0,
@@ -86,6 +94,7 @@ export function assessCoverage(
     limitations:
       tool.restrictions.length > 0 && reviewed(/restrictions|limitations/i),
     assets: !!logoFor(tool.slug, tool.provider.name),
+    getting_started: tool.guides.some((guide) => guide.published),
   };
   // The preflight is a retrieval heuristic. Claim validation and human review follow.
   const named = documents.filter((doc) =>

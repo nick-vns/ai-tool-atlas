@@ -151,12 +151,39 @@ try {
     notes: null,
     verified_at: day,
   };
+  const guideUrl = "https://example.com/quickstart";
+
+  const guideSource = {
+    url: guideUrl,
+    source_type: "documentation" as const,
+    fields: ["guide:ai-getting-started", "AI source checked"],
+    pricing_key: null,
+    checked_at: day,
+    verified_at: null,
+    verification_status: "unverified" as const,
+    manually_verified: false,
+  };
+
+  const syntheticGuide = {
+    slug: "ai-getting-started",
+    title: "Synthetic getting-started guide",
+    content: "A disposable database test guide.",
+    prerequisites: ["Prepare the test environment."],
+    steps: [
+      "Configure the synthetic test product.",
+      "Verify the synthetic result.",
+    ],
+    source_urls: [guideUrl],
+    published: true,
+  };
   const updated = listingSchema.parse({
     ...listing,
     description: "Synthetic test: automatically updated detailed description.",
     prices: [...listing.prices, price],
+    guides: [...listing.guides, syntheticGuide],
     sources: [
       ...listing.sources,
+      guideSource,
       {
         ...source,
         pricing_key: price.key,
@@ -205,6 +232,25 @@ try {
     ),
     sources: updated.sources.filter((s) => s.pricing_key !== price.key),
   };
+  const unsupportedGuide = {
+    ...updated,
+    sources: updated.sources.filter((source) => source.url !== guideUrl),
+  };
+
+  assert.equal(listingSchema.safeParse(unsupportedGuide).success, false);
+
+  assert.ok(
+    (
+      await admin.rpc("publish_atlas_research", {
+        expected: [after.listing],
+        payload: [unsupportedGuide],
+        dry_run: false,
+      })
+    ).error,
+    "Unsupported published guide accepted",
+  );
+
+  assert.ok(same(listingSchema.parse((await read()).listing), updated));
   assert.ok(
     (
       await admin.rpc("publish_atlas_research", {

@@ -745,3 +745,87 @@ test("installing a reviewed raster logo safely updates the registry and reuses t
     ),
   ).rejects.toThrow("bytes changed");
 });
+
+test("validates complete source-backed getting-started guides", () => {
+  const setupExcerpt = `${product.name} allows users to create an account and configure an API key before submitting a first request and checking the returned response.`;
+
+  const documentHash = hash(setupExcerpt);
+
+  const setupDoc = {
+    ...document,
+    title: product.name + " quick start",
+    excerpt: setupExcerpt,
+    hash: documentHash,
+    id: hash(document.url + "\n" + documentHash),
+  };
+
+  const evidence = [
+    {
+      sourceId: setupDoc.id,
+      excerpt: setupExcerpt,
+    },
+  ];
+
+  const guide = {
+    overview: {
+      text: "Configure the service and submit a first request.",
+      evidence,
+    },
+    prerequisites: [
+      {
+        text: "Create an account and obtain an API key.",
+        evidence,
+      },
+    ],
+    steps: [
+      {
+        text: "Configure the API key for the service.",
+        evidence,
+      },
+      {
+        text: "Submit a first request to the service.",
+        evidence,
+      },
+    ],
+    verification: {
+      text: "Inspect the returned response.",
+      evidence,
+    },
+  };
+
+  const accepted = validateResearch(
+    product,
+    {
+      ...proposed,
+      getting_started: guide,
+    },
+    [setupDoc],
+  );
+
+  expect(accepted.getting_started).toEqual(guide);
+
+  const rejected = validateResearch(
+    product,
+    {
+      ...proposed,
+      getting_started: {
+        ...guide,
+        steps: [
+          guide.steps[0],
+          {
+            text: "Execute an unsupported installation step.",
+            evidence: [
+              {
+                sourceId: "missing-source",
+                excerpt: setupExcerpt,
+              },
+            ],
+          },
+        ],
+      },
+    },
+    [setupDoc],
+  );
+
+  expect(rejected.getting_started).toBeNull();
+});

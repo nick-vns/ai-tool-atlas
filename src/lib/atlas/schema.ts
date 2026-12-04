@@ -323,14 +323,21 @@ export const listingSchema = z
         guide.published &&
         !guide.source_urls.every((url) =>
           tool.sources.some(
-            (source) => source.url === url && source.manually_verified,
+            (source) =>
+              source.url === url &&
+              (guide.slug === "ai-getting-started"
+                ? source.pricing_key === null &&
+                  source.source_type === "documentation" &&
+                  !!source.checked_at &&
+                  !source.manually_verified &&
+                  source.fields.includes("AI source checked") &&
+                  source.fields.includes(`guide:${guide.slug}`)
+                : source.manually_verified),
           ),
         )
-      )
-        issue(
-          "guides",
-          "Published guides require manually verified sources on the listing",
-        );
+      ) {
+        issue("guides", "Published guides require matching source evidence");
+      }
     }
   });
 

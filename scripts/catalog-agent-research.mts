@@ -15,6 +15,12 @@ import {
 const citation = z.strictObject({ sourceId: z.string(), excerpt: z.string() });
 const claim = z.strictObject({ text: z.string(), evidence: z.array(citation) });
 const sentence = claim.extend({ field: z.literal("description") });
+const gettingStartedSchema = z.strictObject({
+  overview: claim,
+  prerequisites: z.array(claim),
+  steps: z.array(claim),
+  verification: claim,
+});
 const amount = z.number().nullable();
 const optional = z.string().nullable();
 export class ResearchConfigurationError extends Error {}
@@ -62,11 +68,15 @@ export const researchSchema = z.strictObject({
   ),
   unresolved: z.array(z.string()),
   descriptionClaims: z.array(sentence).optional(),
+  getting_started: gettingStartedSchema.nullable().optional(),
 });
 
 export const responseSchema = researchSchema
   .omit({ descriptionClaims: true })
-  .extend({ description: z.array(sentence) });
+  .extend({
+    description: z.array(sentence),
+    getting_started: gettingStartedSchema.nullable(),
+  });
 
 export const documentSchema = z.strictObject({
   id: z.string().regex(/^[a-f0-9]{64}$/),
@@ -176,8 +186,39 @@ export function validateResearch(
       .startsWith(
         compact(proposed.summary?.text ?? tool.summary).toLowerCase(),
       );
+  const guide = proposed.getting_started;
+
+  const guideClaims = guide
+    ? [
+        guide.overview,
+        ...guide.prerequisites,
+        ...guide.steps,
+        guide.verification,
+      ]
+    : [];
+
+  const plainInstruction = (text: string) =>
+    !/[\r\n`<>]|https?:\/\//i.test(text) &&
+    !/\b(?:sudo|chmod|chown|curl|wget|rm\s+-|bash\s+-|powershell)\b/i.test(
+      text,
+    );
+
+  const acceptedGuide =
+    guide &&
+    guide.prerequisites.length <= 4 &&
+    guide.steps.length >= 2 &&
+    guide.steps.length <= 6 &&
+    guide.prerequisites.every((entry) => valid(entry, 180)) &&
+    guideClaims.every(
+      (entry) => valid(entry, 350) && plainInstruction(entry.text),
+    )
+      ? guide
+      : null;
   const accepted = {
     ...proposed,
+    ...(proposed.getting_started !== undefined
+      ? { getting_started: acceptedGuide }
+      : {}),
     summary: valid(proposed.summary) ? proposed.summary : null,
     ...(distinct ? { descriptionClaims: distinct } : {}),
     description: distinct
@@ -440,6 +481,47 @@ Avoid repeating information across fields.
 
 Return a complete valid JSON response rather
 than an overly detailed incomplete response.
+
+GETTING STARTED AND IMPLEMENTATION KNOWLEDGE
+
+When getting_started is requested, produce a concise,
+practical guide using only the supplied official
+documentation.
+
+Include:
+- A short explanation of the intended workflow.
+- Up to four documented prerequisites.
+- Two to six ordered getting-started steps.
+- A documented way to verify successful setup.
+
+Every field and individual step must have supporting
+source evidence.
+
+For web applications, explain registration, configuration,
+initial usage and how to obtain the first result.
+
+For API services, explain account setup, API access,
+authentication requirements and the first test request.
+
+For local applications and frameworks, explain supported
+environments, dependencies, installation and initial usage.
+
+Use plain-language instructions only. Do not generate
+executable shell commands, code, credentials or download
+URLs in this version.
+
+Direct users to official documentation for exact commands.
+
+Do not invent operating system support, hardware
+requirements, configuration settings or features.
+
+Never claim that installation has been tested.
+
+Return null when sufficient evidence for a complete
+getting-started guide is unavailable.
+
+Prioritize requested fields and avoid unnecessary
+repetition to remain within the output allowance.
 `;
 
 export function prepareResearchRequest(
@@ -584,6 +666,9 @@ export async function analyze(
     description: null,
     descriptionClaims: description,
   };
+  if (!requested.includes("getting_started")) {
+    proposed.getting_started = null;
+  }
   for (const field of ["summary", "best_for", "api", "license"] as const) {
     if (!requested.includes(field)) proposed[field] = null;
   }
