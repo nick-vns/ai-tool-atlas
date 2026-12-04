@@ -835,7 +835,9 @@
       "capabilities": [
         "Orchestration"
       ],
-      "integrations": [],
+      "integrations": [
+        "Agents can connect to external APIs, databases, and local tools."
+      ],
       "prerequisites": [
         "Install the framework and configure a model provider."
       ],
@@ -910,6 +912,19 @@
           "source_type": "documentation",
           "fields": [
             "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-11-30",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://docs.crewai.com/v1.15.47/en/introduction",
+          "source_type": "documentation",
+          "fields": [
+            "integrations",
             "AI source checked"
           ],
           "pricing_key": null,
@@ -13988,7 +14003,8 @@
       ],
       "integrations": [],
       "prerequisites": [
-        "Check account, platform and regional requirements at the official product link."
+        "Users need to install the Amazon Q Developer extension or plugin for their editor or command line environment before using it.",
+        "Authentication requires either a Builder ID or IAM Identity Center sign-in."
       ],
       "restrictions": [
         "Feature availability varies by IDE, region and plan."
@@ -14024,6 +14040,19 @@
           "verified_at": "2026-11-30",
           "verification_status": "verified",
           "manually_verified": true
+        },
+        {
+          "url": "https://aws.amazon.com/q/developer/getting-started/?p=qdev&z=subnav&loc=13",
+          "source_type": "documentation",
+          "fields": [
+            "prerequisites",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
         }
       ],
       "guides": []
@@ -14678,10 +14707,12 @@
       ],
       "integrations": [],
       "prerequisites": [
-        "Check account, platform and regional requirements at the official product link."
+        "Using the CLI requires authenticating it with a GitHub account.",
+        "The CLI needs git 2.38.0 or newer, and Graphite says it ships standalone binaries via Homebrew for MacOS and Linux."
       ],
       "restrictions": [
-        "Hosted integration depends on repository setup."
+        "Hosted integration depends on repository setup.",
+        "Graphite warns that most commands will not work on older Git versions if the version requirement is bypassed."
       ],
       "prices": [
         {
@@ -14746,6 +14777,32 @@
           "source_type": "documentation",
           "fields": [
             "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://graphite.com/docs/install-the-cli",
+          "source_type": "documentation",
+          "fields": [
+            "prerequisites",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://graphite.com/docs/install-the-cli",
+          "source_type": "documentation",
+          "fields": [
+            "restrictions",
             "AI source checked"
           ],
           "pricing_key": null,
@@ -17319,7 +17376,7 @@
       ],
       "integrations": [],
       "prerequisites": [
-        "Check account, platform and regional requirements at the official product link."
+        "To use the background-removal web flow, upload an image on the Clipdrop site."
       ],
       "restrictions": [
         "Check current access and credits for each individual tool."
@@ -17361,6 +17418,19 @@
           "source_type": "documentation",
           "fields": [
             "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://clipdrop.co/",
+          "source_type": "documentation",
+          "fields": [
+            "prerequisites",
             "AI source checked"
           ],
           "pricing_key": null,
@@ -19238,13 +19308,16 @@
         "Check account, platform and regional requirements at the official product link."
       ],
       "restrictions": [
-        "Rights and formats depend on the subscription."
+        "Rights and formats depend on the subscription.",
+        "The Free plan is limited to non-commercial use, requires credit to AIVA, includes 3 downloads per month, and caps track duration at 3 minutes.",
+        "The Standard plan allows only limited monetization and is restricted to YouTube, Twitch, Tik Tok and Instagram.",
+        "The Pro plan removes monetization limits, but the excerpt does not state every usage restriction beyond its plan description."
       ],
       "prices": [
         {
-          "key": "review",
-          "name": "Pricing pending review",
-          "pricing_type": "unknown",
+          "key": "free-forever",
+          "name": "Free Forever",
+          "pricing_type": "free",
           "scope": "Application",
           "currency": null,
           "region": null,
@@ -19252,11 +19325,45 @@
           "billing_interval": null,
           "usage_unit": null,
           "usage_rate": null,
-          "free_tier": false,
+          "free_tier": true,
           "credits": null,
           "limits": null,
           "notes": null,
-          "verified_at": null
+          "verified_at": "2026-12-01"
+        },
+        {
+          "key": "standard-annually",
+          "name": "Standard Annually",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "EUR",
+          "region": null,
+          "amount": 11,
+          "billing_interval": "month (billed annually)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Monthly equivalent; VAT is additional.",
+          "verified_at": "2026-12-01"
+        },
+        {
+          "key": "pro-annually",
+          "name": "Pro Annually",
+          "pricing_type": "subscription",
+          "scope": "Application",
+          "currency": "EUR",
+          "region": null,
+          "amount": 33,
+          "billing_interval": "month (billed annually)",
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": "Monthly equivalent; VAT is additional.",
+          "verified_at": "2026-12-01"
         }
       ],
       "sources": [
@@ -19271,6 +19378,58 @@
           "verified_at": "2026-11-30",
           "verification_status": "verified",
           "manually_verified": true
+        },
+        {
+          "url": "https://www.aiva.ai/",
+          "source_type": "documentation",
+          "fields": [
+            "restrictions",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://www.aiva.ai/",
+          "source_type": "pricing",
+          "fields": [
+            "pricing",
+            "AI source checked"
+          ],
+          "pricing_key": "free-forever",
+          "checked_at": "2026-12-01",
+          "verified_at": "2026-12-01",
+          "verification_status": "verified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://www.aiva.ai/",
+          "source_type": "pricing",
+          "fields": [
+            "pricing",
+            "AI source checked"
+          ],
+          "pricing_key": "standard-annually",
+          "checked_at": "2026-12-01",
+          "verified_at": "2026-12-01",
+          "verification_status": "verified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://www.aiva.ai/",
+          "source_type": "pricing",
+          "fields": [
+            "pricing",
+            "AI source checked"
+          ],
+          "pricing_key": "pro-annually",
+          "checked_at": "2026-12-01",
+          "verified_at": "2026-12-01",
+          "verification_status": "verified",
+          "manually_verified": false
         }
       ],
       "guides": []
@@ -20389,6 +20548,23 @@
           "limits": null,
           "notes": null,
           "verified_at": null
+        },
+        {
+          "key": "enterprise-quote",
+          "name": "Enterprise",
+          "pricing_type": "enterprise quote",
+          "scope": "Application",
+          "currency": null,
+          "region": null,
+          "amount": null,
+          "billing_interval": null,
+          "usage_unit": null,
+          "usage_rate": null,
+          "free_tier": false,
+          "credits": null,
+          "limits": null,
+          "notes": null,
+          "verified_at": "2026-12-01"
         }
       ],
       "sources": [
@@ -20428,6 +20604,19 @@
           "checked_at": "2026-12-01",
           "verified_at": null,
           "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://www.beautiful.ai/pricing",
+          "source_type": "pricing",
+          "fields": [
+            "pricing",
+            "AI source checked"
+          ],
+          "pricing_key": "enterprise-quote",
+          "checked_at": "2026-12-01",
+          "verified_at": "2026-12-01",
+          "verification_status": "verified",
           "manually_verified": false
         }
       ],
@@ -31795,7 +31984,9 @@
       ],
       "integrations": [],
       "prerequisites": [
-        "Check account, platform and regional requirements at the official product link."
+        "Users need to enter design criteria for the project, including minimum and maximum net areas, minimum room dimensions, heights, and vertical communications specifications.",
+        "Users model the project in 2D and 3D, including above-ground and below-ground buildings and parkings, before the automated design process runs.",
+        "A project location can be defined by importing an area from OpenStreetMap, with roads, terrain elevation points, and vegetation available for context."
       ],
       "restrictions": [
         "Check supported building types, jurisdictions and export formats."
@@ -31831,6 +32022,19 @@
           "verified_at": "2026-11-30",
           "verification_status": "verified",
           "manually_verified": true
+        },
+        {
+          "url": "https://architechtures.com/en",
+          "source_type": "documentation",
+          "fields": [
+            "prerequisites",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
         }
       ],
       "guides": []
