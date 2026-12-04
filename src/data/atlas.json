@@ -25670,7 +25670,7 @@
       "name": "Helicone",
       "summary": "Record model call metadata and inspect application usage and latency.",
       "description": "Record model call metadata and inspect application usage and latency. Check tracing methods and handling of prompt contents.",
-      "best_for": "Teams monitoring latency and spend across model requests.",
+      "best_for": "Developers who want to route LLM calls through a single OpenAI-compatible gateway, log requests automatically, and switch among many model providers without managing separate API keys.",
       "access_methods": [
         "Web"
       ],
@@ -25696,7 +25696,8 @@
       ],
       "integrations": [],
       "prerequisites": [
-        "Check account, platform and regional requirements at the official product link."
+        "Users need to sign up, complete the onboarding flow, and generate a Helicone API key from API Keys.",
+        "Users can use the OpenAI SDK or cURL against the AI Gateway endpoint."
       ],
       "restrictions": [
         "Check tracing methods and handling of prompt contents."
@@ -25732,6 +25733,32 @@
           "verified_at": "2026-11-30",
           "verification_status": "verified",
           "manually_verified": true
+        },
+        {
+          "url": "https://docs.helicone.ai/getting-started/quick-start",
+          "source_type": "documentation",
+          "fields": [
+            "best_for",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://docs.helicone.ai/getting-started/quick-start",
+          "source_type": "documentation",
+          "fields": [
+            "prerequisites",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
         }
       ],
       "guides": []
