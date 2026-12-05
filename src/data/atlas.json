@@ -722,6 +722,12 @@
       "name": "OpenAI Agents SDK",
       "summary": "Build Python agents with tools, handoffs, and tracing.",
       "description": "Build Python agents with tools, handoffs, and tracing. Model calls may incur API charges.",
+      "best_for": "Python developers building an agent that delegates work to another agent and records traces.",
+      "access_methods": [
+        "API",
+        "CLI",
+        "Web"
+      ],
       "provider": {
         "name": "OpenAI",
         "website_url": "https://openai.com"
@@ -797,13 +803,22 @@
           "verified_at": "2026-11-29",
           "verification_status": "verified",
           "manually_verified": true
+        },
+        {
+          "url": "https://openai.github.io/openai-agents-python/quickstart/",
+          "source_type": "documentation",
+          "fields": [
+            "access_methods",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-05",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
         }
       ],
-      "guides": [],
-      "best_for": "Python developers building an agent that delegates work to another agent and records traces.",
-      "access_methods": [
-        "API"
-      ]
+      "guides": []
     },
     {
       "slug": "crewai",

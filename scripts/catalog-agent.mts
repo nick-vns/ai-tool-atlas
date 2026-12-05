@@ -239,6 +239,7 @@ export function reviewEntry(
   tool: Listing,
   result: Result,
   otherDescriptions = new Set<string>(),
+  allowDescriptionSupplement = false,
 ) {
   if (
     tool.status !== "published" ||
@@ -295,9 +296,19 @@ export function reviewEntry(
           label,
         ),
       );
+    const independentlyReviewedFields =
+      reviewedFields.length > 0 &&
+      reviewedFields.every((label) =>
+        /^(summary|capabilities|prerequisites|restrictions|deployment|api availability|open source|license|access methods|product identity and proposed capabilities)$/i.test(
+          label.trim(),
+        ),
+      );
+
     const emptyDetail =
       field === "description" &&
-      (identityOnly || crewPilotEvidence) &&
+      (identityOnly ||
+        crewPilotEvidence ||
+        (allowDescriptionSupplement && independentlyReviewedFields)) &&
       !detailDescription(tool.summary, tool.description, tool.restrictions);
     if (
       field === "description" &&
@@ -1123,7 +1134,7 @@ async function main() {
             JSON.stringify([
               model,
               baseline,
-              "v25",
+              "v27",
               config.output,
               [...preflight.requested].sort(),
               ...collected.documents.map((doc) => doc.id).sort(),
@@ -1159,9 +1170,36 @@ async function main() {
               research,
             }),
           );
-          console.log(
-            `${slug}: ${research.description ? "description collected" : "description unresolved"}, ${research.pricing.length} pricing observations`,
-          );
+          console.log(`\nRESEARCH COMPLETE: ${slug}`);
+
+          console.table({
+            description: research.description ? "Collected" : "Unresolved",
+
+            bestFor: research.best_for ? "Collected" : "Unresolved",
+
+            pricingPlans: research.pricing.length,
+            capabilities: research.capabilities.length,
+            prerequisites: research.prerequisites.length,
+            limitations: research.limitations.length,
+            integrations: research.integrations.length,
+            deployment: research.deployment.length,
+
+            accessMethods: research.access?.length ?? 0,
+
+            api: research.api ? "Evidence collected" : "Unresolved",
+
+            license: research.license ? "Evidence collected" : "Unresolved",
+
+            setupGuide: research.getting_started ? "Collected" : "Unresolved",
+
+            unresolvedItems: research.unresolved.length,
+          });
+
+          console.log("Requested fields:", preflight.requested);
+
+          if (research.unresolved.length) {
+            console.log("Unresolved research:", research.unresolved);
+          }
         } catch (error) {
           if (error instanceof DuplicateReservation) {
             console.log(`${slug}: identical request already reserved`);

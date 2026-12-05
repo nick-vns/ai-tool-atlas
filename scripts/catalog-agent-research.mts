@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { accessMethods, type Listing } from "../src/lib/atlas/schema.ts";
+import {
+  accessMethods,
+  capabilities,
+  deployments,
+  type Listing,
+} from "../src/lib/atlas/schema.ts";
 import {
   budgetConfig,
   maxRequestBytes,
@@ -159,6 +164,16 @@ export function validateResearch(
     entry.evidence.length > 0 &&
     entry.evidence.length <= 4 &&
     entry.evidence.every(supported);
+
+  const validLabel = (
+    entry: z.infer<typeof claim>,
+    allowed: readonly string[],
+  ) =>
+    allowed.includes(entry.text) &&
+    entry.evidence.length > 0 &&
+    entry.evidence.length <= 4 &&
+    entry.evidence.every(supported);
+
   const statements = proposed.descriptionClaims
     ?.filter((entry) => {
       const segments = [
@@ -221,11 +236,7 @@ export function validateResearch(
     ...(proposed.access !== undefined
       ? {
           access: proposed.access
-            .filter(
-              (entry) =>
-                valid(entry, 180) &&
-                (accessMethods as readonly string[]).includes(entry.text),
-            )
+            .filter((entry) => validLabel(entry, accessMethods))
             .slice(0, accessMethods.length),
         }
       : {}),
@@ -255,7 +266,7 @@ export function validateResearch(
         : null,
     best_for: valid(proposed.best_for) ? proposed.best_for : null,
     capabilities: proposed.capabilities
-      .filter((entry) => valid(entry, 180))
+      .filter((entry) => validLabel(entry, capabilities))
       .slice(0, 8),
     prerequisites: proposed.prerequisites
       .filter((entry) => valid(entry, 180))
@@ -264,8 +275,8 @@ export function validateResearch(
       .filter((entry) => valid(entry, 180))
       .slice(0, 12),
     deployment: proposed.deployment
-      .filter((entry) => valid(entry, 180))
-      .slice(0, 8),
+      .filter((entry) => validLabel(entry, deployments))
+      .slice(0, 3),
     integrations: proposed.integrations
       .filter((entry) => valid(entry, 180))
       .slice(0, 12),
@@ -587,6 +598,87 @@ Return null or empty arrays for unsupported information.
 
 Keep every technical claim supported by official
 source evidence.
+
+EXISTING CATALOG INFORMATION
+
+Existing catalog information is provided for context
+and duplicate detection only.
+
+It is not independent evidence.
+
+Focus on missing, incomplete or incorrect information.
+
+Do not return prerequisites, limitations, capabilities
+or integrations that merely paraphrase existing facts.
+
+Do not repeat known pricing plans unless additional
+source-supported information is available.
+
+Only use the official source documents as evidence
+for new claims.
+
+Prioritize useful information that improves the
+product's evaluation, setup or practical usage.
+
+STRICT OUTPUT REQUIREMENTS
+
+Summary:
+- Maximum 350 characters.
+- Prefer 1-2 concise sentences.
+- Maximum four evidence citations.
+
+Description:
+- Return 3-5 separate description entries.
+- Each entry must contain exactly ONE factual sentence.
+- Maximum 400 characters per sentence.
+- Never combine an entire paragraph into one entry.
+- Prefer one exact evidence excerpt per sentence.
+- The combined description must not repeat the summary.
+
+Best for:
+- Maximum 350 characters.
+- Identify concrete users and practical workflows.
+
+Capabilities:
+Use only these exact supported labels:
+${capabilities.join(", ")}.
+
+Deployment:
+Use only these exact supported labels:
+${deployments.join(", ")}.
+
+Access:
+Use only these exact supported labels:
+${accessMethods.join(", ")}.
+
+For prerequisites and limitations:
+- Maximum 180 characters per entry.
+- Avoid paraphrasing existing information.
+
+Evidence:
+- Every quotation must be an exact excerpt
+  from a supplied source document.
+- Each excerpt must contain 25-320 characters.
+- Do not shorten quotations below 25 characters.
+- Never fabricate or paraphrase quotations.
+
+Getting started:
+- Include an overview.
+- Include up to four prerequisites.
+- Include two to six ordered steps.
+- Include a documented verification step.
+- Provide supporting evidence for every entry.
+- Use plain-language instructions, not commands or URLs.
+
+Pricing:
+- A free registration process is not proof of
+  a permanent free pricing plan.
+- Missing pricing documentation must remain unresolved.
+
+Return null or empty arrays when supported information
+is unavailable.
+
+Do not return unrequested research fields.
 `;
 
 export function prepareResearchRequest(
@@ -619,6 +711,34 @@ export function prepareResearchRequest(
       product: tool.name,
       provider: tool.provider.name,
       requested,
+
+      existingInformation: {
+        summary: tool.summary,
+        description: tool.description,
+        bestFor: tool.best_for,
+        prerequisites: tool.prerequisites,
+        restrictions: tool.restrictions,
+        capabilities: tool.capabilities,
+        integrations: tool.integrations,
+        deployment: tool.deployment_options,
+        accessMethods: tool.access_methods,
+
+        apiAvailable: tool.api_available,
+        openSource: tool.open_source,
+
+        existingPricing: tool.prices.map((price) => ({
+          name: price.name,
+          type: price.pricing_type,
+          amount: price.amount,
+          currency: price.currency,
+          billingInterval: price.billing_interval,
+        })),
+
+        publishedGuides: tool.guides
+          .filter((guide) => guide.published)
+          .map((guide) => guide.title),
+      },
+
       documents,
     }),
   });
@@ -733,9 +853,10 @@ export async function analyze(
   };
   if (!requested.includes("getting_started")) {
     proposed.getting_started = null;
-    if (!requested.includes("access")) {
-      proposed.access = [];
-    }
+  }
+
+  if (!requested.includes("access")) {
+    proposed.access = [];
   }
   for (const field of ["summary", "best_for", "api", "license"] as const) {
     if (!requested.includes(field)) proposed[field] = null;
@@ -773,6 +894,8 @@ export async function analyze(
       "integrations",
       "pricing",
       "descriptionClaims",
+      "access",
+      "getting_started",
     ] as const) {
       const rawValue =
         field === "descriptionClaims" ? description : rest[field];

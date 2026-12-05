@@ -829,3 +829,192 @@ test("validates complete source-backed getting-started guides", () => {
 
   expect(rejected.getting_started).toBeNull();
 });
+
+test("filters access independently of getting-started research", async () => {
+  const ledger = openBudget(join(temporary(), "access-filter.sqlite"), limits);
+
+  const response = {
+    ...proposed,
+    description: [],
+    getting_started: null,
+    access: [
+      {
+        text: "API",
+        evidence: [cite],
+      },
+    ],
+  };
+
+  const mock = vi.fn(async () =>
+    Response.json({
+      status: "completed",
+      output: [
+        {
+          type: "message",
+          content: [
+            {
+              type: "output_text",
+              text: JSON.stringify(response),
+            },
+          ],
+        },
+      ],
+      usage: {
+        input_tokens: 1000,
+        input_tokens_details: {
+          cached_tokens: 0,
+        },
+        output_tokens: 100,
+      },
+    }),
+  ) as unknown as typeof fetch;
+
+  try {
+    const guideOnly = await analyze(
+      product,
+      [document],
+      "guide-only",
+      "test-run",
+      limits,
+      ledger,
+      "mock",
+      mock,
+      ["getting_started"],
+    );
+
+    expect(guideOnly.access).toEqual([]);
+
+    const accessOnly = await analyze(
+      product,
+      [document],
+      "access-only",
+      "test-run",
+      limits,
+      ledger,
+      "mock",
+      mock,
+      ["access"],
+    );
+
+    expect(accessOnly.access).toHaveLength(1);
+    expect(accessOnly.getting_started).toBeNull();
+  } finally {
+    ledger.close();
+  }
+});
+
+test("accepts short supported taxonomy labels with evidence", () => {
+  const technicalExcerpt =
+    `${product.name} provides an API for web extraction ` +
+    `and supports a Cloud deployment environment.`;
+
+  const technicalHash = hash(technicalExcerpt);
+
+  const technicalDoc = {
+    ...document,
+    title: product.name + " technical documentation",
+    excerpt: technicalExcerpt,
+    hash: technicalHash,
+    id: hash(document.url + "\n" + technicalHash),
+  };
+
+  const evidence = [
+    {
+      sourceId: technicalDoc.id,
+      excerpt: technicalExcerpt,
+    },
+  ];
+
+  const checked = validateResearch(
+    product,
+    {
+      ...proposed,
+
+      access: [
+        { text: "API", evidence },
+        { text: "Unsupported access", evidence },
+      ],
+
+      deployment: [
+        { text: "Cloud", evidence },
+        { text: "Invalid deployment", evidence },
+      ],
+
+      capabilities: [
+        { text: "Web extraction", evidence },
+        { text: "Invented feature", evidence },
+      ],
+    },
+    [technicalDoc],
+  );
+
+  expect(checked.access?.map((item) => item.text)).toEqual(["API"]);
+
+  expect(checked.deployment.map((item) => item.text)).toEqual(["Cloud"]);
+
+  expect(checked.capabilities.map((item) => item.text)).toEqual([
+    "Web extraction",
+  ]);
+
+  const unsupported = validateResearch(
+    product,
+    {
+      ...proposed,
+      access: [
+        {
+          text: "API",
+          evidence: [
+            {
+              sourceId: "missing-source",
+              excerpt: technicalExcerpt,
+            },
+          ],
+        },
+      ],
+    },
+    [technicalDoc],
+  );
+
+  expect(unsupported.access).toEqual([]);
+});
+
+test("supplements missing descriptions without replacing reviewed descriptions", () => {
+  const originalResult = {
+    ...result,
+    baseDigest: hash(JSON.stringify(original)),
+  };
+
+  // Existing conservative review behavior.
+  expect(
+    reviewEntry(original, originalResult).changes.description,
+  ).toBeUndefined();
+
+  // Automatic publication may supplement
+  // a missing independent description.
+  const supplemented = reviewEntry(original, originalResult, new Set(), true);
+
+  expect(supplemented.changes.description).toBe(proposed.description.text);
+
+  // Explicitly reviewed descriptions remain protected.
+  const protectedTool = {
+    ...original,
+    sources: original.sources.map((source) =>
+      source.manually_verified && !source.pricing_key
+        ? {
+            ...source,
+            fields: [...new Set([...source.fields, "Description"])],
+          }
+        : source,
+    ),
+  };
+
+  const protectedResult = {
+    ...originalResult,
+    baseDigest: hash(JSON.stringify(protectedTool)),
+  };
+
+  expect(
+    reviewEntry(protectedTool, protectedResult, new Set(), true).changes
+      .description,
+  ).toBeUndefined();
+});

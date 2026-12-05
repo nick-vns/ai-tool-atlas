@@ -273,7 +273,10 @@ export function enrich(
   )
     throw new Error("Stale research baseline or date");
   const checked = validateResearch(base, result.research, result.documents);
-  const eligible = reviewEntry(base, result, others);
+  const eligible = reviewEntry(base, result, others, true);
+  if (eligible.rejected.length) {
+    console.log(`Publication review: ${base.slug}`, eligible.rejected);
+  }
   let next = structuredClone(current);
   const skipped: string[] = [];
   const fields: string[] = [];
