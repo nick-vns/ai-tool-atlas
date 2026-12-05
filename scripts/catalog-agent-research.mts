@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Listing } from "../src/lib/atlas/schema.ts";
+import { accessMethods, type Listing } from "../src/lib/atlas/schema.ts";
 import {
   budgetConfig,
   maxRequestBytes,
@@ -32,6 +32,7 @@ export const researchSchema = z.strictObject({
   prerequisites: z.array(claim),
   limitations: z.array(claim),
   deployment: z.array(claim),
+  access: z.array(claim).optional(),
   api: claim.nullable(),
   license: claim.nullable(),
   integrations: z.array(claim),
@@ -76,6 +77,7 @@ export const responseSchema = researchSchema
   .extend({
     description: z.array(sentence),
     getting_started: gettingStartedSchema.nullable(),
+    access: z.array(claim),
   });
 
 export const documentSchema = z.strictObject({
@@ -216,6 +218,17 @@ export function validateResearch(
       : null;
   const accepted = {
     ...proposed,
+    ...(proposed.access !== undefined
+      ? {
+          access: proposed.access
+            .filter(
+              (entry) =>
+                valid(entry, 180) &&
+                (accessMethods as readonly string[]).includes(entry.text),
+            )
+            .slice(0, accessMethods.length),
+        }
+      : {}),
     ...(proposed.getting_started !== undefined
       ? { getting_started: acceptedGuide }
       : {}),
@@ -522,6 +535,58 @@ getting-started guide is unavailable.
 
 Prioritize requested fields and avoid unnecessary
 repetition to remain within the output allowance.
+
+TECHNICAL COMPATIBILITY
+
+Research the exact product, not unrelated products
+from the same provider.
+
+When access is requested, use only these exact labels:
+
+Web
+Mobile
+Desktop
+IDE
+CLI
+API
+Self-hosted
+
+Include official evidence for each access method.
+
+For deployment, use only:
+
+Cloud
+Local
+Self-hosted
+
+For prerequisites, prioritize documented:
+
+- Supported operating systems.
+- Required software and dependencies.
+- Programming language versions.
+- Hardware and memory requirements.
+- GPU requirements.
+- Required accounts and API credentials.
+
+Preserve exact minimum and recommended requirements.
+Do not invent requirements or infer compatibility
+from unrelated software.
+
+For API availability, find explicit documentation
+showing that the product exposes an API.
+
+For licensing, distinguish the product's own license
+from licenses of dependencies, underlying models,
+SDKs and optional components.
+
+A public GitHub repository does not automatically
+mean the entire product is open source.
+
+Do not infer unavailable features from missing evidence.
+Return null or empty arrays for unsupported information.
+
+Keep every technical claim supported by official
+source evidence.
 `;
 
 export function prepareResearchRequest(
@@ -668,6 +733,9 @@ export async function analyze(
   };
   if (!requested.includes("getting_started")) {
     proposed.getting_started = null;
+    if (!requested.includes("access")) {
+      proposed.access = [];
+    }
   }
   for (const field of ["summary", "best_for", "api", "license"] as const) {
     if (!requested.includes(field)) proposed[field] = null;

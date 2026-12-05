@@ -25681,7 +25681,7 @@
       "type": "Application",
       "official_url": "https://docs.helicone.ai/",
       "docs_url": "https://docs.helicone.ai/",
-      "api_available": null,
+      "api_available": true,
       "open_source": null,
       "deployment_options": [
         "Cloud"
@@ -25697,7 +25697,10 @@
       "integrations": [],
       "prerequisites": [
         "Users need to sign up, complete the onboarding flow, and generate a Helicone API key from API Keys.",
-        "Users can use the OpenAI SDK or cURL against the AI Gateway endpoint."
+        "Users can use the OpenAI SDK or cURL against the AI Gateway endpoint.",
+        "A Helicone account is required.",
+        "A Helicone API key is required for requests to the gateway.",
+        "An OpenAI-compatible client or ability to send cURL requests is supported in the quickstart."
       ],
       "restrictions": [
         "Check tracing methods and handling of prompt contents."
@@ -25752,6 +25755,19 @@
           "source_type": "documentation",
           "fields": [
             "prerequisites",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-01",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://docs.helicone.ai/getting-started/quick-start",
+          "source_type": "documentation",
+          "fields": [
+            "api_available",
             "AI source checked"
           ],
           "pricing_key": null,
