@@ -9,7 +9,8 @@ const signals = {
     /quick.?start|getting.started|concept|features|readme|documentation|guide/i,
   best_for: /use.case|workflow|examples|quick.?start/i,
   capabilities: /features|capabilit|concept|guide/i,
-  prerequisites: /install|requirements|setup|prerequisit|quick.?start/i,
+  prerequisites:
+    /install|requirements|setup|prerequisit|quick.?start|compatib|hardware|memory|gpu|dependencies|macos|windows|linux/i,
   deployment: /deploy|hosting|self.host|on.prem/i,
   api: /api.reference|rest.api|api.endpoints|sdk/i,
   license: /licen[cs]e|spdx|terms.of.use/i,
@@ -18,6 +19,8 @@ const signals = {
   assets: /brand|press|media|logo|screenshots/i,
   getting_started:
     /quick.?start|getting.started|install|setup|tutorial|first.request/i,
+  access:
+    /desktop|mobile|browser|command.line|cli|self.host|api.reference|installation/i,
 };
 export type ResearchField = keyof typeof signals;
 export const copyFields = ["summary", "description", "best_for"] as const;
@@ -70,6 +73,14 @@ export function assessCoverage(
         source.manually_verified &&
         source.fields.some((label) => field.test(label)),
     );
+  const sourceChecked = (field: string) =>
+    tool.sources.some(
+      (source) =>
+        !source.pricing_key &&
+        source.fields.includes(field) &&
+        (source.manually_verified ||
+          (source.fields.includes("AI source checked") && !!source.checked_at)),
+    );
   const adequate: Record<ResearchField, boolean> = {
     summary: reviewed(/^summary$/i),
     description:
@@ -84,7 +95,9 @@ export function assessCoverage(
       tool.prerequisites.some((value) => !/^check account/i.test(value)) &&
       reviewed(/prerequisites/i),
     deployment: reviewed(/deployment/i),
-    api: tool.api_available !== null && reviewed(/api availability/i),
+    api:
+      tool.api_available !== null &&
+      (reviewed(/api availability/i) || sourceChecked("api_available")),
     license: tool.sources.some(
       (source) => source.source_type === "license" && source.manually_verified,
     ),
@@ -95,6 +108,7 @@ export function assessCoverage(
       tool.restrictions.length > 0 && reviewed(/restrictions|limitations/i),
     assets: !!logoFor(tool.slug, tool.provider.name),
     getting_started: tool.guides.some((guide) => guide.published),
+    access: tool.access_methods.length > 0 && sourceChecked("access_methods"),
   };
   // The preflight is a retrieval heuristic. Claim validation and human review follow.
   const named = documents.filter((doc) =>

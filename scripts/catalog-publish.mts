@@ -18,6 +18,7 @@ import {
   priceSchema,
   capabilities,
   deployments,
+  accessMethods,
   type Listing,
   type Price,
 } from "../src/lib/atlas/schema.ts";
@@ -443,6 +444,78 @@ export function enrich(
         field,
       ),
     );
+  }
+
+  // Add documented access methods.
+  // Preserve existing reviewed information.
+  const researchedAccess = checked.access ?? [];
+
+  if (
+    !reviewed(next, /access.methods|access methods/i) &&
+    isDeepStrictEqual(next.access_methods, base.access_methods)
+  ) {
+    const addedAccess = researchedAccess.filter(
+      (claim) =>
+        (accessMethods as readonly string[]).includes(claim.text) &&
+        !(next.access_methods as readonly string[]).includes(claim.text),
+    );
+
+    if (addedAccess.length) {
+      const values = unique([
+        ...next.access_methods,
+        ...addedAccess.map((claim) => claim.text),
+      ]) as Listing["access_methods"];
+
+      stage(
+        "access_methods",
+        {
+          ...next,
+          sources: [...next.sources],
+          access_methods: values,
+        },
+        evidence(
+          addedAccess.flatMap((claim) => claim.evidence),
+          "access_methods",
+        ),
+      );
+    }
+  }
+
+  // Establish positive API availability using
+  // explicit supporting documentation.
+  // Missing evidence never means API unavailable.
+  const apiClaim = checked.api;
+
+  if (
+    next.api_available === null &&
+    base.api_available === null &&
+    !reviewed(next, /api availability|api_available/i) &&
+    apiClaim
+  ) {
+    const apiEvidence = apiClaim.evidence.some(
+      (item) =>
+        /\b(?:provides|offers|exposes|supports|access|available|compatible|endpoint)\b/i.test(
+          item.excerpt,
+        ) &&
+        /\bAPI\b/i.test(item.excerpt) &&
+        !/\b(?:no API|not available|not supported|does not provide|third-party API)\b/i.test(
+          item.excerpt,
+        ),
+    );
+
+    if (apiEvidence) {
+      stage(
+        "api_available",
+        {
+          ...next,
+          sources: [...next.sources],
+          api_available: true,
+        },
+        evidence(apiClaim.evidence, "api_available"),
+      );
+    } else {
+      skipped.push("api_available: insufficient explicit evidence");
+    }
   }
 
   // Publish a source-backed getting-started guide.

@@ -92,7 +92,20 @@ export default async function ToolPage({ params }: Props) {
         </div>
         <div>
           <dt>API available</dt>
-          <dd>{flag(tool.api_available)}</dd>
+          <dd>
+            {flag(tool.api_available)}
+
+            {tool.sources.some(
+              (source) =>
+                source.fields.includes("api_available") &&
+                source.fields.includes("AI source checked") &&
+                !source.manually_verified,
+            ) && (
+              <p className="atlas-meta">
+                AI-researched · Official source checked
+              </p>
+            )}
+          </dd>
         </div>
         <div>
           <dt>Open source</dt>
