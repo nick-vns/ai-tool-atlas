@@ -1018,3 +1018,55 @@ test("supplements missing descriptions without replacing reviewed descriptions",
       .description,
   ).toBeUndefined();
 });
+
+test("recovers short guide quotations from their original source context", () => {
+  const excerpt =
+    `${product.name} documentation explains setup. ` +
+    "Install the Agents SDK. " +
+    "Prepare the required Python environment. " +
+    "Run your first example and inspect the result.";
+
+  const documentHash = hash(excerpt);
+
+  const setupDoc = {
+    ...document,
+    title: product.name + " quickstart",
+    excerpt,
+    hash: documentHash,
+    id: hash(document.url + "\n" + documentHash),
+  };
+
+  const evidence = [
+    {
+      sourceId: setupDoc.id,
+      excerpt: "Install the Agents SDK",
+    },
+  ];
+
+  const entry = {
+    text: "Install the SDK in your environment.",
+    evidence,
+  };
+
+  const checked = validateResearch(
+    product,
+    {
+      ...proposed,
+      getting_started: {
+        overview: entry,
+        prerequisites: [],
+        steps: [entry, entry],
+        verification: entry,
+      },
+    },
+    [setupDoc],
+  );
+
+  expect(checked.getting_started).not.toBeNull();
+
+  const expanded = checked.getting_started?.overview.evidence[0]?.excerpt ?? "";
+
+  expect(expanded.length).toBeGreaterThanOrEqual(25);
+  expect(excerpt).toContain(expanded);
+  expect(expanded).toContain("Install the Agents SDK");
+});

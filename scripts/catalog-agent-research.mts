@@ -123,6 +123,7 @@ export type Asset = z.infer<typeof candidateSchema>;
 const compact = (text: string) => text.trim().replace(/\s+/g, " ");
 const tokens = (text: string) =>
   text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+
 export function validateResearch(
   tool: Listing,
   raw: unknown,
@@ -131,6 +132,7 @@ export function validateResearch(
   const proposed = researchSchema.parse(raw);
   const { authorize } = officialSources(tool);
   const name = tokens(tool.name).join(" ");
+
   const docs = new Map(
     documents
       .filter((doc) => {
@@ -156,6 +158,7 @@ export function validateResearch(
       !!docs.get(sourceId)?.excerpt.includes(value)
     );
   };
+
   const valid = (entry: z.infer<typeof claim> | null, max = 350) =>
     entry &&
     entry.text.trim().length >= 12 &&
@@ -188,6 +191,7 @@ export function validateResearch(
       );
     })
     .slice(0, 6);
+
   const distinct = statements?.filter(
     (entry, index) =>
       statements.findIndex(
@@ -196,6 +200,7 @@ export function validateResearch(
           compact(entry.text).toLowerCase(),
       ) === index,
   );
+
   const joined = distinct?.map((entry) => compact(entry.text)).join(" ") ?? "";
   const repeats = (text: string) =>
     compact(text)
@@ -203,7 +208,66 @@ export function validateResearch(
       .startsWith(
         compact(proposed.summary?.text ?? tool.summary).toLowerCase(),
       );
-  const guide = proposed.getting_started;
+
+  const expandGuideEvidence = (entry: z.infer<typeof claim>) => ({
+    ...entry,
+    evidence: entry.evidence.map((item) => {
+      const quote = compact(item.excerpt);
+
+      if (quote.length >= 25) {
+        return item;
+      }
+
+      // Never expand an unsupported quotation.
+      if (quote.length < 16) {
+        return item;
+      }
+
+      const document = docs.get(item.sourceId);
+
+      if (!document) {
+        return item;
+      }
+
+      const position = document.excerpt.indexOf(quote);
+
+      if (position === -1) {
+        return item;
+      }
+
+      // Hold ambiguous matches for further review.
+      if (document.excerpt.indexOf(quote, position + 1) !== -1) {
+        return item;
+      }
+
+      const start = Math.max(0, position - 40);
+      const end = Math.min(
+        document.excerpt.length,
+        position + quote.length + 100,
+      );
+
+      const expanded = document.excerpt.slice(start, end).trim();
+
+      return {
+        ...item,
+        excerpt: expanded,
+      };
+    }),
+  });
+
+  const rawGuide = proposed.getting_started;
+
+  const guide = rawGuide
+    ? {
+        overview: expandGuideEvidence(rawGuide.overview),
+
+        prerequisites: rawGuide.prerequisites.map(expandGuideEvidence),
+
+        steps: rawGuide.steps.map(expandGuideEvidence),
+
+        verification: expandGuideEvidence(rawGuide.verification),
+      }
+    : rawGuide;
 
   const guideClaims = guide
     ? [
@@ -679,6 +743,33 @@ Return null or empty arrays when supported information
 is unavailable.
 
 Do not return unrequested research fields.
+
+ACCESS METHOD ACCURACY
+
+Classify how the exact product itself is used.
+
+A package installation command such as pip install
+or npm install does not establish CLI access.
+
+A documentation website does not establish Web access.
+
+A provider's billing dashboard, trace viewer,
+or account management portal does not establish
+a general-purpose web application interface.
+
+A library consuming another provider's API does
+not establish that the library exposes its own API.
+
+Distinguish SDKs, programming libraries, hosted APIs,
+desktop applications, web applications and actual
+command-line interfaces.
+
+For each access method, provide evidence of direct
+product interaction through that specific interface.
+
+When the evidence establishes only installation,
+documentation or an auxiliary interface,
+leave the access method unresolved.
 `;
 
 export function prepareResearchRequest(

@@ -721,7 +721,7 @@
       "slug": "openai-agents-sdk",
       "name": "OpenAI Agents SDK",
       "summary": "Build Python agents with tools, handoffs, and tracing.",
-      "description": "Build Python agents with tools, handoffs, and tracing. Model calls may incur API charges.",
+      "description": "The SDK provides a small set of Python primitives for building agentic applications: Agents, handoffs, guardrails, and sessions. It uses built-in tracing to visualize, debug, and monitor agent workflows, and to evaluate them. The runner executes the agent loop, individual handoffs, and tool calls until the task is complete. For realtime use cases, it supports server-side WebSocket sessions built on the OpenAI Realtime API.",
       "best_for": "Python developers building an agent that delegates work to another agent and records traces.",
       "access_methods": [
         "API",
@@ -816,9 +816,84 @@
           "verified_at": null,
           "verification_status": "unverified",
           "manually_verified": false
+        },
+        {
+          "url": "https://openai.github.io/openai-agents-python/",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-05",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://openai.github.io/openai-agents-python/quickstart/",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-05",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://openai.github.io/openai-agents-python/realtime/quickstart/",
+          "source_type": "documentation",
+          "fields": [
+            "description",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-05",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
+        },
+        {
+          "url": "https://openai.github.io/openai-agents-python/quickstart/",
+          "source_type": "documentation",
+          "fields": [
+            "guide:ai-getting-started",
+            "AI source checked"
+          ],
+          "pricing_key": null,
+          "checked_at": "2026-12-05",
+          "verified_at": null,
+          "verification_status": "unverified",
+          "manually_verified": false
         }
       ],
-      "guides": []
+      "guides": [
+        {
+          "slug": "ai-getting-started",
+          "title": "Getting started",
+          "content": "Create a Python environment, install the SDK, set an OpenAI API key, then build and run an agent with Runner.",
+          "prerequisites": [
+            "Create and activate a virtual environment.",
+            "Install the OpenAI Agents SDK package.",
+            "Set an OpenAI API key in your terminal session."
+          ],
+          "steps": [
+            "Create a new project folder and virtual environment.",
+            "Activate the virtual environment before continuing.",
+            "Install the Agents SDK in that environment.",
+            "Set an OpenAI API key for the current terminal session.",
+            "Create an agent with a name and instructions, then run it with Runner.",
+            "Verify success: Confirm success by checking that Runner returns a result with final_output."
+          ],
+          "source_urls": [
+            "https://openai.github.io/openai-agents-python/quickstart/"
+          ],
+          "published": true
+        }
+      ]
     },
     {
       "slug": "crewai",
